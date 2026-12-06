@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import HeroSearch from '@/components/HeroSearch';
 
 const locations = [
   { number: '01', name: 'Faisal Hills', href: '/locations/faisal-hills', description: 'Explore the area guide and ask about verified property opportunities.' },
@@ -32,11 +33,7 @@ export default function Home() {
               <Link href="/imagine" className="btn" style={{ color: '#fff', borderColor: 'rgba(255,255,255,.7)' }}>Design your home</Link>
             </div>
             <div className="card" style={{ maxWidth: 760, margin: '26px auto 0', padding: 10, background: '#fff', border: '1px solid rgba(255,255,255,.65)', borderRadius: 12, boxShadow: '0 18px 55px rgba(0,0,0,.22)' }}>
-              <form action="/properties" method="get" style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
-                <span aria-hidden="true" style={{ color: 'var(--navy)', padding: '0 8px', fontSize: 19 }}>⌕</span>
-                <input name="search" aria-label="Search property locations" placeholder="Enter a location: Faisal Hills, B-17 or Multi Gardens" style={{ flex: '1 1 300px', minWidth: 0, border: 0, outline: 0, padding: '14px 5px', color: 'var(--navy)', background: 'transparent', fontSize: 14 }} />
-                <button type="submit" className="btn btn-primary" style={{ minWidth: 135, background: 'var(--navy)', borderColor: 'var(--navy)' }}>Search areas</button>
-              </form>
+              <HeroSearch />
             </div>
             <div style={{ display: 'flex', justifyContent: 'center', gap: 20, flexWrap: 'wrap', marginTop: 22, color: '#f3f4f5', fontSize: 11, letterSpacing: '.08em', textTransform: 'uppercase' }}>
               <Link href="/locations/faisal-hills" style={{ color: 'inherit' }}>Faisal Hills</Link>
