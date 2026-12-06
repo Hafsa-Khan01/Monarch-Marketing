@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { PointerEvent } from 'react';
+import CustomerAccount from '@/components/CustomerAccount';
 
 type Room = { id: number; name: string; x: number; y: number; w: number; h: number };
 type DragState = { id: number; pointerX: number; pointerY: number; roomX: number; roomY: number };
@@ -263,6 +264,8 @@ export default function Imagine() {
                 </div>
               ))}
             </div>
+
+            <CustomerAccount />
 
             <div className="card" style={{ padding: 22, marginTop: 20 }}>
               <div className="eyebrow">05 / SHARE YOUR VISION</div>
