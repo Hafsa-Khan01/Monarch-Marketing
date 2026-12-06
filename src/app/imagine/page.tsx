@@ -190,6 +190,25 @@ export default function Imagine() {
         </div>
       </section>
 
+      <section className="imagine-inspiration-section">
+        <div className="container imagine-inspiration-grid">
+          <div className="imagine-inspiration-copy">
+            <div className="eyebrow">FROM EMPTY PLOT TO A PLACE CALLED HOME</div>
+            <h2 className="serif">Imagine the journey.<br /><em>See a home take shape.</em></h2>
+            <p>Every home begins with an idea. Watch a plot transform through the stages of construction, then use the studio below to start shaping your own home concept.</p>
+          </div>
+          <div className="imagine-video-frame">
+            <iframe
+              src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fchandrakant.chauhan.14224%2Fvideos%2F1591011726004500%2F&show_text=false&width=1280"
+              title="From an empty plot to a completed home — construction journey"
+              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+              allowFullScreen
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+
       <section className="section">
         <div className="container imagine-grid" style={{ display: 'grid', gridTemplateColumns: 'minmax(280px, 370px) 1fr', gap: 35, alignItems: 'start' }}>
           <aside className="card" style={{ padding: 24 }}>
