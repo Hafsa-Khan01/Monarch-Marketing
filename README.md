@@ -22,6 +22,8 @@ Private client website starter for Monarch Marketing — property discovery and 
 - Admin route clearly marked as not yet authenticated
 - No fabricated property inventory, testimonials, prices, approvals, amenities or construction guarantees
 
+Customer account activation steps are documented in [`docs/CUSTOMER-ACCOUNTS-SETUP.md`](docs/CUSTOMER-ACCOUNTS-SETUP.md). The SQL schema with per-customer Row Level Security is in [`supabase/schema.sql`](supabase/schema.sql).
+
 ## Public preview
 
 The current public preview is published at: https://hafsa-khan01.github.io/Monarch-Marketing/
