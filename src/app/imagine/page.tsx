@@ -193,7 +193,7 @@ export default function Imagine() {
         <div className="imagine-hero-foot">YOUR VISION&nbsp;&nbsp; · &nbsp;&nbsp;YOUR SPACE&nbsp;&nbsp; · &nbsp;&nbsp;YOUR HOME</div>
       </section>
 
-      <section className="section">
+      <section className="section" id="home-design-studio">
         <div className="container imagine-grid" style={{ display: 'grid', gridTemplateColumns: 'minmax(280px, 370px) 1fr', gap: 35, alignItems: 'start' }}>
           <aside className="card" style={{ padding: 24 }}>
             <div className="eyebrow">01 / GUIDED BUILDER</div>
