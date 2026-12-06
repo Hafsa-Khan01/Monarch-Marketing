@@ -24,7 +24,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000.
+> Local development instructions are for later testing in VS Code. `localhost:3000` is not a public GitHub website URL.
 
 ## Production work still required
 1. Run dependency installation, lint, production build and browser/device QA.
