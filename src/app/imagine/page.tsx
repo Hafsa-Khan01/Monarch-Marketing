@@ -183,6 +183,13 @@ export default function Imagine() {
   return (
     <main>
       <section className="imagine-hero">
+        <iframe
+          className="imagine-hero-video"
+          src="https://www.youtube.com/embed/69ke4WZfxuA?autoplay=1&mute=1&loop=1&playlist=69ke4WZfxuA&controls=0&modestbranding=1&rel=0&playsinline=1"
+          title="Dream home construction journey"
+          allow="autoplay; encrypted-media; picture-in-picture"
+          aria-hidden="true"
+        />
         <div className="imagine-hero-shade" />
         <div className="container imagine-hero-content">
           <div className="eyebrow">MONARCH DESIGN STUDIO</div>
