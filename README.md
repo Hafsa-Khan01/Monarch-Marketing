@@ -2,15 +2,20 @@
 
 Private client website starter for Monarch Marketing — property discovery and custom home construction.
 
-## Current foundation
+## Current development foundation
 - Next.js App Router + TypeScript
 - Balanced luxury visual direction (navy, warm ivory, slate blue, muted gold)
-- Responsive public-site foundation
+- Responsive header with mobile navigation
+- Homepage with location discovery, design studio and construction pathways
+- Property discovery landing page (no fabricated listings)
+- Location page structures for Faisal Hills, B-17 Islamabad and Multi Gardens
+- Construction journey overview
 - Guided **Imagine Your Home** brief builder
-- Starter room arrangement editor (select a room and move it with arrow controls; add/remove rooms)
-- WhatsApp share handoff for the design brief
-- Placeholder admin route clearly marked as not yet authenticated
-- No fabricated property inventory, testimonials, prices, approvals, or construction guarantees
+- Interactive room arrangement prototype with pointer-based dragging, add/remove and keyboard-friendly arrow controls
+- Design brief handoff to WhatsApp (official Monarch number still needs configuration)
+- Contact page and consultation booking integration placeholders
+- Admin route clearly marked as not yet authenticated
+- No fabricated property inventory, testimonials, prices, approvals, amenities or construction guarantees
 
 ## Run locally
 
@@ -21,13 +26,17 @@ npm run dev
 
 Open http://localhost:3000.
 
-## Important production work still required
-1. Implement secure authentication and role-based admin access.
-2. Add PostgreSQL schema, server-side validation, protected APIs and audit logging.
-3. Persist design concepts, property listings, inquiries and meeting bookings.
-4. Add robust pointer-based drag-and-drop, collision/measurement constraints, multi-floor editing and export.
-5. Add real 3D previews only after approved architectural models are provided.
-6. Connect the client's verified WhatsApp number, email, calendar and hosting/domain accounts.
-7. Add actual property inventory and client-approved imagery/content.
+## Production work still required
+1. Run dependency installation, lint, production build and browser/device QA.
+2. Implement secure authentication and role-based admin access.
+3. Add PostgreSQL schema, server-side validation, protected APIs and audit logging.
+4. Persist property listings, inquiries, meeting bookings and saved design concepts.
+5. Add robust room editor constraints, dimensions, multi-floor editing, plan export and professional review.
+6. Add real 3D previews only after approved architectural models are provided.
+7. Connect the client's verified WhatsApp number, email, calendar and hosting/domain accounts.
+8. Add actual property inventory, approved photographs, verified location facts and client-approved content.
+9. Add privacy policy, consent handling, spam protection, backups and operational monitoring.
 
-The floor-plan editor is a prototype concept tool, not an architectural or structural drawing system. All designs require qualified professional review.
+The floor-plan editor is a preliminary concept tool, not an architectural or structural drawing system. Final designs, dimensions, approvals and cost estimates require qualified professional review.
+
+**Project status:** Initial development skeleton. Not production-ready and not yet tested with a local production build.
