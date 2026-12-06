@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { PointerEvent } from 'react';
 import CustomerAccount from '@/components/CustomerAccount';
+import { getSupabase } from '@/lib/supabase';
 
 type Room = { id: number; name: string; x: number; y: number; w: number; h: number };
 type DragState = { id: number; pointerX: number; pointerY: number; roomX: number; roomY: number };
@@ -40,6 +41,7 @@ export default function Imagine() {
   const [saved, setSaved] = useState(false);
   const [designName, setDesignName] = useState('My Monarch Home');
   const [savedDesigns, setSavedDesigns] = useState<SavedDesign[]>([]);
+  const [customerId, setCustomerId] = useState<string | null>(null);
   const [storageReady, setStorageReady] = useState(false);
 
   useEffect(() => {
@@ -49,6 +51,22 @@ export default function Imagine() {
     } catch { setSavedDesigns([]); }
     setStorageReady(true);
   }, []);
+  useEffect(() => {
+    async function syncAccountDesigns() {
+      const supabase = getSupabase();
+      if (!supabase) return;
+      const { data: userData } = await supabase.auth.getUser();
+      const user = userData.user;
+      setCustomerId(user?.id ?? null);
+      if (!user) return;
+      const { data } = await supabase.from('home_designs').select('id,name,design,updated_at').eq('user_id', user.id).order('updated_at', { ascending: false });
+      if (data) setSavedDesigns(data.map((row) => ({ ...(row.design as SavedDesign), id: row.id, name: row.name, savedAt: row.updated_at })));
+    }
+    void syncAccountDesigns();
+    window.addEventListener('monarch-auth-changed', syncAccountDesigns);
+    return () => window.removeEventListener('monarch-auth-changed', syncAccountDesigns);
+  }, []);
+
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [notes, setNotes] = useState('');
@@ -121,8 +139,16 @@ export default function Imagine() {
     try { window.localStorage.setItem('monarch-imagine-designs-v1', JSON.stringify(next)); } catch { setSaved(false); }
   }
 
-  function saveDesign() {
+  async function saveDesign() {
     const item: SavedDesign = { id: crypto.randomUUID(), name: designName.trim() || 'My Monarch Home', savedAt: new Date().toISOString(), plot, floors, bedrooms, style, finish, rooms };
+    const supabase = getSupabase();
+    if (supabase && customerId) {
+      const { error } = await supabase.from('home_designs').insert({ id: item.id, user_id: customerId, name: item.name, design: item, updated_at: item.savedAt });
+      if (error) { setSaved(false); return; }
+      setSavedDesigns([item, ...savedDesigns]);
+      setSaved(true);
+      return;
+    }
     persistDesigns([item, ...savedDesigns.filter((design) => design.name !== item.name)]);
     setSaved(true);
   }
