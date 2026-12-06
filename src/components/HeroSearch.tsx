@@ -5,8 +5,8 @@ import { useRouter } from 'next/navigation';
 
 const destinations = [
   { terms: ['faisal', 'hills'], href: '/locations/faisal-hills' },
-  { terms: ['b-17', 'b17', 'multi gardens', 'multi-gardens'], href: '/locations/b-17' },
-  { terms: ['multi', 'gardens'], href: '/locations/multi-gardens' },
+  { terms: ['b-17', 'b17'], href: '/locations/b-17' },
+  { terms: ['multi gardens', 'multi-gardens', 'multi', 'gardens'], href: '/locations/multi-gardens' },
 ];
 
 export default function HeroSearch() {
