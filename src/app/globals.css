@@ -21,3 +21,20 @@ button:disabled{cursor:not-allowed}
 img{max-width:100%}
 @media(max-width:640px){.section{padding:64px 0}.container{width:calc(100% - 32px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Imagine Your Home: isometric concept preview and print layout */
+.home-3d-stage{position:relative;min-height:330px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 72%,#fff 0,#f5f3ee 58%,#e9e5dc 100%);perspective:900px}
+.home-3d-ground{position:absolute;width:310px;height:210px;bottom:25px;background:linear-gradient(135deg,#d9d4c9,#f0ede6);transform:rotateX(60deg) rotateZ(-35deg);box-shadow:0 25px 35px #26394f18}
+.home-3d-house{position:relative;width:190px;height:130px;transform-style:preserve-3d;transform:rotateX(-5deg) rotateY(-28deg) rotateZ(0deg);margin-top:20px;filter:drop-shadow(16px 18px 9px #26394f25)}
+.home-3d-front{position:absolute;left:0;bottom:0;width:190px;height:115px;background:linear-gradient(135deg,#f8f6f0,#dcd8ce);border:2px solid #b9b3a7;transform:translateZ(56px)}
+.home-3d-side{position:absolute;right:-112px;bottom:0;width:112px;height:115px;background:linear-gradient(145deg,#c8c4ba,#a7a398);border:2px solid #99958b;transform:rotateY(90deg);transform-origin:left center}
+.home-3d-roof{position:absolute;left:0;top:-34px;width:190px;height:68px;background:linear-gradient(135deg,#66788a,#26394f);transform:rotateX(55deg) translateZ(0);transform-origin:bottom;clip-path:polygon(0 50%,50% 0,100% 50%,100% 100%,0 100%)}
+.home-3d-window{position:absolute;width:34px;height:34px;background:linear-gradient(135deg,#b6d6e4,#6596b4);border:4px solid #fff;box-shadow:0 0 0 1px #8798a4}
+.window-one{left:22px;top:22px}.window-two{right:22px;top:22px}.window-three{left:35px;top:24px}
+.home-3d-door{position:absolute;width:31px;height:66px;left:80px;bottom:0;background:linear-gradient(90deg,#876d51,#b79b77);border:3px solid #f4eee3}
+.home-3d-floor-count{position:absolute;bottom:-30px;left:0;color:var(--navy);font-size:10px;font-weight:700;white-space:nowrap}
+.home-3d-house[data-style="minimalist"] .home-3d-roof{background:#9da9af;clip-path:none;height:16px;top:-16px}
+.home-3d-house[data-style="classic"] .home-3d-roof{background:linear-gradient(135deg,#9d7858,#654b3a)}
+.home-3d-house[data-style="contemporary"] .home-3d-roof{background:linear-gradient(135deg,#a9b5bc,#526b7b);clip-path:none;height:15px;top:-15px}
+@media print{header,footer,.imagine-contact-grid,.btn,.home-3d-card{display:none!important}body{background:white}.section{padding:0!important}.card{break-inside:avoid;border:1px solid #aaa!important}.container{width:100%!important}.imagine-grid{display:block!important}}
