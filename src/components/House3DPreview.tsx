@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useDeferredValue, useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 
@@ -10,6 +10,7 @@ type Props = { rooms: Room[]; floors: string; style: string; finish: string };
 export default function House3DPreview({ rooms, floors, style, finish }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const floorCount = floors === 'Custom' ? 2 : Math.max(1, Math.min(3, Number(floors) || 1));
+  const deferredRooms = useDeferredValue(rooms);
 
   useEffect(() => {
     const element = host.current;
@@ -101,7 +102,7 @@ export default function House3DPreview({ rooms, floors, style, finish }: Props) 
       block(floor, 1.45, 1.05, 0.08, 2.8, 1.45, -4.12, glassMaterial);
       block(floor, 1.1, 2.0, 0.12, 0, 1.18, -4.12, trimMaterial);
 
-      rooms.forEach((room) => {
+      deferredRooms.forEach((room) => {
         const x = -6 + (room.x / 100) * 12;
         const z = -4 + (room.y / 100) * 8;
         const width = Math.max(0.7, (room.w / 100) * 12);
@@ -167,7 +168,7 @@ export default function House3DPreview({ rooms, floors, style, finish }: Props) 
       });
       element.replaceChildren();
     };
-  }, [rooms, floorCount, style, finish]);
+  }, [deferredRooms, floorCount, style, finish]);
 
   return (
     <div>
