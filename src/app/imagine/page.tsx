@@ -1,10 +1,11 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { PointerEvent } from 'react';
 
 type Room = { id: number; name: string; x: number; y: number; w: number; h: number };
 type DragState = { id: number; pointerX: number; pointerY: number; roomX: number; roomY: number };
+type SavedDesign = { id: string; name: string; savedAt: string; plot: string; floors: string; bedrooms: string; style: string; finish: string; rooms: Room[] };
 
 const styles = ['Modern', 'Minimalist', 'Contemporary', 'Classic'];
 const roomNames = ['Bedroom', 'Bathroom', 'Kitchen', 'Living', 'Dining', 'Study', 'Store'];
@@ -36,6 +37,17 @@ export default function Imagine() {
   const [rooms, setRooms] = useState<Room[]>(plans['5 Marla']);
   const [selected, setSelected] = useState<number | null>(null);
   const [saved, setSaved] = useState(false);
+  const [designName, setDesignName] = useState('My Monarch Home');
+  const [savedDesigns, setSavedDesigns] = useState<SavedDesign[]>([]);
+  const [storageReady, setStorageReady] = useState(false);
+
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem('monarch-imagine-designs-v1');
+      if (raw) setSavedDesigns(JSON.parse(raw) as SavedDesign[]);
+    } catch { setSavedDesigns([]); }
+    setStorageReady(true);
+  }, []);
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [notes, setNotes] = useState('');
@@ -102,6 +114,21 @@ export default function Imagine() {
     () => ({ plot, floors, bedrooms, style, finish, rooms: rooms.map((room) => room.name) }),
     [plot, floors, bedrooms, style, finish, rooms],
   );
+
+  function persistDesigns(next: SavedDesign[]) {
+    setSavedDesigns(next);
+    try { window.localStorage.setItem('monarch-imagine-designs-v1', JSON.stringify(next)); } catch { setSaved(false); }
+  }
+
+  function saveDesign() {
+    const item: SavedDesign = { id: crypto.randomUUID(), name: designName.trim() || 'My Monarch Home', savedAt: new Date().toISOString(), plot, floors, bedrooms, style, finish, rooms };
+    persistDesigns([item, ...savedDesigns.filter((design) => design.name !== item.name)]);
+    setSaved(true);
+  }
+
+  function loadDesign(item: SavedDesign) {
+    setDesignName(item.name); setPlot(item.plot); setFloors(item.floors); setBedrooms(item.bedrooms); setStyle(item.style); setFinish(item.finish); setRooms(item.rooms); setSelected(null); setSaved(true);
+  }
 
   function sendDesign() {
     const message = [
@@ -197,15 +224,48 @@ export default function Imagine() {
                 </div>
               )}
 
-              <div style={{ marginTop: 15, display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
+              <div style={{ marginTop: 15, display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                <input className="field" aria-label="Design name" value={designName} onChange={(event) => setDesignName(event.target.value)} placeholder="Name this design" style={{ flex: '1 1 190px' }} />
                 <button className="btn btn-outline" onClick={() => { setRooms(plans[plot] || plans['5 Marla']); setSelected(null); setSaved(false); }}>Reset layout</button>
-                <button className="btn btn-primary" onClick={() => setSaved(true)}>Save concept</button>
+                <button className="btn btn-primary" onClick={saveDesign} disabled={!storageReady}>Save design</button>
+                <button className="btn btn-outline" onClick={() => window.print()}>Print concept plan</button>
               </div>
-              {saved && <p role="status" style={{ color: '#2d6b4d', fontSize: 12, marginTop: 12 }}>Concept saved in this browser session. It is not yet stored in a permanent account.</p>}
+              {saved && <p role="status" style={{ color: '#2d6b4d', fontSize: 12, marginTop: 12 }}>Saved on this device. Customer sign-in and cloud sync are not connected yet.</p>}
+            </div>
+
+            <div className="card home-3d-card" style={{ padding: 22, marginTop: 20 }}>
+              <div className="eyebrow">03 / 3D CONCEPT VIEW</div>
+              <h3 className="serif" style={{ fontSize: 26, color: 'var(--navy)', margin: '8px 0' }}>See the shape of your home</h3>
+              <p className="muted" style={{ fontSize: 12, lineHeight: 1.7 }}>A live isometric massing preview based on your selected rooms and floor count. This is a visual concept, not a photorealistic render or construction model.</p>
+              <div className="home-3d-stage" aria-label="Isometric conceptual 3D house preview">
+                <div className="home-3d-ground"></div>
+                <div className="home-3d-house" data-style={style.toLowerCase()}>
+                  <div className="home-3d-roof"></div>
+                  <div className="home-3d-front"><span className="home-3d-window window-one"></span><span className="home-3d-window window-two"></span><span className="home-3d-door"></span></div>
+                  <div className="home-3d-side"><span className="home-3d-window window-three"></span></div>
+                  <div className="home-3d-floor-count">{floors === 'Custom' ? 'Custom floors' : floors + (floors === '1' ? ' floor' : ' floors')}</div>
+                </div>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap', marginTop: 10 }}>
+                <span className="muted" style={{ fontSize: 11 }}>{plot} · {bedrooms} bedrooms · {style}</span>
+                <span className="muted" style={{ fontSize: 11 }}>{rooms.length} room zones</span>
+              </div>
             </div>
 
             <div className="card" style={{ padding: 22, marginTop: 20 }}>
-              <div className="eyebrow">03 / SHARE YOUR VISION</div>
+              <div className="eyebrow">04 / YOUR SAVED DESIGNS</div>
+              <h3 className="serif" style={{ fontSize: 26, color: 'var(--navy)', margin: '8px 0 14px' }}>Your design library</h3>
+              <p className="muted" style={{ fontSize: 12, lineHeight: 1.7 }}>Saved designs remain in this browser on this device. Customer login and secure cloud storage need a connected account backend.</p>
+              {savedDesigns.length === 0 ? <p className="muted" style={{ fontSize: 12 }}>No saved designs yet. Name your concept and choose Save design.</p> : savedDesigns.map((item) => (
+                <div key={item.id} style={{ display: 'flex', justifyContent: 'space-between', gap: 12, alignItems: 'center', borderTop: '1px solid #e8e7e2', padding: '13px 0', flexWrap: 'wrap' }}>
+                  <div><strong style={{ color: 'var(--navy)', fontSize: 13 }}>{item.name}</strong><div className="muted" style={{ fontSize: 10, marginTop: 4 }}>{item.plot} · {item.floors} floors · {new Date(item.savedAt).toLocaleString()}</div></div>
+                  <div style={{ display: 'flex', gap: 7 }}><button className="btn btn-outline" onClick={() => loadDesign(item)}>Open</button><button className="btn btn-outline" onClick={() => persistDesigns(savedDesigns.filter((design) => design.id !== item.id))}>Delete</button></div>
+                </div>
+              ))}
+            </div>
+
+            <div className="card" style={{ padding: 22, marginTop: 20 }}>
+              <div className="eyebrow">05 / SHARE YOUR VISION</div>
               <h3 className="serif" style={{ fontSize: 26, color: 'var(--navy)', margin: '8px 0 16px' }}>Request a design consultation</h3>
               <div className="imagine-contact-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
                 <input className="field" aria-label="Your name" placeholder="Your name" value={name} onChange={(event) => setName(event.target.value)} />
