@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { PointerEvent } from 'react';
 import CustomerAccount from '@/components/CustomerAccount';
+import House3DPreview from '@/components/House3DPreview';
 import { getSupabase } from '@/lib/supabase';
 
 type Room = { id: number; name: string; x: number; y: number; w: number; h: number };
@@ -275,15 +276,7 @@ export default function Imagine() {
               <div className="eyebrow">03 / 3D CONCEPT VIEW</div>
               <h3 className="serif" style={{ fontSize: 26, color: 'var(--navy)', margin: '8px 0' }}>See the shape of your home</h3>
               <p className="muted" style={{ fontSize: 12, lineHeight: 1.7 }}>A live isometric massing preview based on your selected rooms and floor count. This is a visual concept, not a photorealistic render or construction model.</p>
-              <div className="home-3d-stage" aria-label="Isometric conceptual 3D house preview">
-                <div className="home-3d-ground"></div>
-                <div className="home-3d-house" data-style={style.toLowerCase()}>
-                  <div className="home-3d-roof"></div>
-                  <div className="home-3d-front"><span className="home-3d-window window-one"></span><span className="home-3d-window window-two"></span><span className="home-3d-door"></span></div>
-                  <div className="home-3d-side"><span className="home-3d-window window-three"></span></div>
-                  <div className="home-3d-floor-count">{floors === 'Custom' ? 'Custom floors' : floors + (floors === '1' ? ' floor' : ' floors')}</div>
-                </div>
-              </div>
+              <House3DPreview rooms={rooms} floors={floors} style={style} finish={finish} />
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap', marginTop: 10 }}>
                 <span className="muted" style={{ fontSize: 11 }}>{plot} · {bedrooms} bedrooms · {style}</span>
                 <span className="muted" style={{ fontSize: 11 }}>{rooms.length} room zones</span>
