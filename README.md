@@ -15,7 +15,7 @@ Private client website starter for Monarch Marketing — property discovery and 
 - Guided **Imagine Your Home** brief builder
 - Interactive room arrangement editor with pointer-based dragging, add/remove and keyboard-friendly arrow controls
 - Named design library persisted in the current browser, with open/delete and print-to-PDF concept handover
-- Isometric 3D-style house massing preview driven by the selected design brief (visual concept, not a photorealistic architectural model)
+- Interactive Three.js 3D house massing model with orbit/zoom controls, room arrangement and floor-count context (concept model, not a photorealistic architectural render)
 - Supabase email sign-up/sign-in component and customer-owned design table with Row Level Security; cloud account features activate after project configuration
 - Design brief handoff to WhatsApp (official Monarch number still needs configuration)
 - Contact page and consultation booking integration placeholders
