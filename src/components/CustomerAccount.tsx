@@ -20,6 +20,7 @@ export default function CustomerAccount() {
     });
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       setUserEmail(session?.user.email ?? null);
+      window.dispatchEvent(new Event('monarch-auth-changed'));
     });
     return () => subscription.unsubscribe();
   }, []);
