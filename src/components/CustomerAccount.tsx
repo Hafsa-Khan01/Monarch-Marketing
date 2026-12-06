@@ -4,10 +4,11 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { getSupabase } from '@/lib/supabase';
 
 export default function CustomerAccount() {
+  const [open, setOpen] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [userEmail, setUserEmail] = useState<string | null>(null);
-  const [mode, setMode] = useState<'signup' | 'signin'>('signup');
+  const [mode, setMode] = useState<'signup' | 'signin'>('signin');
   const [message, setMessage] = useState('');
   const [ready, setReady] = useState(false);
 
@@ -25,11 +26,20 @@ export default function CustomerAccount() {
     return () => subscription.unsubscribe();
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') setOpen(false);
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open]);
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const supabase = getSupabase();
     if (!supabase) {
-      setMessage('Account service needs the Supabase project settings and database setup before it can be used.');
+      setMessage('Account access will be available once Monarch completes the account service setup.');
       return;
     }
     const result = mode === 'signup'
@@ -37,7 +47,7 @@ export default function CustomerAccount() {
       : await supabase.auth.signInWithPassword({ email, password });
     if (result.error) { setMessage(result.error.message); return; }
     setUserEmail(result.data.session ? (result.data.user?.email ?? null) : null);
-    setMessage(mode === 'signup' ? 'Account created. Check your email to confirm before signing in.' : 'You are signed in.');
+    setMessage(mode === 'signup' ? 'Account created. Check your email to confirm your address.' : 'You are signed in.');
   }
 
   async function signOut() {
@@ -48,27 +58,53 @@ export default function CustomerAccount() {
   }
 
   return (
-    <section className="card" style={{ padding: 22, marginTop: 20 }}>
-      <div className="eyebrow">CUSTOMER ACCOUNT</div>
-      <h3 className="serif" style={{ fontSize: 25, color: 'var(--navy)', margin: '8px 0 14px' }}>Your Monarch account</h3>
-      {userEmail ? (
-        <div>
-          <p className="muted" style={{ fontSize: 12 }}>Signed in as <strong>{userEmail}</strong>.</p>
-          <button className="btn btn-outline" onClick={signOut}>Sign out</button>
+    <>
+      <button
+        type="button"
+        className="account-trigger"
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        onClick={() => { setOpen(true); setMessage(''); }}
+      >
+        <span aria-hidden="true">♙</span> {userEmail ? 'My account' : 'Account'}
+      </button>
+      {open && (
+        <div className="account-drawer-layer">
+          <button className="account-drawer-backdrop" type="button" aria-label="Close account panel" onClick={() => setOpen(false)} />
+          <aside className="account-drawer" role="dialog" aria-modal="true" aria-labelledby="account-drawer-title">
+            <div className="account-drawer-heading">
+              <div>
+                <div className="eyebrow">CUSTOMER ACCOUNT</div>
+                <h2 id="account-drawer-title" className="serif">Your Monarch account</h2>
+              </div>
+              <button type="button" className="account-close" aria-label="Close account panel" onClick={() => setOpen(false)}>×</button>
+            </div>
+            {userEmail ? (
+              <div className="account-signed-in">
+                <p className="muted">You are signed in as</p>
+                <strong>{userEmail}</strong>
+                <button className="btn btn-outline" type="button" onClick={signOut}>Sign out</button>
+              </div>
+            ) : (
+              <>
+                <div className="account-mode-switch" role="group" aria-label="Account action">
+                  <button type="button" className={mode === 'signup' ? 'active' : ''} aria-pressed={mode === 'signup'} onClick={() => { setMode('signup'); setMessage(''); }}>Create account</button>
+                  <button type="button" className={mode === 'signin' ? 'active' : ''} aria-pressed={mode === 'signin'} onClick={() => { setMode('signin'); setMessage(''); }}>Sign in</button>
+                </div>
+                <form onSubmit={submit} className="account-form">
+                  <label htmlFor="monarch-account-email">Email address</label>
+                  <input id="monarch-account-email" className="field" type="email" required autoComplete="email" placeholder="you@example.com" value={email} onChange={(event) => setEmail(event.target.value)} />
+                  <label htmlFor="monarch-account-password">Password</label>
+                  <input id="monarch-account-password" className="field" type="password" required minLength={8} autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} placeholder="At least 8 characters" value={password} onChange={(event) => setPassword(event.target.value)} />
+                  <button className="btn btn-primary" type="submit" disabled={!ready}>{mode === 'signup' ? 'Create customer account' : 'Sign in securely'}</button>
+                </form>
+                {!getSupabase() && <p className="account-note">Account sign-in activates after the Supabase project and public environment settings are configured.</p>}
+              </>
+            )}
+            {message && <p role="status" className="account-message">{message}</p>}
+          </aside>
         </div>
-      ) : (
-        <form onSubmit={submit} style={{ display: 'grid', gap: 10 }}>
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <button type="button" className="btn btn-outline" aria-pressed={mode === 'signup'} onClick={() => setMode('signup')}>Create account</button>
-            <button type="button" className="btn btn-outline" aria-pressed={mode === 'signin'} onClick={() => setMode('signin')}>Sign in</button>
-          </div>
-          <input className="field" type="email" required autoComplete="email" placeholder="Email address" value={email} onChange={(event) => setEmail(event.target.value)} />
-          <input className="field" type="password" required minLength={8} autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} placeholder="Password (at least 8 characters)" value={password} onChange={(event) => setPassword(event.target.value)} />
-          <button className="btn btn-primary" type="submit" disabled={!ready}>{mode === 'signup' ? 'Create customer account' : 'Sign in securely'}</button>
-        </form>
       )}
-      {message && <p role="status" className="muted" style={{ fontSize: 11, marginTop: 10 }}>{message}</p>}
-      {!getSupabase() && <p className="muted" style={{ fontSize: 10, lineHeight: 1.6 }}>Account sign-in activates after the Supabase project and public environment settings are configured.</p>}
-    </section>
+    </>
   );
 }
