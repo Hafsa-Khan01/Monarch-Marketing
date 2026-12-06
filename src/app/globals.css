@@ -301,3 +301,89 @@ img{max-width:100%}
   .home-hero-search{margin-top:27px}
   .hero-video-caption{left:16px;bottom:18px;font-size:8px}
 }
+
+
+/* Imagine Your Home — single cinematic design-studio hero */
+.imagine-hero{
+  position:relative;
+  isolation:isolate;
+  min-height:clamp(620px,78vh,790px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  text-align:center;
+  color:#fff;
+  background:#1c2c3b url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=2200&q=90') center 54%/cover no-repeat;
+}
+.imagine-hero-shade{
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(180deg,rgba(14,27,40,.55),rgba(14,27,40,.43) 48%,rgba(14,27,40,.68));
+}
+.imagine-hero-content{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding-top:70px;
+  padding-bottom:90px;
+}
+.imagine-hero-content .eyebrow{
+  color:#e7d4ad;
+  letter-spacing:.24em;
+  font-size:10px;
+}
+.imagine-hero h1{
+  max-width:900px;
+  margin:24px auto 20px;
+  color:#fff;
+  font-size:clamp(48px,7vw,86px);
+  font-weight:500;
+  line-height:1.04;
+  letter-spacing:-.035em;
+  text-wrap:balance;
+}
+.imagine-hero h1 em{color:#e4c995;font-weight:400}
+.imagine-hero-content>p{
+  max-width:620px;
+  margin:0 auto;
+  color:rgba(255,255,255,.9);
+  font-size:15px;
+  line-height:1.95;
+}
+.imagine-hero-cta{
+  display:inline-flex;
+  align-items:center;
+  gap:24px;
+  margin-top:34px;
+  padding:16px 23px;
+  background:#fff;
+  border:1px solid #fff;
+  color:var(--navy);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  text-decoration:none;
+  transition:background .2s ease,transform .2s ease;
+}
+.imagine-hero-cta span{font-size:18px;color:#a98c5c}
+.imagine-hero-cta:hover{background:#f0ece4;transform:translateY(-2px)}
+.imagine-hero-foot{
+  position:absolute;
+  bottom:25px;
+  left:20px;
+  right:20px;
+  color:rgba(255,255,255,.76);
+  font-size:9px;
+  letter-spacing:.22em;
+}
+@media(max-width:640px){
+  .imagine-hero{min-height:690px;background-position:58% center}
+  .imagine-hero-content{padding-top:45px;padding-bottom:75px}
+  .imagine-hero h1{font-size:clamp(43px,11.5vw,61px);margin:20px auto 17px}
+  .imagine-hero-content>p{font-size:13px;line-height:1.85}
+  .imagine-hero-cta{margin-top:27px;padding:15px 17px;font-size:10px}
+  .imagine-hero-foot{font-size:8px;letter-spacing:.14em;bottom:18px}
+}
