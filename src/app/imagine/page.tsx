@@ -182,31 +182,15 @@ export default function Imagine() {
 
   return (
     <main>
-      <section style={{ background: 'var(--ivory)', padding: '65px 0' }}>
-        <div className="container">
+      <section className="imagine-hero">
+        <div className="imagine-hero-shade" />
+        <div className="container imagine-hero-content">
           <div className="eyebrow">MONARCH DESIGN STUDIO</div>
-          <h1 className="serif" style={{ fontSize: 52, color: 'var(--navy)', fontWeight: 500, margin: '12px 0' }}>Imagine Your Home</h1>
-          <p className="muted" style={{ maxWidth: 680, lineHeight: 1.8 }}>Create a starting concept for your future home. Begin with guided choices, then arrange your own room layout in the editor.</p>
+          <h1 className="serif">Imagine the home<br /><em>you've always pictured.</em></h1>
+          <p>From the first idea to the finishing details, bring your dream home into focus. Choose your style, shape your spaces and start creating a place that feels like yours.</p>
+          <a className="btn imagine-hero-cta" href="#home-design-studio">Start designing your home <span aria-hidden="true">→</span></a>
         </div>
-      </section>
-
-      <section className="imagine-inspiration-section">
-        <div className="container imagine-inspiration-grid">
-          <div className="imagine-inspiration-copy">
-            <div className="eyebrow">FROM EMPTY PLOT TO A PLACE CALLED HOME</div>
-            <h2 className="serif">Imagine the journey.<br /><em>See a home take shape.</em></h2>
-            <p>Every home begins with an idea. Watch a plot transform through the stages of construction, then use the studio below to start shaping your own home concept.</p>
-          </div>
-          <div className="imagine-video-frame">
-            <iframe
-              src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fchandrakant.chauhan.14224%2Fvideos%2F1591011726004500%2F&show_text=false&width=1280"
-              title="From an empty plot to a completed home — construction journey"
-              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-              allowFullScreen
-              loading="lazy"
-            />
-          </div>
-        </div>
+        <div className="imagine-hero-foot">YOUR VISION&nbsp;&nbsp; · &nbsp;&nbsp;YOUR SPACE&nbsp;&nbsp; · &nbsp;&nbsp;YOUR HOME</div>
       </section>
 
       <section className="section">
