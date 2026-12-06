@@ -25,5 +25,5 @@ The GitHub Actions workflow passes these values to the static build. Push a new 
 ## Current limitations
 - Without the two GitHub Actions secrets and SQL setup, sign-up/sign-in and cloud sync remain unavailable. Browser-local design saves still work.
 - Supabase Auth email delivery and production redirect URLs must be configured in the client's Supabase project.
-- The current house view is an interactive isometric massing illustration, not a photorealistic 3D model. A true architectural 3D preview needs an approved 3D asset/model and a dedicated renderer.
+- The current house view is an interactive Three.js 3D massing model with orbit/zoom controls and generated room geometry. It is not a photorealistic architectural render; detailed finishes, exact construction geometry and a client-approved model require architectural source files.
 - Print concept plan is a preliminary concept handover only. It is not a professional architectural, structural, permit or construction drawing. A qualified architect/engineer must prepare and approve those deliverables.
