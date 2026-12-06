@@ -20,17 +20,29 @@ export const metadata = {
 export default function Home() {
   return (
     <main>
-      <section style={{ background: 'linear-gradient(90deg, rgba(24,39,55,.94), rgba(24,39,55,.48)), url(https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1800) center/cover', minHeight: 620, color: '#fff', display: 'flex', alignItems: 'center' }}>
-        <div className="container" style={{ paddingTop: 90, paddingBottom: 90 }}>
-          <div className="eyebrow">PROPERTY • DESIGN • CONSTRUCTION</div>
-          <h1 className="serif" style={{ fontSize: 'clamp(44px, 6.5vw, 76px)', fontWeight: 500, maxWidth: 760, lineHeight: 1.06, margin: '22px 0' }}>Find Your Property.<br />Build Your Dream Home.</h1>
-          <p style={{ maxWidth: 560, color: '#e2e7eb', lineHeight: 1.9, fontSize: 15 }}>A considered starting point for property exploration and custom home construction across Islamabad’s growing communities.</p>
-          <div style={{ display: 'flex', gap: 12, marginTop: 32, flexWrap: 'wrap' }}>
-            <Link className="btn btn-primary" href="/properties" style={{ background: 'var(--gold)', borderColor: 'var(--gold)' }}>Explore properties</Link>
-            <Link className="btn" href="/contact" style={{ color: '#fff', borderColor: '#fff' }}>Talk to Monarch</Link>
-          </div>
-          <div style={{ marginTop: 52, display: 'flex', gap: 28, flexWrap: 'wrap', color: '#e2e7eb', fontSize: 11, letterSpacing: '.12em', textTransform: 'uppercase' }}>
-            <span>Faisal Hills</span><span>•</span><span>B-17 Islamabad</span><span>•</span><span>Multi Gardens</span>
+      <section style={{ background: 'linear-gradient(90deg, rgba(24,39,55,.78), rgba(24,39,55,.30)), url(https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1800) center/cover', minHeight: 650, color: '#fff', display: 'flex', alignItems: 'center' }}>
+        <div className="container" style={{ paddingTop: 86, paddingBottom: 86, width: '100%' }}>
+          <div style={{ maxWidth: 850, margin: '0 auto', textAlign: 'center' }}>
+            <div className="eyebrow" style={{ color: '#f1e8d7' }}>MONARCH MARKETING · ISLAMABAD</div>
+            <h1 className="serif" style={{ fontSize: 'clamp(42px, 6.2vw, 72px)', fontWeight: 500, lineHeight: 1.08, margin: '20px auto 16px', maxWidth: 780 }}>Find a place to call home.</h1>
+            <p style={{ maxWidth: 610, margin: '0 auto', color: '#f0f2f4', lineHeight: 1.85, fontSize: 15 }}>Explore property opportunities, discover inspiring locations and plan a home that feels like yours.</p>
+            <div style={{ display: 'flex', justifyContent: 'center', gap: 9, flexWrap: 'wrap', margin: '30px 0 0' }}>
+              <Link href="/properties" className="btn" style={{ background: '#fff', color: 'var(--navy)', borderColor: '#fff' }}>Properties</Link>
+              <Link href="/construction" className="btn" style={{ color: '#fff', borderColor: 'rgba(255,255,255,.7)' }}>Construction</Link>
+              <Link href="/imagine" className="btn" style={{ color: '#fff', borderColor: 'rgba(255,255,255,.7)' }}>Design your home</Link>
+            </div>
+            <div className="card" style={{ maxWidth: 760, margin: '26px auto 0', padding: 10, background: '#fff', border: '1px solid rgba(255,255,255,.65)', borderRadius: 12, boxShadow: '0 18px 55px rgba(0,0,0,.22)' }}>
+              <form action="/properties" method="get" style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+                <span aria-hidden="true" style={{ color: 'var(--navy)', padding: '0 8px', fontSize: 19 }}>⌕</span>
+                <input name="search" aria-label="Search property locations" placeholder="Enter a location: Faisal Hills, B-17 or Multi Gardens" style={{ flex: '1 1 300px', minWidth: 0, border: 0, outline: 0, padding: '14px 5px', color: 'var(--navy)', background: 'transparent', fontSize: 14 }} />
+                <button type="submit" className="btn btn-primary" style={{ minWidth: 135, background: 'var(--navy)', borderColor: 'var(--navy)' }}>Search areas</button>
+              </form>
+            </div>
+            <div style={{ display: 'flex', justifyContent: 'center', gap: 20, flexWrap: 'wrap', marginTop: 22, color: '#f3f4f5', fontSize: 11, letterSpacing: '.08em', textTransform: 'uppercase' }}>
+              <Link href="/locations/faisal-hills" style={{ color: 'inherit' }}>Faisal Hills</Link>
+              <Link href="/locations/b-17" style={{ color: 'inherit' }}>B-17 Islamabad</Link>
+              <Link href="/locations/multi-gardens" style={{ color: 'inherit' }}>Multi Gardens</Link>
+            </div>
           </div>
         </div>
       </section>
