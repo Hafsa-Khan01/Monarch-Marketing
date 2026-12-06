@@ -5,8 +5,10 @@ Private client website starter for Monarch Marketing — property discovery and 
 ## Current development foundation
 - Next.js App Router + TypeScript
 - Balanced luxury visual direction (navy, warm ivory, slate blue, muted gold)
-- Responsive header with mobile navigation
-- Homepage with location discovery, design studio and construction pathways
+- Responsive header with mobile navigation and keyboard focus states
+- Page-specific SEO metadata for property, location, construction and contact pages
+- GitHub Pages static deployment workflow
+- Expanded homepage with property, construction and design pathways, focus locations and clear enquiry calls-to-action
 - Property discovery landing page (no fabricated listings)
 - Location page structures for Faisal Hills, B-17 Islamabad and Multi Gardens
 - Construction journey overview
@@ -16,6 +18,12 @@ Private client website starter for Monarch Marketing — property discovery and 
 - Contact page and consultation booking integration placeholders
 - Admin route clearly marked as not yet authenticated
 - No fabricated property inventory, testimonials, prices, approvals, amenities or construction guarantees
+
+## Public preview
+
+The current public preview is published at: https://hafsa-khan01.github.io/Monarch-Marketing/
+
+The site is an early client preview. It is not a production property portal or authenticated admin system.
 
 ## Run locally
 
@@ -39,4 +47,4 @@ npm run dev
 
 The floor-plan editor is a preliminary concept tool, not an architectural or structural drawing system. Final designs, dimensions, approvals and cost estimates require qualified professional review.
 
-**Project status:** Initial development skeleton. Not production-ready and not yet tested with a local production build.
+**Project status:** Public preview deployed. GitHub Actions static build and Pages deployment have passed for the deployed revision. The remaining production integrations and client-supplied content listed above are still required before launch as a live business platform.
