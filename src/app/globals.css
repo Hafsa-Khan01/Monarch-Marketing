@@ -64,3 +64,39 @@ img{max-width:100%}
 @keyframes account-drawer-in{from{transform:translateX(24px);opacity:.7}to{transform:translateX(0);opacity:1}}
 @media(max-width:1180px){.header-actions{margin-left:auto}}
 @media(prefers-reduced-motion:reduce){.account-drawer{animation:none}}
+
+/* Clean transparent homepage header layered over the hero video */
+.site-header{position:relative;z-index:50;background:#fff;border-bottom:1px solid #ecebe7}
+.site-header-inner{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand-lockup{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.brand-mark{width:42px;height:42px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--navy);font-family:Georgia,serif;font-size:17px}
+.brand-name{font-size:21px;color:var(--navy);line-height:1}
+.brand-sub{font-size:9px;letter-spacing:.32em;color:var(--gold);margin-top:5px}
+.site-header .desktop-nav{display:flex;align-items:center;gap:clamp(14px,2vw,28px);font-size:12px;font-weight:600}
+.site-header .desktop-nav a{white-space:nowrap}
+.site-header .header-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.site-header .mobile-menu-toggle{display:none;border:1px solid #d9dce0;background:white;color:var(--navy);padding:10px 13px;font-size:12px;font-weight:700}
+.site-header .mobile-nav{display:none;padding:8px 0 18px}
+.site-header .mobile-nav a{display:block;padding:12px 4px;border-top:1px solid #eee;font-size:13px;color:var(--navy)}
+.site-header:has(+ main .home-hero){position:absolute;top:0;left:0;width:100%;background:rgba(18,30,42,.18);border-bottom:1px solid rgba(255,255,255,.24);backdrop-filter:blur(5px)}
+.site-header:has(+ main .home-hero) .brand-mark{color:#fff;border-color:rgba(255,255,255,.7)}
+.site-header:has(+ main .home-hero) .brand-name,.site-header:has(+ main .home-hero) .desktop-nav a{color:#fff}
+.site-header:has(+ main .home-hero) .account-trigger{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.75);color:#fff}
+.site-header:has(+ main .home-hero) .mobile-menu-toggle{background:transparent;border-color:rgba(255,255,255,.7);color:#fff}
+@media(max-width:1180px){.site-header .desktop-nav{display:none!important}.site-header .mobile-menu-toggle{display:inline-flex;gap:10px;align-items:center}.site-header .mobile-nav{display:block}}
+@media(max-width:560px){.site-header-inner{min-height:70px}.brand-name{font-size:18px}.brand-mark{width:38px;height:38px}}
+/* Cinematic full-bleed homepage video hero */
+.home-hero{position:relative;isolation:isolate;min-height:760px;min-height:min(850px,100svh);display:flex;align-items:center;overflow:hidden;background:#182736;color:#fff}
+.home-hero-video{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:-2;pointer-events:none;transform:scale(1.18)}
+.home-hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,24,36,.78),rgba(12,24,36,.35) 58%,rgba(12,24,36,.28)),linear-gradient(0deg,rgba(12,24,36,.42),transparent 55%)}
+.home-hero-content{padding-top:150px;padding-bottom:100px;width:100%;max-width:1180px}
+.home-hero-content>div:first-child{color:#e7d9bd}
+.home-hero h1{font-size:clamp(44px,7vw,82px);font-weight:500;line-height:1.05;max-width:780px;margin:22px 0}
+.home-hero-content>p{max-width:570px;color:#edf0f2;line-height:1.85;font-size:16px}
+.home-hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.home-light-btn{background:#fff;color:var(--navy);border-color:#fff}
+.home-ghost-btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.75)}
+.home-hero-search{max-width:760px;margin-top:38px;padding:10px;border-radius:5px;background:rgba(255,255,255,.96);box-shadow:0 18px 55px rgba(0,0,0,.22)}
+.hero-video-caption{position:absolute;right:30px;bottom:25px;color:rgba(255,255,255,.78);font-size:9px;letter-spacing:.2em}
+@media(max-width:640px){.home-hero{min-height:790px}.home-hero-content{padding-top:130px;padding-bottom:90px}.home-hero h1{font-size:clamp(42px,12vw,62px)}.home-hero-search{margin-top:28px}.hero-video-caption{left:20px;right:20px;font-size:8px}}
+@media(prefers-reduced-motion:reduce){.home-hero-video{display:none}.home-hero{background:#26394f}}
