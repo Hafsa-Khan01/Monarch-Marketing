@@ -36,8 +36,8 @@ export default function CustomerAccount() {
       ? await supabase.auth.signUp({ email, password })
       : await supabase.auth.signInWithPassword({ email, password });
     if (result.error) { setMessage(result.error.message); return; }
-    setUserEmail(result.data.user?.email ?? null);
-    setMessage(mode === 'signup' ? 'Account created. Check your email if confirmation is enabled.' : 'You are signed in.');
+    setUserEmail(result.data.session ? (result.data.user?.email ?? null) : null);
+    setMessage(mode === 'signup' ? 'Account created. Check your email to confirm before signing in.' : 'You are signed in.');
   }
 
   async function signOut() {
