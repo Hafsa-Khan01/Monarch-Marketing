@@ -1,7 +1,7 @@
 import type { NextConfig } from 'next';
 
 const isGitHubActions = process.env.GITHUB_ACTIONS === 'true';
-const repoName = 'Monarch-Marketing';
+const repoName = 'Monarch-Marketing'; // GitHub Pages project-site path
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
