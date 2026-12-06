@@ -153,6 +153,17 @@ export default function Imagine() {
     setSaved(true);
   }
 
+  async function deleteDesign(item: SavedDesign) {
+    const supabase = getSupabase();
+    if (supabase && customerId) {
+      const { error } = await supabase.from('home_designs').delete().eq('id', item.id).eq('user_id', customerId);
+      if (error) return;
+      setSavedDesigns(savedDesigns.filter((design) => design.id !== item.id));
+      return;
+    }
+    persistDesigns(savedDesigns.filter((design) => design.id !== item.id));
+  }
+
   function loadDesign(item: SavedDesign) {
     setDesignName(item.name); setPlot(item.plot); setFloors(item.floors); setBedrooms(item.bedrooms); setStyle(item.style); setFinish(item.finish); setRooms(item.rooms); setSelected(null); setSaved(true);
   }
@@ -286,7 +297,7 @@ export default function Imagine() {
               {savedDesigns.length === 0 ? <p className="muted" style={{ fontSize: 12 }}>No saved designs yet. Name your concept and choose Save design.</p> : savedDesigns.map((item) => (
                 <div key={item.id} style={{ display: 'flex', justifyContent: 'space-between', gap: 12, alignItems: 'center', borderTop: '1px solid #e8e7e2', padding: '13px 0', flexWrap: 'wrap' }}>
                   <div><strong style={{ color: 'var(--navy)', fontSize: 13 }}>{item.name}</strong><div className="muted" style={{ fontSize: 10, marginTop: 4 }}>{item.plot} · {item.floors} floors · {new Date(item.savedAt).toLocaleString()}</div></div>
-                  <div style={{ display: 'flex', gap: 7 }}><button className="btn btn-outline" onClick={() => loadDesign(item)}>Open</button><button className="btn btn-outline" onClick={() => persistDesigns(savedDesigns.filter((design) => design.id !== item.id))}>Delete</button></div>
+                  <div style={{ display: 'flex', gap: 7 }}><button className="btn btn-outline" onClick={() => loadDesign(item)}>Open</button><button className="btn btn-outline" onClick={() => void deleteDesign(item)}>Delete</button></div>
                 </div>
               ))}
             </div>
