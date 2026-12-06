@@ -13,7 +13,10 @@ Private client website starter for Monarch Marketing — property discovery and 
 - Location page structures for Faisal Hills, B-17 Islamabad and Multi Gardens
 - Construction journey overview
 - Guided **Imagine Your Home** brief builder
-- Interactive room arrangement prototype with pointer-based dragging, add/remove and keyboard-friendly arrow controls
+- Interactive room arrangement editor with pointer-based dragging, add/remove and keyboard-friendly arrow controls
+- Named design library persisted in the current browser, with open/delete and print-to-PDF concept handover
+- Isometric 3D-style house massing preview driven by the selected design brief (visual concept, not a photorealistic architectural model)
+- Supabase email sign-up/sign-in component and customer-owned design table with Row Level Security; cloud account features activate after project configuration
 - Design brief handoff to WhatsApp (official Monarch number still needs configuration)
 - Contact page and consultation booking integration placeholders
 - Admin route clearly marked as not yet authenticated
@@ -38,13 +41,13 @@ npm run dev
 1. Run dependency installation, lint, production build and browser/device QA.
 2. Implement secure authentication and role-based admin access.
 3. Add PostgreSQL schema, server-side validation, protected APIs and audit logging.
-4. Persist property listings, inquiries, meeting bookings and saved design concepts.
-5. Add robust room editor constraints, dimensions, multi-floor editing, plan export and professional review.
-6. Add real 3D previews only after approved architectural models are provided.
+4. Configure the Supabase project, apply `supabase/schema.sql`, and add `NEXT_PUBLIC_SUPABASE_URL` plus `NEXT_PUBLIC_SUPABASE_ANON_KEY` as GitHub Actions repository secrets to activate customer accounts and private cloud-saved designs.
+5. Add validated room dimensions, collision constraints, proper multi-floor editing and a dimensioned architect-review package.
+6. Replace the current isometric 3D-style massing concept with an approved, detailed 3D model/render when architectural source files are supplied.
 7. Connect the client's verified WhatsApp number, email, calendar and hosting/domain accounts.
 8. Add actual property inventory, approved photographs, verified location facts and client-approved content.
 9. Add privacy policy, consent handling, spam protection, backups and operational monitoring.
 
-The floor-plan editor is a preliminary concept tool, not an architectural or structural drawing system. Final designs, dimensions, approvals and cost estimates require qualified professional review.
+The floor-plan editor and isometric house preview are preliminary concept tools, not architectural or structural drawing systems. The print action produces a concept handover sheet only; it is not a professional construction plan. Final dimensions, structural calculations, approvals and cost estimates require qualified professional review. Browser-only saves remain on that device until a customer signs in after Supabase is configured.
 
 **Project status:** Public preview deployed. GitHub Actions static build and Pages deployment have passed for the deployed revision. The remaining production integrations and client-supplied content listed above are still required before launch as a live business platform.
