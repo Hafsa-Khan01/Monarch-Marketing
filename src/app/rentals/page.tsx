@@ -30,7 +30,7 @@ export default function RentalsPage() {
     (query.trim() === '' || (r.title + ' ' + r.area).toLowerCase().includes(query.toLowerCase()))
   ), [area, type, beds, maxPrice, query]);
 
-  return <main style={{ background: '#f7f7f5', minHeight: '80vh' }}>
+  return <main className="rentals-page" style={{ background: '#f7f7f5', minHeight: '80vh' }}>
     <section style={{ background: 'linear-gradient(115deg,rgba(20,38,55,.94),rgba(38,57,79,.78)),url(https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1800&q=85) center/cover', color: '#fff', padding: '76px 0 58px' }}>
       <div className="container">
         <div className="eyebrow" style={{ color: '#e4d4b0' }}>MONARCH RENTALS</div>
