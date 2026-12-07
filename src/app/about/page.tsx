@@ -13,7 +13,7 @@ export const metadata = {
 
 export default function AboutPage() {
   return (
-    <main>
+    <main className="about-page">
       <section style={{ background: 'var(--ivory)', padding: '76px 0' }}>
         <div className="container">
           <div className="eyebrow">ABOUT MONARCH</div>
