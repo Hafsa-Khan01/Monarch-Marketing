@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function LocationPage() {
   return (
-    <main>
+    <main className="location-page">
       <section style={{ minHeight: 430, display: 'flex', alignItems: 'center', color: '#fff', background: 'linear-gradient(90deg,rgba(20,35,50,.88),rgba(20,35,50,.28)),url(https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1900&q=88) center/cover' }}>
         <div className="container" style={{ paddingTop: 86, paddingBottom: 86 }}>
           <div className="eyebrow" style={{ color: '#e4d4b0' }}>MONARCH MARKETING / LOCATION 03</div>
