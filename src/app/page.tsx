@@ -26,6 +26,7 @@ export default function Home() {
           <p>Discover considered property opportunities and bring your vision for home to life.</p>
           <div className="home-hero-actions">
             <Link href="/properties" className="btn home-light-btn">Explore properties</Link>
+            <Link href="/rentals" className="btn home-ghost-btn">Find rentals</Link>
             <Link href="/construction" className="btn home-ghost-btn">Build your home</Link>
           </div>
           <div className="home-hero-search"><HeroSearch /></div>
