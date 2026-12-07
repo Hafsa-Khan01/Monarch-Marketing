@@ -16,12 +16,9 @@ export default function Home() {
   return (
     <main className="monarch-home">
       <section className="home-hero">
-        <iframe
-          className="home-hero-video"
-          src="https://www.youtube.com/embed/o1FQc5beLN4?autoplay=1&mute=1&loop=1&playlist=o1FQc5beLN4&controls=0&modestbranding=1&rel=0&playsinline=1"
-          title="Real house construction timelapse from start to finish"
-          allow="autoplay; encrypted-media; picture-in-picture"
-        />
+        <video className="home-hero-video" autoPlay muted loop playsInline preload="metadata" poster="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=2200&q=85" aria-hidden="true">
+          <source src="https://videos.pexels.com/video-files/40807486/40807486-hd_1920_1080_30fps.mp4" type="video/mp4" />
+        </video>
         <div className="home-hero-shade" />
         <div className="container home-hero-content">
           <div className="eyebrow">MONARCH MARKETING · ISLAMABAD</div>
