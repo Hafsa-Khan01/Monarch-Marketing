@@ -1,3 +1,61 @@
-export const metadata = { title: 'B-17 Islamabad | Monarch Marketing', description: 'Explore the B-17 Islamabad location guide and enquire about verified property opportunities.' };
 import Link from 'next/link';
-export default function LocationPage(){return <main><section style={{background:'linear-gradient(115deg,rgba(31,49,68,.94),rgba(31,49,68,.62)),url(https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1600) center/cover',padding:'90px 0',color:'#fff'}}><div className="container"><div className="eyebrow">MONARCH MARKETING / LOCATION 02</div><h1 className="serif" style={{fontSize:'clamp(42px,6vw,62px)',fontWeight:500,margin:'15px 0'}}>B-17 Islamabad</h1><p style={{maxWidth:650,color:'#e2e7eb',lineHeight:1.8}}>Discover B-17 Islamabad through client-approved location information and verified property opportunities.</p><Link className="btn" href="/contact" style={{color:'#fff',borderColor:'#fff',marginTop:16}}>Ask about this location</Link></div></section><section className="section"><div className="container" style={{maxWidth:850}}><div className="eyebrow">LOCATION OVERVIEW</div><h2 className="serif" style={{fontSize:36,color:'var(--navy)',fontWeight:500}}>Local knowledge. Clear information.</h2><p className="muted" style={{lineHeight:1.9}}>This page is a structure for the client-approved area guide. Access routes, block details, development updates, amenities, maps, plot sizes and payment information will be added only after verification against reliable official or client-provided sources.</p><div className="card" style={{padding:24,marginTop:25}}><h3 className="serif" style={{color:'var(--navy)',fontSize:24}}>Available properties</h3><p className="muted" style={{fontSize:13,lineHeight:1.7}}>Verified listings for this location have not yet been supplied. No sample prices or availability are shown.</p><Link className="btn btn-primary" href="/contact">Register your interest</Link></div><div style={{marginTop:28}}><Link href="/properties" style={{color:'var(--navy)',fontSize:13,fontWeight:700}}>← Back to properties</Link></div></div></section></main>}
+
+export const metadata = {
+  title: 'B-17 Islamabad | Monarch Marketing',
+  description: 'Explore the B-17 Islamabad location guide and enquire about verified property opportunities with Monarch Marketing.',
+};
+
+export default function LocationPage() {
+  return (
+    <main>
+      <section style={{ minHeight: 430, display: 'flex', alignItems: 'center', color: '#fff', background: 'linear-gradient(90deg,rgba(20,35,50,.88),rgba(20,35,50,.28)),url(https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1900&q=88) center/cover' }}>
+        <div className="container" style={{ paddingTop: 86, paddingBottom: 86 }}>
+          <div className="eyebrow" style={{ color: '#e4d4b0' }}>MONARCH MARKETING / LOCATION 02</div>
+          <h1 className="serif" style={{ fontSize: 'clamp(42px,6vw,66px)', fontWeight: 500, margin: '16px 0', lineHeight: 1.1 }}>B-17 Islamabad</h1>
+          <p style={{ maxWidth: 610, color: '#edf0f2', lineHeight: 1.85, fontSize: 15 }}>Start your B-17 property search with a focused conversation about your requirements and the information available.</p>
+          <Link className="btn home-light-btn" href="/contact" style={{ marginTop: 18 }}>Ask about this location <span>↗</span></Link>
+        </div>
+      </section>
+
+      <section className="section" style={{ background: 'var(--ivory)' }}>
+        <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(270px,1fr))', gap: 42, alignItems: 'center' }}>
+          <div>
+            <div className="eyebrow">LOCATION GUIDE</div>
+            <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 38, fontWeight: 500, lineHeight: 1.2 }}>Make your next move with clear information.</h2>
+            <p className="muted" style={{ lineHeight: 1.9, fontSize: 14 }}>Use this page to begin a conversation about the area, your preferred property type and the details you need before making a decision. Monarch can share current information once it has been verified and approved for publication.</p>
+            <Link href="/contact" className="btn btn-primary">Request location details <span>↗</span></Link>
+          </div>
+          <div style={{ minHeight: 340, background: 'url(https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&q=85) center/cover' }} />
+        </div>
+      </section>
+
+      <section className="section" style={{ background: '#fff' }}>
+        <div className="container">
+          <div className="eyebrow">PLAN YOUR PROPERTY SEARCH</div>
+          <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 36, fontWeight: 500 }}>What would you like to know?</h2>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(210px,1fr))', gap: 14, marginTop: 25 }}>
+            {[
+              ['Property type', 'Tell us whether you are considering a residential or commercial option.'],
+              ['Size & budget', 'Share your preferred size range and approximate budget.'],
+              ['Current availability', 'Ask for up-to-date listings and availability confirmation.'],
+              ['Documentation', 'Request the relevant documents and details for independent review.'],
+            ].map(([title, copy], i) => (
+              <article key={title} className="card" style={{ padding: 22 }}>
+                <div className="eyebrow">0{i + 1}</div>
+                <h3 className="serif" style={{ color: 'var(--navy)', fontSize: 22, fontWeight: 500 }}>{title}</h3>
+                <p className="muted" style={{ fontSize: 13, lineHeight: 1.75 }}>{copy}</p>
+              </article>
+            ))}
+          </div>
+          <p className="muted" style={{ fontSize: 11, lineHeight: 1.7, marginTop: 20 }}>Images are illustrative and do not represent specific plots or listings. Prices, inventory, approvals, amenities, development status and documentation must be verified with the relevant parties.</p>
+          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 20, flexWrap: 'wrap', marginTop: 30 }}>
+            <Link href="/properties" style={{ color: 'var(--navy)', fontSize: 13, fontWeight: 700 }}>← Back to properties</Link>
+            <Link href="/locations/faisal-hills" style={{ color: 'var(--navy)', fontSize: 13 }}>Faisal Hills</Link>
+            <Link href="/locations/b-17" style={{ color: 'var(--navy)', fontSize: 13 }}>B-17 Islamabad</Link>
+            <Link href="/locations/multi-gardens" style={{ color: 'var(--navy)', fontSize: 13 }}>Multi Gardens</Link>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
