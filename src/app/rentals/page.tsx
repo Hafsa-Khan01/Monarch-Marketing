@@ -59,7 +59,7 @@ export default function RentalsPage() {
         </div>
       </div>
 
-      <div style={{ display:'grid',gridTemplateColumns:'minmax(0,1.65fr) minmax(250px,.85fr)',gap:20,alignItems:'start' }}>
+      <div className="listing-map-layout" style={{ display:'grid',gridTemplateColumns:'minmax(0,1.65fr) minmax(250px,.85fr)',gap:20,alignItems:'start' }}>
         <div>{filtered.length ? <div style={{ display:'grid',gap:14 }}>
           {filtered.map(r => <article key={r.id} style={{ display:'grid',gridTemplateColumns:'minmax(190px,42%) 1fr',background:'#fff',border:'1px solid #e6e6e2',overflow:'hidden',minHeight:220 }}>
             <div style={{ minHeight:220,position:'relative',background:`url("${r.image}") center/cover` }}>
@@ -88,6 +88,6 @@ export default function RentalsPage() {
       <p style={{ fontSize: 11, lineHeight: 1.8, color: '#78838b', marginTop: 28 }}>Important: These are illustrative sample cards to demonstrate the rental search experience, not confirmed live listings. Prices, availability, addresses, ownership and property details must be verified by Monarch Marketing before publication or enquiry decisions.</p>
       <div style={{ marginTop: 38, padding: 28, background: 'var(--navy)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 20, flexWrap: 'wrap' }}><div><div className="eyebrow">CAN'T FIND THE RIGHT FIT?</div><h3 className="serif" style={{ fontSize: 27, fontWeight: 500, margin: '8px 0' }}>Tell us what you are looking for.</h3></div><Link href="/contact" className="btn home-light-btn">Request rental assistance ↗</Link></div>
     </section>
-  <style jsx>{`@media(max-width:760px){.container{width:calc(100% - 30px)}article{grid-template-columns:1fr!important}article>div:first-child{min-height:220px!important}aside{position:relative!important;top:auto!important;height:300px!important;min-height:300px!important;margin-top:20px}}`}</style>
+  <style jsx>{`@media(max-width:760px){.container{width:calc(100% - 30px)}.listing-map-layout{grid-template-columns:1fr!important}article{grid-template-columns:1fr!important}article>div:first-child{min-height:220px!important}aside{position:relative!important;top:auto!important;height:300px!important;min-height:300px!important;margin-top:20px}}`}</style>
   </main>;
 }
