@@ -1,63 +1,27 @@
+"use client";
 import Link from 'next/link';
-
-export const metadata = {
-  title: 'Explore Properties | Monarch Marketing',
-  description: 'Explore Monarch Marketing focus locations in Islamabad and request details about verified property opportunities.',
-};
-
-const areas = [
-  { name: 'Faisal Hills', label: '01 / LOCATION', href: '/locations/faisal-hills', image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1400&q=88', copy: 'Explore the area and ask about current, verified property opportunities.' },
-  { name: 'B-17 Islamabad', label: '02 / LOCATION', href: '/locations/b-17', image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1400&q=88', copy: 'Get in touch for location guidance and available property information.' },
-  { name: 'Multi Gardens', label: '03 / LOCATION', href: '/locations/multi-gardens', image: 'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1400&q=88', copy: 'Discuss your requirements and request details for this focus area.' },
-];
-
-export default function Properties() {
-  return (
-    <main className="properties-page">
-      <section style={{ position: 'relative', minHeight: 430, display: 'flex', alignItems: 'center', overflow: 'hidden', background: 'linear-gradient(90deg,rgba(22,38,54,.88),rgba(22,38,54,.35)),url(https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=2000&q=90) center/cover', color: '#fff' }}>
-        <div className="container" style={{ position: 'relative', paddingTop: 85, paddingBottom: 85 }}>
-          <div className="eyebrow" style={{ color: '#e4d4b0' }}>PROPERTY COLLECTION · ISLAMABAD</div>
-          <h1 className="serif" style={{ fontSize: 'clamp(42px,6vw,68px)', fontWeight: 500, lineHeight: 1.08, maxWidth: 760, margin: '18px 0' }}>Find a place that<br /><em>feels like yours.</em></h1>
-          <p style={{ color: '#edf0f2', lineHeight: 1.85, maxWidth: 590, fontSize: 15 }}>Explore the locations Monarch Marketing focuses on, then speak with the team about your property goals and current verified opportunities.</p>
-          <Link href="/contact" className="btn home-light-btn" style={{ marginTop: 18 }}>Discuss your requirements <span>↗</span></Link>
-        </div>
-      </section>
-
-      <section className="section" style={{ background: 'var(--ivory)' }}>
-        <div className="container">
-          <div className="eyebrow">START WITH THE LOCATION</div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'end', gap: 24, flexWrap: 'wrap' }}>
-            <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 'clamp(32px,4vw,46px)', fontWeight: 500, margin: '12px 0 0' }}>Explore our focus areas.</h2>
-            <p className="muted" style={{ maxWidth: 390, lineHeight: 1.8, fontSize: 13, marginBottom: 4 }}>Choose an area to view its guide and send a focused enquiry. Listings will appear here once verified details are provided.</p>
-          </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))', gap: 20, marginTop: 36 }}>
-            {areas.map((area) => (
-              <Link href={area.href} key={area.name} style={{ display: 'block', color: 'inherit', textDecoration: 'none', background: '#fff', border: '1px solid #e8e4dc', overflow: 'hidden' }}>
-                <div style={{ height: 245, backgroundImage: `url("${area.image}")`, backgroundSize: 'cover', backgroundPosition: 'center' }} />
-                <div style={{ padding: '23px 24px 25px' }}>
-                  <div className="eyebrow">{area.label}</div>
-                  <h3 className="serif" style={{ color: 'var(--navy)', fontSize: 27, fontWeight: 500, margin: '10px 0' }}>{area.name}</h3>
-                  <p className="muted" style={{ fontSize: 13, lineHeight: 1.75, minHeight: 48 }}>{area.copy}</p>
-                  <span style={{ display: 'inline-block', marginTop: 12, color: 'var(--navy)', fontSize: 12, fontWeight: 700, borderBottom: '1px solid var(--gold)', paddingBottom: 6 }}>Explore location <span aria-hidden="true">↗</span></span>
-                </div>
-              </Link>
-            ))}
-          </div>
-          <p className="muted" style={{ fontSize: 11, lineHeight: 1.7, marginTop: 22 }}>Images are illustrative and do not represent specific plots or listings. Inventory, prices, availability, approvals and development details must be confirmed directly before any decision.</p>
-        </div>
-      </section>
-
-      <section className="section" style={{ background: '#fff' }}>
-        <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(270px,1fr))', gap: 40, alignItems: 'center' }}>
-          <div>
-            <div className="eyebrow">A MORE PERSONAL SEARCH</div>
-            <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 38, fontWeight: 500, lineHeight: 1.2 }}>The right property starts with the right questions.</h2>
-            <p className="muted" style={{ lineHeight: 1.85, fontSize: 14 }}>Share your preferred area, property type, size and budget. Monarch can guide the conversation around your requirements and the information available.</p>
-            <Link href="/contact" className="btn btn-primary">Send a property enquiry <span>↗</span></Link>
-          </div>
-          <div style={{ minHeight: 330, background: 'url(https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1200&q=85) center/cover' }} />
-        </div>
-      </section>
-    </main>
-  );
-}
+import {useMemo,useState} from 'react';
+const homes=[
+{id:1,title:'Modern family home',area:'B-17 Islamabad',type:'House',price:28500000,beds:5,baths:5,size:'10 Marla',img:'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1100&q=88'},
+{id:2,title:'Contemporary residence',area:'Faisal Hills',type:'House',price:19500000,beds:4,baths:4,size:'8 Marla',img:'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1100&q=88'},
+{id:3,title:'Light-filled apartment',area:'B-17 Islamabad',type:'Apartment',price:12500000,beds:3,baths:2,size:'1,350 sq ft',img:'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1100&q=88'},
+{id:4,title:'Elegant modern home',area:'Multi Gardens',type:'House',price:22500000,beds:4,baths:4,size:'5 Marla',img:'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1100&q=88'}];
+const money=(n:number)=>'PKR '+n.toLocaleString('en-PK');
+export default function Properties(){
+const [area,A]=useState('All areas'),[type,T]=useState('Any type'),[beds,B]=useState('Any'),[budget,P]=useState('Any'),[q,Q]=useState(''),[saved,S]=useState<number[]>([]);
+const list=useMemo(()=>homes.filter(h=>(area==='All areas'||h.area===area)&&(type==='Any type'||h.type===type)&&(beds==='Any'||h.beds>=+beds)&&(budget==='Any'||h.price<=+budget)&&(!q||(h.title+' '+h.area).toLowerCase().includes(q.toLowerCase()))),[area,type,beds,budget,q]);
+return <main style={{background:'#f7f7f5',minHeight:'80vh'}}>
+<section style={{background:'linear-gradient(110deg,rgba(18,34,49,.94),rgba(38,57,79,.72)),url(https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1900&q=88) center/cover',color:'#fff',padding:'72px 0 55px'}}><div className="container"><div className="eyebrow" style={{color:'#e4d4b0'}}>MONARCH PROPERTY SEARCH</div><h1 className="serif" style={{fontSize:'clamp(40px,6vw,68px)',lineHeight:1.06,fontWeight:500,maxWidth:760,margin:'15px 0'}}>Discover a home<br/><em style={{color:'#d9c49c'}}>worth coming home to.</em></h1><p style={{maxWidth:570,color:'#edf0f2',fontSize:14,lineHeight:1.8}}>Explore homes and apartments across our Islamabad focus locations.</p><div style={{display:'flex',gap:10,flexWrap:'wrap',marginTop:24,maxWidth:820}}><input value={q} onChange={e=>Q(e.target.value)} placeholder="Enter a location, community or keyword" aria-label="Search properties" style={{flex:'1 1 280px',minHeight:48,padding:'0 15px',border:0,borderRadius:3}}/><Link href="/rentals" className="btn home-light-btn">Explore rentals ↗</Link></div></div></section>
+<section className="container" style={{paddingTop:28,paddingBottom:80}}>
+<div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(145px,1fr))',gap:12,background:'#fff',padding:17,border:'1px solid #e7e7e3'}}>
+<label style={{fontSize:10,color:'#536170',fontWeight:700}}>LOCATION<select className="field" value={area} onChange={e=>A(e.target.value)} style={{display:'block',marginTop:7}}><option>All areas</option><option>Faisal Hills</option><option>B-17 Islamabad</option><option>Multi Gardens</option></select></label>
+<label style={{fontSize:10,color:'#536170',fontWeight:700}}>PROPERTY TYPE<select className="field" value={type} onChange={e=>T(e.target.value)} style={{display:'block',marginTop:7}}><option>Any type</option><option>House</option><option>Apartment</option></select></label>
+<label style={{fontSize:10,color:'#536170',fontWeight:700}}>BEDROOMS<select className="field" value={beds} onChange={e=>B(e.target.value)} style={{display:'block',marginTop:7}}><option value="Any">Any</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option></select></label>
+<label style={{fontSize:10,color:'#536170',fontWeight:700}}>MAXIMUM PRICE<select className="field" value={budget} onChange={e=>P(e.target.value)} style={{display:'block',marginTop:7}}><option value="Any">Any budget</option><option value="15000000">PKR 15 million</option><option value="20000000">PKR 20 million</option><option value="25000000">PKR 25 million</option><option value="30000000">PKR 30 million</option></select></label></div>
+<div style={{display:'flex',justifyContent:'space-between',alignItems:'end',gap:16,flexWrap:'wrap',margin:'30px 0 20px'}}><div><div className="eyebrow">HOMES TO EXPLORE</div><h2 className="serif" style={{fontSize:30,fontWeight:500,color:'var(--navy)',margin:'8px 0 0'}}>{list.length} properties matching your search</h2></div><button className="btn btn-outline" onClick={()=>{A('All areas');T('Any type');B('Any');P('Any');Q('')}}>Reset filters</button></div>
+<div style={{display:'grid',gridTemplateColumns:'minmax(0,1.65fr) minmax(250px,.85fr)',gap:20,alignItems:'start'}}>
+<div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(245px,1fr))',gap:17}}>{list.map(h=><article key={h.id} style={{background:'#fff',border:'1px solid #e5e5e1',overflow:'hidden'}}><div style={{height:205,position:'relative',backgroundImage:'url("'+h.img+'")',backgroundPosition:'center',backgroundSize:'cover'}}><span style={{position:'absolute',left:13,top:13,background:'#fff',padding:'7px 10px',fontSize:9,fontWeight:700,color:'var(--navy)'}}>FOR SALE</span><button onClick={()=>S(s=>s.includes(h.id)?s.filter(x=>x!==h.id):[...s,h.id])} aria-label="Save property" style={{position:'absolute',right:12,top:11,width:36,height:36,border:0,borderRadius:'50%',background:'#fff',color:saved.includes(h.id)?'#b24d55':'var(--navy)',fontSize:19,cursor:'pointer'}}>{saved.includes(h.id)?'♥':'♡'}</button></div><div style={{padding:17}}><div style={{fontSize:10,color:'#75818b'}}>{h.area} · {h.type}</div><h3 className="serif" style={{fontSize:20,fontWeight:500,color:'var(--navy)',margin:'8px 0'}}>{h.title}</h3><div style={{fontSize:18,fontWeight:700,color:'var(--navy)'}}>{money(h.price)}</div><div style={{display:'flex',gap:12,borderTop:'1px solid #ecece8',paddingTop:13,marginTop:13,fontSize:10,color:'#65727e'}}><span>{h.beds} beds</span><span>{h.baths} baths</span><span>{h.size}</span></div><Link href="/contact" className="btn btn-outline" style={{width:'100%',marginTop:16}}>Enquire about home ↗</Link></div></article>)}{!list.length&&<p>No properties match those filters.</p>}</div>
+<aside style={{position:'sticky',top:18,minHeight:500,border:'1px solid #d7ded9',background:'#e8eee9',overflow:'hidden'}}><div style={{position:'absolute',inset:0,opacity:.8,backgroundImage:'linear-gradient(28deg,transparent 47%,#fff 48%,#fff 50%,transparent 51%),linear-gradient(115deg,transparent 46%,#fff 47%,#fff 49%,transparent 50%)',backgroundSize:'125px 100px,175px 135px'}}/><div style={{position:'relative',padding:18}}><div style={{background:'#fff',padding:'11px 13px',fontSize:11,fontWeight:700,color:'var(--navy)'}}>Explore focus locations</div><div style={{display:'grid',gap:12,marginTop:28}}>{['Faisal Hills','B-17 Islamabad','Multi Gardens'].map((n,i)=><button key={n} onClick={()=>A(n)} style={{justifySelf:i===1?'end':'start',border:'1px solid #d5ddd8',background:'#fff',padding:'12px 14px',fontSize:11,color:'var(--navy)',boxShadow:'0 4px 14px #26394f18',cursor:'pointer'}}>⌖ {n}</button>)}</div><p style={{position:'absolute',top:420,left:18,right:18,fontSize:10,lineHeight:1.7,color:'#5d6c68'}}>Map preview · Live map pins require verified property coordinates and map integration.</p></div></aside></div>
+<p style={{fontSize:10,lineHeight:1.8,color:'#78838b',marginTop:25}}>Property photos are illustrative. Listings and prices shown are sample design content, not confirmed inventory. Availability and details must be verified before publication.</p>
+<div style={{marginTop:34,padding:26,background:'var(--navy)',color:'#fff',display:'flex',alignItems:'center',justifyContent:'space-between',gap:18,flexWrap:'wrap'}}><div><div className="eyebrow">LOOKING TO RENT INSTEAD?</div><h3 className="serif" style={{fontSize:26,fontWeight:500,margin:'8px 0'}}>Explore homes available for rent.</h3></div><Link href="/rentals" className="btn home-light-btn">Browse rentals ↗</Link></div>
+</section></main>}
