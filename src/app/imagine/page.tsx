@@ -181,7 +181,7 @@ export default function Imagine() {
   }
 
   return (
-    <main>
+    <main className="imagine-page">
       <section className="imagine-hero">
         <video className="imagine-hero-video" autoPlay muted loop playsInline preload="metadata" poster="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=2200&q=85" aria-hidden="true">
           <source src="https://videos.pexels.com/video-files/5348778/5348778-hd_1920_1080_30fps.mp4" type="video/mp4" />
