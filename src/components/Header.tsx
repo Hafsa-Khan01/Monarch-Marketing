@@ -5,7 +5,7 @@ import CustomerAccount from '@/components/CustomerAccount';
 
 export default function Header(){
  const [open,setOpen]=useState(false);
- const links=[['Properties','/properties'],['Locations','/locations/faisal-hills'],['Construction','/construction'],['About','/about'],['Contact','/contact']];
+ const links=[['Buy / Properties','/properties'],['Rent','/rentals'],['Locations','/locations/faisal-hills'],['Construction','/construction'],['About','/about'],['Contact','/contact']];
  return <header className="site-header">
   <div className="container site-header-inner">
    <Link href="/" className="brand-lockup" onClick={()=>setOpen(false)}><div className="brand-mark">MM</div><div><div className="brand-name serif">MONARCH</div><div className="brand-sub">MARKETING</div></div></Link>
