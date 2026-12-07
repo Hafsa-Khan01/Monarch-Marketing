@@ -395,3 +395,29 @@ img{max-width:100%}
 .imagine-hero-shade{z-index:-1;background:linear-gradient(180deg,rgba(14,27,40,.48),rgba(14,27,40,.34) 48%,rgba(14,27,40,.66))}
 @media(max-width:640px){.imagine-hero-video{min-width:177.78vh;min-height:100%;height:56.25vw}}
 @media(prefers-reduced-motion:reduce){.imagine-hero-video{display:none}}
+
+/* Site-wide transparent navigation header */
+.site-header{
+  background:transparent!important;
+  border-bottom:1px solid rgba(38,57,79,.12)!important;
+  box-shadow:none!important;
+}
+.site-header .brand-name,
+.site-header .desktop-nav a{color:var(--navy)}
+.site-header .brand-sub{color:var(--gold)}
+.site-header .brand-mark{
+  color:var(--navy);
+  background:transparent;
+}
+.site-header .account-trigger{
+  background:transparent;
+  color:var(--navy);
+  border-color:rgba(38,57,79,.35);
+}
+.site-header .mobile-menu-toggle{
+  background:transparent;
+  color:var(--navy);
+  border-color:rgba(38,57,79,.35);
+}
+.site-header .mobile-nav{background:transparent}
+.site-header .mobile-nav a{background:transparent}
