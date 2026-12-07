@@ -53,38 +53,41 @@ export default function RentalsPage() {
 
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 15, flexWrap: 'wrap', margin: '30px 0 20px' }}>
         <div><div className="eyebrow">AVAILABLE TO EXPLORE</div><h2 className="serif" style={{ color: 'var(--navy)', fontWeight: 500, fontSize: 30, margin: '8px 0 0' }}>{filtered.length} rental matches</h2></div>
-        <div style={{ display: 'flex', gap: 6, background: '#fff', padding: 4, border: '1px solid #e2e3e0' }}>
+        <div style={{ display: 'none', gap: 6, background: '#fff', padding: 4, border: '1px solid #e2e3e0' }}>
           <button onClick={() => setView('list')} aria-pressed={view === 'list'} style={{ border: 0, padding: '10px 15px', background: view === 'list' ? 'var(--navy)' : '#fff', color: view === 'list' ? '#fff' : 'var(--navy)', cursor: 'pointer', fontSize: 12 }}>☷ List</button>
           <button onClick={() => setView('map')} aria-pressed={view === 'map'} style={{ border: 0, padding: '10px 15px', background: view === 'map' ? 'var(--navy)' : '#fff', color: view === 'map' ? '#fff' : 'var(--navy)', cursor: 'pointer', fontSize: 12 }}>⌖ Map</button>
         </div>
       </div>
 
-      {view === 'map' && <div style={{ minHeight: 260, marginBottom: 22, padding: 25, background: 'linear-gradient(135deg,#e9eee9,#dfe7e5)', border: '1px solid #d5ddd9', position: 'relative', overflow: 'hidden' }}>
-        <div style={{ position: 'absolute', inset: 0, opacity: .5, backgroundImage: 'linear-gradient(28deg,transparent 47%,#fff 48%,#fff 50%,transparent 51%),linear-gradient(115deg,transparent 46%,#fff 47%,#fff 49%,transparent 50%)', backgroundSize: '150px 110px,190px 130px' }} />
-        <div style={{ position: 'relative', display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          {['Faisal Hills','B-17 Islamabad','Multi Gardens'].map((name,i)=><button key={name} onClick={()=>setArea(name)} style={{ border: '1px solid #c8d2ce', background: '#fff', color: 'var(--navy)', padding: '12px 16px', boxShadow: '0 4px 14px #26394f18', cursor: 'pointer' }}>⌖ {name}</button>)}
-        </div>
-        <p style={{ position: 'relative', color: '#586a68', fontSize: 11, marginTop: 70 }}>Area selector preview · Connect verified map and listing coordinates for live property pins.</p>
-      </div>}
-
-      {filtered.length ? <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(265px,1fr))', gap: 20 }}>
-        {filtered.map(r => <article key={r.id} style={{ background: '#fff', border: '1px solid #e6e6e2', overflow: 'hidden' }}>
-          <div style={{ height: 215, position: 'relative', background: `url("${r.image}") center/cover` }}>
-            <span style={{ position: 'absolute', left: 14, top: 14, background: '#fff', color: 'var(--navy)', padding: '7px 10px', fontSize: 10, fontWeight: 700 }}>{r.tag}</span>
-            <button onClick={() => setSaved(s => s.includes(r.id) ? s.filter(id => id !== r.id) : [...s,r.id])} aria-label={saved.includes(r.id) ? 'Remove saved rental' : 'Save rental'} style={{ position: 'absolute', right: 14, top: 12, width: 36, height: 36, border: 0, borderRadius: '50%', background: '#fff', color: saved.includes(r.id) ? '#b24d55' : 'var(--navy)', fontSize: 19, cursor: 'pointer' }}>{saved.includes(r.id) ? '♥' : '♡'}</button>
+      <div style={{ display:'grid',gridTemplateColumns:'minmax(0,1.65fr) minmax(250px,.85fr)',gap:20,alignItems:'start' }}>
+        <div>{filtered.length ? <div style={{ display:'grid',gap:14 }}>
+          {filtered.map(r => <article key={r.id} style={{ display:'grid',gridTemplateColumns:'minmax(190px,42%) 1fr',background:'#fff',border:'1px solid #e6e6e2',overflow:'hidden',minHeight:220 }}>
+            <div style={{ minHeight:220,position:'relative',background:`url("${r.image}") center/cover` }}>
+              <span style={{ position:'absolute',left:14,top:14,background:'#fff',color:'var(--navy)',padding:'7px 10px',fontSize:10,fontWeight:700 }}>{r.tag}</span>
+              <button onClick={() => setSaved(s => s.includes(r.id) ? s.filter(id => id !== r.id) : [...s,r.id])} aria-label={saved.includes(r.id) ? 'Remove saved rental' : 'Save rental'} style={{ position:'absolute',right:14,top:12,width:36,height:36,border:0,borderRadius:'50%',background:'#fff',color:saved.includes(r.id)?'#b24d55':'var(--navy)',fontSize:19,cursor:'pointer' }}>{saved.includes(r.id)?'♥':'♡'}</button>
+            </div>
+            <div style={{ padding:'20px 22px',display:'flex',flexDirection:'column',justifyContent:'center' }}>
+              <div style={{ color:'#71808c',fontSize:11 }}>{r.area} · FOR RENT</div>
+              <h3 className="serif" style={{ color:'var(--navy)',fontSize:23,fontWeight:500,margin:'8px 0' }}>{r.title}</h3>
+              <div style={{ color:'var(--navy)',fontSize:20,fontWeight:700 }}>{money(r.price)}</div>
+              <div style={{ display:'flex',gap:16,flexWrap:'wrap',borderTop:'1px solid #ecece8',paddingTop:14,marginTop:15,color:'#65727e',fontSize:11 }}><span>▣ {r.beds} beds</span><span>▤ {r.baths} baths</span><span>⌂ {r.size}</span></div>
+              <Link href="/contact" className="btn btn-outline" style={{ alignSelf:'flex-start',marginTop:16 }}>Ask about this property ↗</Link>
+            </div>
+          </article>)}
+        </div> : <div style={{ background:'#fff',padding:45,textAlign:'center',border:'1px solid #e6e6e2' }}><h3 className="serif" style={{ color:'var(--navy)',fontSize:25 }}>No rentals match those filters.</h3><p className="muted" style={{ fontSize:13 }}>Try a wider budget or choose another area.</p></div>}</div>
+        <aside style={{ position:'sticky',top:18,minHeight:560,height:'min(72vh,760px)',border:'1px solid #d5ddd9',background:'#e8eee9',overflow:'hidden' }}>
+          <div style={{ position:'absolute',inset:0,opacity:.8,backgroundImage:'linear-gradient(28deg,transparent 47%,#fff 48%,#fff 50%,transparent 51%),linear-gradient(115deg,transparent 46%,#fff 47%,#fff 49%,transparent 50%)',backgroundSize:'125px 100px,175px 135px' }} />
+          <div style={{ position:'relative',padding:18 }}>
+            <div style={{ background:'#fff',padding:'11px 13px',fontSize:11,fontWeight:700,color:'var(--navy)' }}>Map view · Islamabad region</div>
+            <div style={{ display:'grid',gap:12,marginTop:28 }}>{['Faisal Hills','B-17 Islamabad','Multi Gardens'].map((name,i)=><button key={name} onClick={()=>setArea(name)} style={{ justifySelf:i===1?'end':'start',border:'1px solid #d5ddd8',background:'#fff',padding:'12px 14px',fontSize:11,color:'var(--navy)',boxShadow:'0 4px 14px #26394f18',cursor:'pointer' }}>⌖ {name}</button>)}</div>
+            <p style={{ position:'absolute',top:470,left:18,right:18,fontSize:10,lineHeight:1.7,color:'#5d6c68' }}>Interactive area filters · Live map tiles and property pins can be connected when verified coordinates are available.</p>
           </div>
-          <div style={{ padding: 19 }}>
-            <div style={{ color: '#71808c', fontSize: 11 }}>{r.area} · FOR RENT</div>
-            <h3 className="serif" style={{ color: 'var(--navy)', fontSize: 21, fontWeight: 500, margin: '8px 0' }}>{r.title}</h3>
-            <div style={{ color: 'var(--navy)', fontSize: 18, fontWeight: 700 }}>{money(r.price)}</div>
-            <div style={{ display: 'flex', gap: 15, borderTop: '1px solid #ecece8', paddingTop: 14, marginTop: 15, color: '#65727e', fontSize: 11 }}><span>{r.beds} beds</span><span>{r.baths} baths</span><span>{r.size}</span></div>
-            <Link href="/contact" className="btn btn-outline" style={{ width: '100%', marginTop: 18 }}>Ask about this property ↗</Link>
-          </div>
-        </article>)}
-      </div> : <div style={{ background: '#fff', padding: 45, textAlign: 'center', border: '1px solid #e6e6e2' }}><h3 className="serif" style={{ color: 'var(--navy)', fontSize: 25 }}>No rentals match those filters.</h3><p className="muted" style={{ fontSize: 13 }}>Try a wider budget or choose another area.</p></div>}
+        </aside>
+      </div>
 
       <p style={{ fontSize: 11, lineHeight: 1.8, color: '#78838b', marginTop: 28 }}>Important: These are illustrative sample cards to demonstrate the rental search experience, not confirmed live listings. Prices, availability, addresses, ownership and property details must be verified by Monarch Marketing before publication or enquiry decisions.</p>
       <div style={{ marginTop: 38, padding: 28, background: 'var(--navy)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 20, flexWrap: 'wrap' }}><div><div className="eyebrow">CAN'T FIND THE RIGHT FIT?</div><h3 className="serif" style={{ fontSize: 27, fontWeight: 500, margin: '8px 0' }}>Tell us what you are looking for.</h3></div><Link href="/contact" className="btn home-light-btn">Request rental assistance ↗</Link></div>
     </section>
+  <style jsx>{`@media(max-width:760px){.container{width:calc(100% - 30px)}article{grid-template-columns:1fr!important}article>div:first-child{min-height:220px!important}aside{position:relative!important;top:auto!important;height:300px!important;min-height:300px!important;margin-top:20px}}`}</style>
   </main>;
 }
