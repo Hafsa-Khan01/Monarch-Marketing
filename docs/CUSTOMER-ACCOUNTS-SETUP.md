@@ -1,29 +1,51 @@
-# Monarch customer accounts and cloud design setup
+# Monarch Supabase setup: customer accounts and admin dashboard
 
-The website is deployed as a static GitHub Pages site. Customer authentication and private design storage use Supabase from the browser; the public anon key is expected to be exposed to the browser and is protected by the table's Row Level Security policies. Never put a Supabase service-role key in this repository or in a `NEXT_PUBLIC_` variable.
+The GitHub Pages site uses Supabase Auth and the browser-safe publishable/anon key. Database Row Level Security (RLS) protects customer and admin data. Never put a Supabase service-role key in GitHub, browser code, or a `NEXT_PUBLIC_` variable.
 
 ## 1. Create the Supabase project
-1. Create a Supabase project in the client's own account.
+1. Create a Supabase project in the client's own Supabase account.
 2. Open **Project Settings → API** and copy the Project URL and publishable/anon key.
 3. Open **SQL Editor** and run the complete `supabase/schema.sql` script from this repository.
-4. In **Authentication → URL Configuration**, add the deployed GitHub Pages URL as the Site URL and add the Imagine page URL to the allowed redirect URLs if email confirmation is enabled.
+4. In **Authentication → URL Configuration**, set the Site URL to `https://hafsa-khan01.github.io` and add `https://hafsa-khan01.github.io/Monarch-Marketing/**` to allowed redirect URLs.
 
-## 2. Configure GitHub Pages build
-In the repository, open **Settings → Secrets and variables → Actions → New repository secret** and add:
-- `NEXT_PUBLIC_SUPABASE_URL` — the Supabase Project URL.
-- `NEXT_PUBLIC_SUPABASE_ANON_KEY` — the Supabase publishable/anon key.
+## 2. Configure GitHub Pages
+In repository **Settings → Secrets and variables → Actions**, create these repository secrets:
+- `NEXT_PUBLIC_SUPABASE_URL` — Supabase Project URL.
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY` — Supabase publishable/anon key.
 
-The GitHub Actions workflow passes these values to the static build. Push a new commit or manually run the Pages workflow after adding them.
+The GitHub Actions deployment workflow passes these values to the Next.js static build. Push a commit or run the Pages workflow again after saving the secrets.
 
-## 3. Verify
-1. Open the public site's Imagine Your Home page.
-2. Create a test customer account and confirm the email if Supabase email confirmation is enabled.
-3. Sign in, save a named design, refresh the page, and verify it remains in the account design library.
-4. Create a second test account and confirm it cannot see the first account's designs.
-5. Test delete and sign-out.
+## 3. Create the first administrator
+1. Open the public website and create a customer account using the email address that should own the admin workspace.
+2. Confirm the email if Supabase email confirmation is enabled.
+3. In Supabase **SQL Editor**, promote only that exact account using the real email address:
 
-## Current limitations
-- Without the two GitHub Actions secrets and SQL setup, sign-up/sign-in and cloud sync remain unavailable. Browser-local design saves still work.
-- Supabase Auth email delivery and production redirect URLs must be configured in the client's Supabase project.
-- The current house view is an interactive Three.js 3D massing model with orbit/zoom controls and generated room geometry. It is not a photorealistic architectural render; detailed finishes, exact construction geometry and a client-approved model require architectural source files.
-- Print concept plan is a preliminary concept handover only. It is not a professional architectural, structural, permit or construction drawing. A qualified architect/engineer must prepare and approve those deliverables.
+```sql
+update public.profiles
+set role = 'admin'
+where email = 'YOUR_REAL_ADMIN_EMAIL';
+```
+
+4. Confirm exactly one row was updated. Do not promote an email address you have not verified.
+5. Open `https://hafsa-khan01.github.io/Monarch-Marketing/admin/` and sign in with that account.
+
+## 4. Verify
+- Add a test property as a draft and confirm it appears in Properties.
+- Submit a test enquiry through the public website once the contact form is wired to the `enquiries` table; verify it appears in the admin.
+- Confirm a normal customer account cannot open the admin workspace.
+- Confirm published properties are public and drafts are visible only to admins.
+
+## What the admin currently connects
+- Supabase email/password authentication and admin-role check.
+- Live property counts, inventory, rental inventory, and create-property action.
+- Live enquiry list and enquiry status updates.
+- Live counts for customer profiles, bookings, payments and saved AI designs.
+
+## Remaining production integration
+- Detailed customer, booking, payment and AI-design record screens/actions.
+- Connect public property search and contact/booking forms to these tables.
+- Payment gateway checkout and signed server-side webhooks. Never mark a payment as paid from browser input.
+- Production email templates, password reset, MFA policy, backups, monitoring and rate limits.
+- Admin account creation/invitation workflow and audit logs.
+
+**Important:** Until the client creates the Supabase project, runs the SQL, and adds the two GitHub Actions secrets, the live admin sign-in cannot authenticate. The frontend must not show sample metrics as business data. No service-role secret is required in the browser.
