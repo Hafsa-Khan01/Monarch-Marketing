@@ -1,71 +1,80 @@
 "use client";
-import { useState } from "react";
-import { LayoutDashboard, Building2, KeyRound, MessageSquareText, Users, CalendarDays, CreditCard, WandSparkles, Settings, Search, Bell, Plus, ArrowUpRight, MoreHorizontal, MapPin, Menu, X, Home, CheckCircle2, CircleDollarSign } from "lucide-react";
 
-const nav = [
-  ["Overview", LayoutDashboard], ["Properties", Building2], ["Rentals", KeyRound],
-  ["Enquiries", MessageSquareText], ["Customers", Users], ["Bookings", CalendarDays],
-  ["Payments", CreditCard], ["AI Designs", WandSparkles], ["Settings", Settings]
-] as const;
-const listings = [
-  { name: "Contemporary family residence", code: "MM-001", area: "B-17, Islamabad", type: "For sale", price: "PKR 3.85 Cr", status: "Published" },
-  { name: "Modern 1-kanal home", code: "MM-002", area: "Faisal Hills", type: "For sale", price: "PKR 2.45 Cr", status: "Draft" },
-  { name: "Executive apartment", code: "MM-003", area: "Multi Gardens", type: "For rent", price: "PKR 95,000/mo", status: "Published" }
-];
-const enquiries = [
-  ["Ayesha R.", "Family residence · B-17", "Today, 10:42 AM", "New"],
-  ["Usman K.", "Rental · Multi Gardens", "Today, 9:18 AM", "In review"],
-  ["Sara M.", "Imagine Your Home", "Yesterday", "Contacted"]
-];
+import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
+import { getSupabase } from "@/lib/supabase";
+import { LayoutDashboard, Building2, KeyRound, MessageSquareText, Users, CalendarDays, CreditCard, WandSparkles, Settings, Search, Bell, Plus, ArrowUpRight, MoreHorizontal, MapPin, Menu, X, Home, LogOut, Loader2, ShieldCheck, AlertCircle } from "lucide-react";
 
-export default function Admin() {
-  const [active, setActive] = useState("Overview");
-  const [query, setQuery] = useState("");
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const filtered = listings.filter(x => (x.name + x.code + x.area).toLowerCase().includes(query.toLowerCase()));
-  return <main className="monarch-admin">
-    <aside className={"admin-sidebar " + (mobileOpen ? "is-open" : "")}>
-      <div className="admin-brand"><span className="admin-brand-mark">MM</span><span><strong>MONARCH</strong><small>MARKETING</small></span></div>
-      <div className="admin-workspace"><i/> MANAGEMENT PORTAL</div>
-      <p className="admin-nav-label">WORKSPACE</p>
-      <nav className="admin-nav">{nav.map(([label, Icon]) => <button key={label} className={active === label ? "active" : ""} onClick={() => {setActive(label);setMobileOpen(false);}}><Icon size={18}/><span>{label}</span>{label === "Enquiries" && <i>3</i>}</button>)}</nav>
-      <div className="admin-sidebar-bottom"><b>Need assistance?</b><small>Contact your workspace owner</small></div>
-      <div className="admin-profile"><div className="admin-avatar">MM</div><div><b>Monarch Admin</b><small>Workspace administrator</small></div><MoreHorizontal size={18}/></div>
-    </aside>
-    <section className="admin-main">
-      <header className="admin-topbar"><button className="admin-mobile-menu" onClick={() => setMobileOpen(!mobileOpen)}>{mobileOpen ? <X/> : <Menu/>}</button><div className="admin-breadcrumb">Monarch Marketing <span>/</span> <b>{active}</b></div><div className="admin-top-actions"><span className="admin-preview-pill">PREVIEW DATA</span><button className="admin-icon-button"><Bell size={18}/></button><div className="admin-top-avatar">MM</div></div></header>
-      <div className="admin-content">
-        <div className="admin-welcome-row"><div><p className="admin-eyebrow">MONARCH MANAGEMENT</p><h1>{active === "Overview" ? "Good day, Admin" : active}</h1><p className="admin-subtitle">{active === "Overview" ? "Here’s what’s happening across your property business." : "Manage your " + active.toLowerCase() + " workspace from one place."}</p></div><button className="admin-primary-button" onClick={() => setActive("Properties")}><Plus size={17}/> Add property</button></div>
-        <div className="admin-notice"><CheckCircle2 size={18}/><div><b>Dashboard interface preview</b><p>Figures and records shown here are sample content. Secure Supabase authentication and live database tables must be connected before using real client data.</p></div></div>
-        {active === "Overview" && <>
-          <div className="admin-stat-grid">
-            <Stat title="Total properties" value="24" change="+8.2%" icon={<Building2/>}/>
-            <Stat title="Active rentals" value="08" change="2 new" icon={<KeyRound/>}/>
-            <Stat title="New enquiries" value="18" change="+12.5%" icon={<MessageSquareText/>}/>
-            <Stat title="Booking revenue" value="PKR 1.24M" change="Sample" icon={<CircleDollarSign/>}/>
-          </div>
-          <div className="admin-overview-grid">
-            <div className="admin-panel"><div className="admin-panel-heading"><div><h2>Recent enquiries</h2><p>Latest customer interest across your listings</p></div><button onClick={() => setActive("Enquiries")}>View all <ArrowUpRight size={15}/></button></div>
-              <div className="admin-table-wrap"><table><thead><tr><th>CONTACT</th><th>INTEREST</th><th>RECEIVED</th><th>STATUS</th></tr></thead><tbody>{enquiries.map(e => <tr key={e[0]}><td><b>{e[0]}</b></td><td>{e[1]}</td><td>{e[2]}</td><td><span className={"admin-status " + (e[3] === "New" ? "new" : "")}>{e[3]}</span></td></tr>)}</tbody></table></div>
-            </div>
-            <div className="admin-panel admin-quick-panel"><div className="admin-panel-heading"><div><h2>Quick actions</h2><p>Common workspace tasks</p></div></div>
-              <button onClick={() => setActive("Properties")}><span><Building2/></span><div><b>Add a property</b><small>Create a new listing</small></div><ArrowUpRight/></button>
-              <button onClick={() => setActive("Enquiries")}><span><MessageSquareText/></span><div><b>Review enquiries</b><small>Respond to customer leads</small></div><ArrowUpRight/></button>
-              <button onClick={() => setActive("AI Designs")}><span><WandSparkles/></span><div><b>AI design requests</b><small>View home design activity</small></div><ArrowUpRight/></button>
-            </div>
-          </div>
-          <div className="admin-panel"><div className="admin-panel-heading"><div><h2>Property portfolio</h2><p>Recent listing activity · sample records</p></div><button onClick={() => setActive("Properties")}>Manage properties <ArrowUpRight size={15}/></button></div><ListingTable rows={listings.slice(0,2)}/></div>
-        </>}
-        {active === "Properties" && <div className="admin-panel"><div className="admin-panel-heading"><div><h2>All properties</h2><p>Manage sale listings, details and visibility.</p></div><button className="admin-primary-button" onClick={() => alert("Property creation will be enabled after secure database actions are connected.")}><Plus size={16}/> New listing</button></div><div className="admin-search"><Search size={17}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search by title, ID or location..."/></div><ListingTable rows={filtered}/></div>}
-        {active !== "Overview" && active !== "Properties" && <div className="admin-panel admin-empty-state"><div className="admin-empty-icon">{active === "Rentals" ? <KeyRound/> : active === "Enquiries" ? <MessageSquareText/> : active === "Customers" ? <Users/> : active === "Bookings" ? <CalendarDays/> : active === "Payments" ? <CreditCard/> : active === "AI Designs" ? <WandSparkles/> : <Settings/>}</div><h2>{active} workspace</h2><p>This section is included in the dashboard navigation. Live records, secure actions and role permissions will be connected during database integration.</p><span>DATABASE CONNECTION REQUIRED</span></div>}
-        <footer className="admin-footer"><span>© {new Date().getFullYear()} Monarch Marketing</span><span>Secure workspace · Preview interface</span></footer>
-      </div>
-    </section>
-  </main>;
+type Section = "Overview"|"Properties"|"Rentals"|"Enquiries"|"Customers"|"Bookings"|"Payments"|"AI Designs"|"Settings";
+type Property = {id:string;title:string;location:string;listing_type:string;price:number|null;currency:string;status:string;created_at:string};
+type Enquiry = {id:string;customer_name:string;email:string;subject:string|null;status:string;created_at:string};
+const nav = [["Overview",LayoutDashboard],["Properties",Building2],["Rentals",KeyRound],["Enquiries",MessageSquareText],["Customers",Users],["Bookings",CalendarDays],["Payments",CreditCard],["AI Designs",WandSparkles],["Settings",Settings]] as const;
+
+export default function Admin(){
+ const router=useRouter();
+ const [active,setActive]=useState<Section>("Overview");
+ const [loading,setLoading]=useState(true);
+ const [authorized,setAuthorized]=useState(false);
+ const [email,setEmail]=useState("");
+ const [password,setPassword]=useState("");
+ const [error,setError]=useState("");
+ const [busy,setBusy]=useState(false);
+ const [mobileOpen,setMobileOpen]=useState(false);
+ const [query,setQuery]=useState("");
+ const [properties,setProperties]=useState<Property[]>([]);
+ const [enquiries,setEnquiries]=useState<Enquiry[]>([]);
+ const [counts,setCounts]=useState({customers:0,bookings:0,payments:0,designs:0});
+ const [showCreate,setShowCreate]=useState(false);
+ const [draft,setDraft]=useState({title:"",location:"",listing_type:"sale",price:"",status:"draft"});
+ const supabase=getSupabase();
+
+ async function loadWorkspace(){
+  if(!supabase){setLoading(false);setError("Supabase is not configured. Add the project URL and publishable key to GitHub Actions secrets.");return;}
+  const {data:{session}}=await supabase.auth.getSession();
+  if(!session){setLoading(false);setAuthorized(false);return;}
+  const {data:profile,error:profileError}=await supabase.from("profiles").select("role,full_name,email").eq("id",session.user.id).single();
+  if(profileError||profile?.role!=="admin"){await supabase.auth.signOut();setLoading(false);setAuthorized(false);setError("This account does not have Monarch administrator access.");return;}
+  setAuthorized(true);
+  const [p,e,c,b,pay,d]=await Promise.all([
+   supabase.from("properties").select("id,title,location,listing_type,price,currency,status,created_at").order("created_at",{ascending:false}),
+   supabase.from("enquiries").select("id,customer_name,email,subject,status,created_at").order("created_at",{ascending:false}).limit(8),
+   supabase.from("profiles").select("id",{count:"exact",head:true}),
+   supabase.from("bookings").select("id",{count:"exact",head:true}),
+   supabase.from("payments").select("id",{count:"exact",head:true}),
+   supabase.from("home_designs").select("id",{count:"exact",head:true})
+  ]);
+  if(p.error||e.error){setError(p.error?.message||e.error?.message||"Unable to load workspace data.");}
+  setProperties(p.data||[]);setEnquiries(e.data||[]);
+  setCounts({customers:c.count||0,bookings:b.count||0,payments:pay.count||0,designs:d.count||0});
+  setLoading(false);
+ }
+ useEffect(()=>{void loadWorkspace();},[]);
+ async function signIn(ev:FormEvent){ev.preventDefault();if(!supabase)return;setBusy(true);setError("");const {error}=await supabase.auth.signInWithPassword({email,password});if(error){setError(error.message);setBusy(false);return;}await loadWorkspace();setBusy(false);}
+ async function signOut(){if(supabase)await supabase.auth.signOut();setAuthorized(false);setActive("Overview");}
+ async function createProperty(ev:FormEvent){ev.preventDefault();if(!supabase)return;setBusy(true);const {error}=await supabase.from("properties").insert({title:draft.title,location:draft.location,listing_type:draft.listing_type,price:draft.price?Number(draft.price):null,status:draft.status});if(error)setError(error.message);else{setShowCreate(false);setDraft({title:"",location:"",listing_type:"sale",price:"",status:"draft"});await loadWorkspace();}setBusy(false);}
+ async function updateEnquiry(id:string,status:string){if(!supabase)return;const {error}=await supabase.from("enquiries").update({status}).eq("id",id);if(error)setError(error.message);else await loadWorkspace();}
+ const filtered=useMemo(()=>properties.filter(x=>(x.title+" "+x.location).toLowerCase().includes(query.toLowerCase())),[properties,query]);
+ const money=(v:number|null,c:string)=>v===null?"Price on request":new Intl.NumberFormat("en-PK",{style:"currency",currency:c,maximumFractionDigits:0}).format(v);
+ if(loading)return <main className="monarch-admin admin-auth-screen"><Loader2 className="admin-spinner"/><p>Verifying secure workspace…</p></main>;
+ if(!authorized)return <main className="monarch-admin admin-auth-screen"><section className="admin-login-card"><div className="admin-brand admin-login-brand"><span className="admin-brand-mark">MM</span><span><strong>MONARCH</strong><small>MARKETING</small></span></div><div className="admin-login-shield"><ShieldCheck/></div><p className="admin-eyebrow">RESTRICTED WORKSPACE</p><h1>Administrator sign in</h1><p className="admin-subtitle">Sign in with an authorised Monarch administrator account.</p><form onSubmit={signIn} className="admin-login-form"><label>Email address</label><input type="email" autoComplete="username" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="admin@monarchmarketing.com"/><label>Password</label><input type="password" autoComplete="current-password" required value={password} onChange={e=>setPassword(e.target.value)} placeholder="Your password"/><button className="admin-primary-button" disabled={busy||!supabase}>{busy?<Loader2 className="admin-spinner"/>:"Sign in securely"}</button></form>{error&&<p className="admin-auth-error"><AlertCircle size={15}/>{error}</p>}{!supabase&&<p className="admin-auth-help">Project connection is not configured yet. Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in GitHub repository Actions secrets, then redeploy.</p>}<a className="admin-back-link" href="../">← Back to Monarch Marketing</a></section></main>;
+ return <main className="monarch-admin">
+  <aside className={"admin-sidebar "+(mobileOpen?"is-open":"")}><div className="admin-brand"><span className="admin-brand-mark">MM</span><span><strong>MONARCH</strong><small>MARKETING</small></span></div><div className="admin-workspace"><i/> SECURE MANAGEMENT</div><p className="admin-nav-label">WORKSPACE</p><nav className="admin-nav">{nav.map(([label,Icon])=><button key={label} className={active===label?"active":""} onClick={()=>{setActive(label);setMobileOpen(false);}}><Icon size={18}/><span>{label}</span>{label==="Enquiries"&&enquiries.length>0&&<i>{enquiries.length}</i>}</button>)}</nav><div className="admin-sidebar-bottom"><b>Need assistance?</b><small>Contact your workspace owner</small></div><div className="admin-profile"><div className="admin-avatar">MM</div><div><b>Monarch Admin</b><small>{email}</small></div><button onClick={signOut} aria-label="Sign out"><LogOut size={16}/></button></div></aside>
+  <section className="admin-main"><header className="admin-topbar"><button className="admin-mobile-menu" onClick={()=>setMobileOpen(!mobileOpen)}>{mobileOpen?<X/>:<Menu/>}</button><div className="admin-breadcrumb">Monarch Marketing <span>/</span> <b>{active}</b></div><div className="admin-top-actions"><span className="admin-preview-pill admin-live-pill">LIVE DATABASE</span><button className="admin-icon-button"><Bell size={18}/></button><div className="admin-top-avatar">MM</div></div></header>
+  <div className="admin-content"><div className="admin-welcome-row"><div><p className="admin-eyebrow">MONARCH MANAGEMENT</p><h1>{active==="Overview"?"Good day, Admin":active}</h1><p className="admin-subtitle">Live business records from your secure Monarch workspace.</p></div>{(active==="Properties"||active==="Overview")&&<button className="admin-primary-button" onClick={()=>setShowCreate(true)}><Plus size={17}/> Add property</button>}</div>
+  {error&&<div className="admin-notice admin-error-notice"><AlertCircle size={17}/><div>{error}</div></div>}
+  {active==="Overview"&&<><div className="admin-stat-grid"><Stat title="Total properties" value={String(properties.length)} icon={<Building2/>}/><Stat title="Active rentals" value={String(properties.filter(x=>x.listing_type==="rent").length)} icon={<KeyRound/>}/><Stat title="New enquiries" value={String(enquiries.filter(x=>x.status==="new").length)} icon={<MessageSquareText/>}/><Stat title="Customers" value={String(counts.customers)} icon={<Users/>}/></div><div className="admin-overview-grid"><div className="admin-panel"><div className="admin-panel-heading"><div><h2>Recent enquiries</h2><p>Live customer enquiries</p></div><button onClick={()=>setActive("Enquiries")}>View all <ArrowUpRight size={15}/></button></div><div className="admin-table-wrap"><table><thead><tr><th>CONTACT</th><th>SUBJECT</th><th>RECEIVED</th><th>STATUS</th></tr></thead><tbody>{enquiries.slice(0,5).map(e=><tr key={e.id}><td><b>{e.customer_name}</b><small className="admin-cell-sub">{e.email}</small></td><td>{e.subject||"General enquiry"}</td><td>{new Date(e.created_at).toLocaleDateString()}</td><td><span className={"admin-status "+(e.status==="new"?"new":"")}>{e.status.replace("_"," ")}</span></td></tr>)}</tbody></table>{!enquiries.length&&<p className="admin-no-results">No enquiries have been received yet.</p>}</div></div><div className="admin-panel admin-quick-panel"><div className="admin-panel-heading"><div><h2>Workspace summary</h2><p>Live record counts</p></div></div>{[["Bookings",counts.bookings,CalendarDays],["Payments",counts.payments,CreditCard],["AI designs",counts.designs,WandSparkles]].map(([label,count,Icon]:any)=><div className="admin-summary-row" key={label}><Icon size={17}/><span>{label}</span><b>{count}</b></div>)}</div></div><div className="admin-panel"><div className="admin-panel-heading"><div><h2>Property portfolio</h2><p>Latest records stored in Supabase</p></div><button onClick={()=>setActive("Properties")}>Manage properties <ArrowUpRight size={15}/></button></div><ListingTable rows={properties.slice(0,5)} money={money}/></div></>}
+  {active==="Properties"&&<div className="admin-panel"><div className="admin-panel-heading"><div><h2>All properties</h2><p>Create and manage real property inventory.</p></div><button className="admin-primary-button" onClick={()=>setShowCreate(true)}><Plus size={16}/> New listing</button></div><div className="admin-search"><Search size={17}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search title or location…"/></div><ListingTable rows={filtered} money={money}/></div>}
+  {active==="Rentals"&&<div className="admin-panel"><div className="admin-panel-heading"><div><h2>Rental inventory</h2><p>Live rental properties from your database.</p></div></div><ListingTable rows={properties.filter(x=>x.listing_type==="rent")} money={money}/></div>}
+  {active==="Enquiries"&&<div className="admin-panel"><div className="admin-panel-heading"><div><h2>Customer enquiries</h2><p>Review incoming website leads and update their status.</p></div></div><div className="admin-table-wrap"><table><thead><tr><th>CONTACT</th><th>EMAIL</th><th>SUBJECT</th><th>STATUS</th><th>UPDATE</th></tr></thead><tbody>{enquiries.map(e=><tr key={e.id}><td><b>{e.customer_name}</b></td><td>{e.email}</td><td>{e.subject||"General enquiry"}</td><td><span className="admin-status">{e.status.replace("_"," ")}</span></td><td><select value={e.status} onChange={v=>updateEnquiry(e.id,v.target.value)}><option value="new">New</option><option value="in_review">In review</option><option value="contacted">Contacted</option><option value="closed">Closed</option></select></td></tr>)}</tbody></table>{!enquiries.length&&<p className="admin-no-results">No enquiries yet.</p>}</div></div>}
+  {active==="Customers"&&<DataSection title="Customer accounts" description="Registered customer profiles." rowsLabel="Registered customers" count={counts.customers}/>}
+  {active==="Bookings"&&<DataSection title="Bookings" description="Consultation and property booking records." rowsLabel="Total bookings" count={counts.bookings}/>}
+  {active==="Payments"&&<DataSection title="Payments" description="Payment ledger records. Gateway webhooks are not connected yet." rowsLabel="Recorded payments" count={counts.payments}/>}
+  {active==="AI Designs"&&<DataSection title="Imagine Your Home designs" description="Saved customer design records." rowsLabel="Saved designs" count={counts.designs}/>}
+  {active==="Settings"&&<div className="admin-panel admin-empty-state"><ShieldCheck/><h2>Security and workspace settings</h2><p>Administrator access is protected by Supabase Auth and database Row Level Security. Promote additional administrators only through the trusted SQL editor.</p></div>}
+  <footer className="admin-footer"><span>© {new Date().getFullYear()} Monarch Marketing</span><span>Authenticated workspace · Supabase</span></footer></div></section>
+  {showCreate&&<div className="admin-modal-backdrop"><form className="admin-create-modal" onSubmit={createProperty}><div className="admin-panel-heading"><div><h2>Create property listing</h2><p>Save a new record to the live inventory.</p></div><button type="button" onClick={()=>setShowCreate(false)}>×</button></div><label>Property title</label><input required value={draft.title} onChange={e=>setDraft({...draft,title:e.target.value})}/><label>Location</label><input required value={draft.location} onChange={e=>setDraft({...draft,location:e.target.value})}/><div className="admin-form-grid"><div><label>Listing type</label><select value={draft.listing_type} onChange={e=>setDraft({...draft,listing_type:e.target.value})}><option value="sale">For sale</option><option value="rent">For rent</option></select></div><div><label>Price (PKR)</label><input type="number" min="0" value={draft.price} onChange={e=>setDraft({...draft,price:e.target.value})}/></div></div><label>Visibility</label><select value={draft.status} onChange={e=>setDraft({...draft,status:e.target.value})}><option value="draft">Draft</option><option value="published">Published</option></select><div className="admin-modal-actions"><button type="button" className="admin-secondary-button" onClick={()=>setShowCreate(false)}>Cancel</button><button className="admin-primary-button" disabled={busy}>{busy?"Saving…":"Save property"}</button></div></form></div>}
+ </main>;
 }
-function Stat({title,value,change,icon}:{title:string;value:string;change:string;icon:React.ReactNode}) {
- return <div className="admin-stat-card"><div className="admin-stat-top"><span>{title}</span><i>{icon}</i></div><strong>{value}</strong><div className="admin-stat-bottom"><b>{change}</b><small>Illustrative metric</small></div></div>;
-}
-function ListingTable({rows}:{rows:typeof listings}) {
- return <div className="admin-table-wrap"><table><thead><tr><th>PROPERTY</th><th>LOCATION</th><th>TYPE</th><th>PRICE</th><th>STATUS</th><th/></tr></thead><tbody>{rows.map(r=><tr key={r.code}><td><div className="admin-property-name"><span><Home size={17}/></span><div><b>{r.name}</b><small>{r.code}</small></div></div></td><td><MapPin size={13} className="admin-inline-icon"/>{r.area}</td><td>{r.type}</td><td><b>{r.price}</b></td><td><span className={"admin-status " + (r.status === "Published" ? "published" : "draft")}>{r.status}</span></td><td><button className="admin-row-menu"><MoreHorizontal size={18}/></button></td></tr>)}</tbody></table>{rows.length===0 && <p className="admin-no-results">No matching properties found.</p>}</div>;
-}
+function Stat({title,value,icon}:{title:string;value:string;icon:React.ReactNode}){return <div className="admin-stat-card"><div className="admin-stat-top"><span>{title}</span><i>{icon}</i></div><strong>{value}</strong><div className="admin-stat-bottom"><small>Live database count</small></div></div>}
+function ListingTable({rows,money}:{rows:Property[];money:(v:number|null,c:string)=>string}){return <div className="admin-table-wrap"><table><thead><tr><th>PROPERTY</th><th>LOCATION</th><th>TYPE</th><th>PRICE</th><th>STATUS</th></tr></thead><tbody>{rows.map(r=><tr key={r.id}><td><div className="admin-property-name"><span><Home size={17}/></span><div><b>{r.title}</b><small>{r.id.slice(0,8).toUpperCase()}</small></div></div></td><td><MapPin size={13} className="admin-inline-icon"/>{r.location}</td><td>{r.listing_type==="rent"?"For rent":"For sale"}</td><td><b>{money(r.price,r.currency)}</b></td><td><span className={"admin-status "+(r.status==="published"?"published":"draft")}>{r.status}</span></td></tr>)}</tbody></table>{!rows.length&&<p className="admin-no-results">No records found. Add your first property to begin.</p>}</div>}
+function DataSection({title,description,rowsLabel,count}:{title:string;description:string;rowsLabel:string;count:number}){return <div className="admin-panel admin-empty-state"><div className="admin-empty-icon"><ShieldCheck/></div><h2>{title}</h2><p>{description}</p><b>{rowsLabel}: {count}</b><p>Detailed record management for this module is the next integration step.</p></div>}
