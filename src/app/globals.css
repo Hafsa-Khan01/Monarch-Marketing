@@ -733,3 +733,57 @@ main.monarch-home > .home-hero .home-hero-shade {
     object-fit: cover;
   }
 }
+
+
+/* FIX: keep the hero media inside the hero stacking context and cover the full panel */
+main.monarch-home > .home-hero {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  width: 100% !important;
+  min-height: min(850px, 100svh) !important;
+  height: max(760px, 100svh) !important;
+  max-height: none !important;
+  margin: 0 !important;
+  background: #182736 !important;
+}
+main.monarch-home > .home-hero > .home-hero-video {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  transform: none !important;
+  z-index: 0 !important;
+}
+main.monarch-home > .home-hero > .home-hero-shade {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+}
+main.monarch-home > .home-hero > .home-hero-content,
+main.monarch-home > .home-hero > .hero-video-caption,
+main.monarch-home > .home-hero > .hero-scroll-cue {
+  position: relative;
+  z-index: 2 !important;
+}
+main.monarch-home > .home-hero > .hero-video-caption,
+main.monarch-home > .home-hero > .hero-scroll-cue {
+  position: absolute;
+}
+@media (max-width: 640px) {
+  main.monarch-home > .home-hero {
+    height: auto !important;
+    min-height: 820px !important;
+  }
+  main.monarch-home > .home-hero > .home-hero-video {
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+}
