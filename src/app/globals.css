@@ -647,3 +647,46 @@ img{max-width:100%}
   .account-trigger { font-size: 9px !important; }
   .site-header .mobile-menu-toggle { font-size: 9px !important; }
 }
+
+
+/* Consistent rounded photo treatment across the entire Monarch website */
+img,
+picture,
+picture img,
+video,
+.home-intro-image,
+.home-location-card,
+.home-design-photo,
+.home-construction-image,
+.imagine-hero,
+.imagine-video-frame,
+.house-3d-canvas,
+.listing-map-layout article > div:first-child {
+  border-radius: 18px;
+}
+picture { display:block; overflow:hidden; }
+img, video { overflow:hidden; }
+.home-location-card,
+.home-intro-image,
+.home-design-photo,
+.home-construction-image,
+.imagine-hero,
+.imagine-video-frame,
+.house-3d-canvas,
+.listing-map-layout article > div:first-child {
+  overflow:hidden;
+}
+@media (max-width: 640px) {
+  img,
+  video,
+  .home-intro-image,
+  .home-location-card,
+  .home-design-photo,
+  .home-construction-image,
+  .imagine-hero,
+  .imagine-video-frame,
+  .house-3d-canvas,
+  .listing-map-layout article > div:first-child {
+    border-radius: 14px;
+  }
+}
