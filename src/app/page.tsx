@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import HeroSearch from '@/components/HeroSearch';
+import ClientReviews from '@/components/ClientReviews';
 
 const locations = [
   { number: '01', name: 'Faisal Hills', href: '/locations/faisal-hills', note: 'Explore the area', image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1100&q=85' },
@@ -92,11 +93,13 @@ export default function Home() {
         </div>
       </section>
 
+      <ClientReviews />
+
       <section className="home-closing section">
         <div className="container">
           <div className="eyebrow">YOUR NEXT CHAPTER STARTS HERE</div>
           <h2 className="serif">Let's find the right way<br /><em>to make it home.</em></h2>
-          <Link href="/contact" className="btn btn-primary">Start a conversation <span>↗</span></Link>
+          <div style={{display:"flex",gap:12,flexWrap:"wrap"}}><Link href="/contact" className="btn btn-primary">Start a conversation <span>↗</span></Link><Link href="/blog" className="btn btn-outline">Read the journal <span>↗</span></Link></div>
         </div>
       </section>
     </main>
