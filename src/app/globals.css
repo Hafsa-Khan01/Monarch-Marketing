@@ -925,3 +925,9 @@ body:has(.monarch-admin) .monarch-admin {
 .monarch-blog-copy>span{font-size:9px;letter-spacing:.14em;color:#a58b5d;font-weight:700}
 .monarch-blog-disclaimer{font-size:10px;line-height:1.7;color:#77818a;margin-top:25px}
 @media(max-width:640px){.monarch-cta-trigger{right:84px;bottom:27px;padding:13px 12px;font-size:9px}.monarch-blog-grid{grid-template-columns:1fr}.monarch-blog-image{height:220px}.monarch-review-placeholder{padding:23px}.monarch-reviews-heading{align-items:flex-start}.monarch-review-mark{width:48px;height:48px;font-size:17px}}
+
+/* Clearly identify the public site as a demonstration until verified business inventory is connected. */
+.monarch-demo-notice{position:relative;z-index:950;display:flex;align-items:center;justify-content:center;gap:10px;padding:9px 18px;background:#26394f;color:#f7f5f0;text-align:center;font-size:11px;line-height:1.5;letter-spacing:.015em}
+.monarch-demo-notice strong{color:#e2c995;letter-spacing:.12em;font-size:10px}
+.monarch-demo-dot{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#c2a878;box-shadow:0 0 0 3px rgba(194,168,120,.18)}
+@media(max-width:560px){.monarch-demo-notice{align-items:flex-start;padding:9px 14px;font-size:10px}}
