@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { getSupabase } from '@/lib/supabase';
 
-type Rental = { id: number | string; title: string; area: string; type: string; price: number | null; beds: number; baths: number; size: string; image: string; tag: string };
+type Rental = { id: number | string; title: string; area: string; type: string; price: number | null; beds: number | null; baths: number | null; size: string; image: string; tag: string };
 
 const rentals: Rental[] = [
   { id: 1, title: 'Contemporary family residence', area: 'B-17 Islamabad', type: 'House', price: 125000, beds: 5, baths: 5, size: '10 Marla', image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1000&q=85', tag: 'Featured' },
@@ -43,8 +43,8 @@ export default function RentalsPage() {
             area: p.location,
             type: (p.property_type || 'House').replace(/^./, (v: string) => v.toUpperCase()),
             price: p.price === null ? null : Number(p.price),
-            beds: Number(p.bedrooms || 0),
-            baths: Number(p.bathrooms || 0),
+            beds: p.bedrooms === null ? null : Number(p.bedrooms),
+            baths: p.bathrooms === null ? null : Number(p.bathrooms),
             size: p.area_value ? String(p.area_value) + ' ' + (p.area_unit || '') : 'Area on request',
             image: p.cover_image || rentals[0].image,
             tag: 'Published listing',
@@ -58,7 +58,7 @@ export default function RentalsPage() {
   const filtered = useMemo(() => rentalData.filter((r) =>
     (area === 'All areas' || r.area === area) &&
     (type === 'Any property type' || r.type === type) &&
-    (beds === 'Any' || r.beds >= Number(beds)) &&
+    (beds === 'Any' || (r.beds !== null && r.beds >= Number(beds))) &&
     (maxPrice === 'Any' || r.price === null || r.price <= Number(maxPrice)) &&
     (query.trim() === '' || (r.title + ' ' + r.area).toLowerCase().includes(query.toLowerCase()))
   ), [rentalData, area, type, beds, maxPrice, query]);
@@ -103,7 +103,7 @@ export default function RentalsPage() {
               <div style={{ color:'#71808c',fontSize:11 }}>{r.area} · FOR RENT</div>
               <h3 className="serif" style={{ color:'var(--navy)',fontSize:23,fontWeight:500,margin:'8px 0' }}>{r.title}</h3>
               <div style={{ color:'var(--navy)',fontSize:20,fontWeight:700 }}>{money(r.price)}</div>
-              <div style={{ display:'flex',gap:16,flexWrap:'wrap',borderTop:'1px solid #ecece8',paddingTop:14,marginTop:15,color:'#65727e',fontSize:11 }}><span>▣ {r.beds} beds</span><span>▤ {r.baths} baths</span><span>⌂ {r.size}</span></div>
+              <div style={{ display:'flex',gap:16,flexWrap:'wrap',borderTop:'1px solid #ecece8',paddingTop:14,marginTop:15,color:'#65727e',fontSize:11 }}><span>▣ {r.beds === null ? 'Beds on request' : r.beds + ' beds'}</span><span>▤ {r.baths === null ? 'Baths on request' : r.baths + ' baths'}</span><span>⌂ {r.size}</span></div>
               <Link href="/contact" className="btn btn-outline" style={{ alignSelf:'flex-start',marginTop:16 }}>Ask about this property ↗</Link>
             </div>
           </article>)}
