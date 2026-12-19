@@ -177,7 +177,7 @@ export default function Imagine() {
       `Brief: ${notes}`,
       `Design concept: ${JSON.stringify(summary)}`,
     ].join('\n');
-    window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+    window.open(`https://wa.me/923336656665?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
   }
 
   return (
@@ -312,7 +312,7 @@ export default function Imagine() {
               </div>
               <textarea className="field" aria-label="Design requirements" placeholder="Tell us more about your requirements" rows={3} value={notes} onChange={(event) => setNotes(event.target.value)} style={{ marginTop: 12 }} />
               <button className="btn btn-primary" style={{ marginTop: 12 }} disabled={!name.trim() || !phone.trim()} onClick={sendDesign}>Prepare design enquiry on WhatsApp</button>
-              <p className="muted" style={{ fontSize: 10, lineHeight: 1.6, marginTop: 12 }}>WhatsApp will open with your design brief ready to review. The official Monarch contact number still needs to be configured. Layouts are preliminary concepts only; final dimensions, structural safety, approvals and costs require qualified professional review.</p>
+              <p className="muted" style={{ fontSize: 10, lineHeight: 1.6, marginTop: 12 }}>WhatsApp will open with your design brief ready to review. Your WhatsApp message will open for Monarch Marketing at the official contact number. Layouts are preliminary concepts only; final dimensions, structural safety, approvals and costs require qualified professional review.</p>
             </div>
           </div>
         </div>
