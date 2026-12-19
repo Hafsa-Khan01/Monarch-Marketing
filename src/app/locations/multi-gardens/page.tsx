@@ -30,6 +30,13 @@ export default function LocationPage() {
       </section>
 
       <section className="section" style={{ background: '#fff' }}>
+        <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: 28, alignItems: 'center' }}>
+          <div><div className="eyebrow">FIND THE AREA</div><h2 className="serif" style={{ color: 'var(--navy)', fontSize: 34, fontWeight: 500 }}>Explore Multi Gardens B-17 on the map.</h2><p className="muted" style={{ lineHeight: 1.8, fontSize: 13 }}>Open the map to check the area and plan your route. Confirm the exact property pin and directions with our team before travelling.</p><a className="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Multi%20Gardens%20B-17%2C%20Islamabad%2C%20Pakistan" target="_blank" rel="noreferrer">Open directions ↗</a></div>
+          <div style={{ minHeight: 320, overflow: 'hidden', border: '1px solid #d9e0e6' }}><iframe title="Map of Multi Gardens B-17" src="https://maps.google.com/maps?q=Multi%20Gardens%20B-17%2C%20Islamabad%2C%20Pakistan&z=13&output=embed" width="100%" height="320" style={{ border: 0, display: 'block' }} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div>
+        </div>
+      </section>
+
+      <section className="section" style={{ background: '#fff' }}>
         <div className="container">
           <div className="eyebrow">PLAN YOUR PROPERTY SEARCH</div>
           <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 36, fontWeight: 500 }}>What would you like to know?</h2>
