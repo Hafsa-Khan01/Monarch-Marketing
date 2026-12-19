@@ -30,7 +30,7 @@ export default function InquiryCTA() {
       location ? 'Preferred location: '+location : '',
       message ? 'Message: '+message : ''
     ].filter(Boolean);
-    const text = details.join('\\n');
+    const text = details.join('\n');
 
     // Open WhatsApp directly from the user gesture so popup blockers do not
     // prevent the customer from completing the enquiry.
@@ -48,7 +48,7 @@ export default function InquiryCTA() {
       email: email.trim(),
       phone: number.trim(),
       subject: category,
-      message: [location ? 'Preferred location: '+location : '', message.trim()].filter(Boolean).join('\\n') || category,
+      message: [location ? 'Preferred location: '+location : '', message.trim()].filter(Boolean).join('\n') || category,
       source: 'website'
     });
     setSaveMessage(error
