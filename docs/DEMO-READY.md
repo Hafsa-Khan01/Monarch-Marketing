@@ -46,7 +46,7 @@ The admin route remains protected by Supabase Auth and the `profiles.role = 'adm
 ## Pre-demo checklist
 
 1. Confirm the client-approved logo, contact details and WhatsApp number.
-2. Confirm all public listing cards are visibly marked as illustrative.
+2. Confirm fallback sample cards are visibly labelled as illustrative and every published inventory record has client approval.
 3. Configure Supabase environment variables and apply the schema.
 4. Create and test the authorised administrator account.
 5. Submit a test enquiry; verify database storage and WhatsApp handoff.
