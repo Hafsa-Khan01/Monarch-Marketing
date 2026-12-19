@@ -48,7 +48,8 @@ export default function Admin(){
    supabase.from("payments").select("id,amount,currency,status,provider,created_at",{count:"exact"}).order("created_at",{ascending:false}).limit(50),
    supabase.from("home_designs").select("id,name,user_id,updated_at",{count:"exact"}).order("updated_at",{ascending:false}).limit(50)
   ]);
-  if(p.error||e.error){setError(p.error?.message||e.error?.message||"Unable to load workspace data.");}
+  const loadError=[p.error,e.error,c.error,b.error,pay.error,d.error].find(Boolean);
+  if(loadError){setError(loadError.message||"Unable to load one or more workspace modules. Check the Supabase schema and Row Level Security policies.");}
   setProperties(p.data||[]);setEnquiries(e.data||[]);setCustomers(c.data||[]);setBookings(b.data||[]);setPayments(pay.data||[]);setDesigns(d.data||[]);
   setCounts({customers:c.count||0,bookings:b.count||0,payments:pay.count||0,designs:d.count||0});
   setLoading(false);
