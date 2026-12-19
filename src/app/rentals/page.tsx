@@ -1,7 +1,8 @@
 "use client";
 
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { getSupabase } from '@/lib/supabase';
 
 type Rental = { id: number; title: string; area: string; type: string; price: number; beds: number; baths: number; size: string; image: string; tag: string };
 
@@ -15,6 +16,8 @@ const rentals: Rental[] = [
 const money = (n: number) => 'PKR ' + n.toLocaleString('en-PK') + '/mo';
 
 export default function RentalsPage() {
+  const [rentalData, setRentalData] = useState<Rental[]>(rentals);
+  const [liveInventory, setLiveInventory] = useState(false);
   const [area, setArea] = useState('All areas');
   const [type, setType] = useState('Any property type');
   const [beds, setBeds] = useState('Any');
@@ -22,13 +25,43 @@ export default function RentalsPage() {
   const [view, setView] = useState<'list' | 'map'>('list');
   const [query, setQuery] = useState('');
   const [saved, setSaved] = useState<number[]>([]);
-  const filtered = useMemo(() => rentals.filter((r) =>
+  useEffect(() => {
+    let active = true;
+    const supabase = getSupabase();
+    if (!supabase) return;
+    void supabase.from('properties')
+      .select('id,title,property_type,price,bedrooms,bathrooms,area_value,area_unit,location,cover_image')
+      .eq('status', 'published')
+      .eq('listing_type', 'rent')
+      .order('created_at', { ascending: false })
+      .then(({ data, error }) => {
+        if (!active) return;
+        if (!error && data && data.length) {
+          setRentalData(data.map((p: any) => ({
+            id: p.id,
+            title: p.title,
+            area: p.location,
+            type: (p.property_type || 'House').replace(/^./, (v: string) => v.toUpperCase()),
+            price: Number(p.price || 0),
+            beds: Number(p.bedrooms || 0),
+            baths: Number(p.bathrooms || 0),
+            size: p.area_value ? String(p.area_value) + ' ' + (p.area_unit || '') : 'Area on request',
+            image: p.cover_image || rentals[0].image,
+            tag: 'Published listing',
+          })));
+          setLiveInventory(true);
+        }
+      });
+    return () => { active = false; };
+  }, []);
+
+  const filtered = useMemo(() => rentalData.filter((r) =>
     (area === 'All areas' || r.area === area) &&
     (type === 'Any property type' || r.type === type) &&
     (beds === 'Any' || r.beds >= Number(beds)) &&
     (maxPrice === 'Any' || r.price <= Number(maxPrice)) &&
     (query.trim() === '' || (r.title + ' ' + r.area).toLowerCase().includes(query.toLowerCase()))
-  ), [area, type, beds, maxPrice, query]);
+  ), [rentalData, area, type, beds, maxPrice, query]);
 
   return <main className="rentals-page" style={{ background: '#f7f7f5', minHeight: '80vh' }}>
     <section style={{ background: 'linear-gradient(115deg,rgba(20,38,55,.94),rgba(38,57,79,.78)),url(https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1800&q=85) center/cover', color: '#fff', padding: '76px 0 58px' }}>
@@ -52,7 +85,7 @@ export default function RentalsPage() {
       </div>
 
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 15, flexWrap: 'wrap', margin: '30px 0 20px' }}>
-        <div><div className="eyebrow">AVAILABLE TO EXPLORE</div><h2 className="serif" style={{ color: 'var(--navy)', fontWeight: 500, fontSize: 30, margin: '8px 0 0' }}>{filtered.length} rental matches</h2></div>
+        <div><div className="eyebrow">{liveInventory ? 'PUBLISHED RENTAL INVENTORY' : 'DEMO RENTAL COLLECTION'}</div><h2 className="serif" style={{ color: 'var(--navy)', fontWeight: 500, fontSize: 30, margin: '8px 0 0' }}>{filtered.length} rental matches</h2></div>
         <div style={{ display: 'none', gap: 6, background: '#fff', padding: 4, border: '1px solid #e2e3e0' }}>
           <button onClick={() => setView('list')} aria-pressed={view === 'list'} style={{ border: 0, padding: '10px 15px', background: view === 'list' ? 'var(--navy)' : '#fff', color: view === 'list' ? '#fff' : 'var(--navy)', cursor: 'pointer', fontSize: 12 }}>☷ List</button>
           <button onClick={() => setView('map')} aria-pressed={view === 'map'} style={{ border: 0, padding: '10px 15px', background: view === 'map' ? 'var(--navy)' : '#fff', color: view === 'map' ? '#fff' : 'var(--navy)', cursor: 'pointer', fontSize: 12 }}>⌖ Map</button>
@@ -85,7 +118,7 @@ export default function RentalsPage() {
         </aside>
       </div>
 
-      <p style={{ fontSize: 11, lineHeight: 1.8, color: '#78838b', marginTop: 28 }}>Important: These are illustrative sample cards to demonstrate the rental search experience, not confirmed live listings. Prices, availability, addresses, ownership and property details must be verified by Monarch Marketing before publication or enquiry decisions.</p>
+      <p style={{ fontSize: 11, lineHeight: 1.8, color: '#78838b', marginTop: 28 }}>{liveInventory ? 'Showing published rental records supplied by Monarch Marketing. Confirm current availability, terms and property details directly before making a decision.' : 'Demo preview: these rental cards, prices and images are illustrative sample content, not confirmed live listings. Connect Supabase and publish verified rental records to replace this collection.'}</p>
       <div style={{ marginTop: 38, padding: 28, background: 'var(--navy)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 20, flexWrap: 'wrap' }}><div><div className="eyebrow">CAN'T FIND THE RIGHT FIT?</div><h3 className="serif" style={{ fontSize: 27, fontWeight: 500, margin: '8px 0' }}>Tell us what you are looking for.</h3></div><Link href="/contact" className="btn home-light-btn">Request rental assistance ↗</Link></div>
     </section>
   <style jsx>{`@media(max-width:760px){.container{width:calc(100% - 30px)}.listing-map-layout{grid-template-columns:1fr!important}article{grid-template-columns:1fr!important}article>div:first-child{min-height:220px!important}aside{position:relative!important;top:auto!important;height:300px!important;min-height:300px!important;margin-top:20px}}`}</style>
