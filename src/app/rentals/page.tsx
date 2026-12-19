@@ -6,8 +6,6 @@ import { getSupabase } from '@/lib/supabase';
 
 type Rental = { id: number | string; title: string; area: string; type: string; price: number | null; beds: number | null; baths: number | null; size: string; image: string; tag: string };
 
-const rentals: Rental[] = [];
-
 const money = (n: number | null) => n === null ? 'Rent on request' : 'PKR ' + n.toLocaleString('en-PK') + '/mo';
 
 export default function RentalsPage() {
