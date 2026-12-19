@@ -36,7 +36,7 @@ The admin route remains protected by Supabase Auth and the `profiles.role = 'adm
 
 ## Current demo limitations
 
-- Property and rental search pages currently use local illustrative arrays rather than reading published records from Supabase.
+- Property and rental pages now read published `properties` records from Supabase when configured. If no published records are available, they fall back to clearly labelled illustrative demo cards.
 - The map panels are visual area selectors, not live geospatial maps or verified property pins.
 - Blog content is static editorial sample content; blog authoring and publishing are not yet connected to admin.
 - Reviews page intentionally shows no fabricated testimonials.
@@ -53,5 +53,5 @@ The admin route remains protected by Supabase Auth and the `profiles.role = 'adm
 6. Test every public navigation link on desktop and mobile.
 7. Test the property filters and rental filters.
 8. Confirm no payment or customer data is fabricated.
-9. Run a production build and inspect the deployment logs.
-10. Obtain approval before replacing illustrative content with real listings or publishing the site as a live business website.
+9. Wait for the pull-request validation workflow to complete; it runs TypeScript checking and a production build.
+10. Obtain approval before publishing verified listings or presenting the demo as the live business website.
