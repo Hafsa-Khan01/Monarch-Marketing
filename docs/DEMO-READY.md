@@ -32,7 +32,7 @@ The enquiry form requires the schema's `enquiries` table and its visitor-insert 
 
 ### Admin demo
 
-The admin route remains protected by Supabase Auth and the `profiles.role = 'admin'` check. There is intentionally no public demo password and no authentication bypass. The workspace reads property inventory, enquiries, customer profiles, bookings, payment ledger entries and saved home-design records from Supabase. Admins can create property records, update enquiry status and update booking status. Payment records are read-only because no payment gateway is connected.
+The admin route remains protected by Supabase Auth and the `profiles.role = 'admin'` check. There is intentionally no public demo password and no authentication bypass. The workspace reads property inventory, enquiries, customer profiles, bookings, payment ledger entries and saved home-design records from Supabase. Admins can create property records, change listing visibility, update enquiry status and update booking status. Payment records are read-only because no payment gateway is connected.
 
 ## Current demo limitations
 
