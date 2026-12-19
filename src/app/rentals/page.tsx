@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { getSupabase } from '@/lib/supabase';
 
-type Rental = { id: number | string; title: string; area: string; type: string; price: number; beds: number; baths: number; size: string; image: string; tag: string };
+type Rental = { id: number | string; title: string; area: string; type: string; price: number | null; beds: number; baths: number; size: string; image: string; tag: string };
 
 const rentals: Rental[] = [
   { id: 1, title: 'Contemporary family residence', area: 'B-17 Islamabad', type: 'House', price: 125000, beds: 5, baths: 5, size: '10 Marla', image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1000&q=85', tag: 'Featured' },
@@ -13,7 +13,7 @@ const rentals: Rental[] = [
   { id: 4, title: 'Calm and welcoming residence', area: 'Multi Gardens', type: 'House', price: 95000, beds: 3, baths: 3, size: '5 Marla', image: 'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1000&q=85', tag: 'New to explore' },
 ];
 
-const money = (n: number) => 'PKR ' + n.toLocaleString('en-PK') + '/mo';
+const money = (n: number | null) => n === null ? 'Rent on request' : 'PKR ' + n.toLocaleString('en-PK') + '/mo';
 
 export default function RentalsPage() {
   const [rentalData, setRentalData] = useState<Rental[]>(rentals);
@@ -42,7 +42,7 @@ export default function RentalsPage() {
             title: p.title,
             area: p.location,
             type: (p.property_type || 'House').replace(/^./, (v: string) => v.toUpperCase()),
-            price: Number(p.price || 0),
+            price: p.price === null ? null : Number(p.price),
             beds: Number(p.bedrooms || 0),
             baths: Number(p.bathrooms || 0),
             size: p.area_value ? String(p.area_value) + ' ' + (p.area_unit || '') : 'Area on request',
@@ -59,7 +59,7 @@ export default function RentalsPage() {
     (area === 'All areas' || r.area === area) &&
     (type === 'Any property type' || r.type === type) &&
     (beds === 'Any' || r.beds >= Number(beds)) &&
-    (maxPrice === 'Any' || r.price <= Number(maxPrice)) &&
+    (maxPrice === 'Any' || r.price === null || r.price <= Number(maxPrice)) &&
     (query.trim() === '' || (r.title + ' ' + r.area).toLowerCase().includes(query.toLowerCase()))
   ), [rentalData, area, type, beds, maxPrice, query]);
 
