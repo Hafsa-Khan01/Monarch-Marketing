@@ -9,7 +9,7 @@ const image = (id: string, width = 1400) => `https://images.unsplash.com/${id}?a
 
 const services = [
   { n: '01', title: 'Interior Design', desc: 'Explore materials, lighting, textures and colour palettes that make each room feel considered.', photo: 'photo-1600210492486-724fe5c67fb0' },
-  { n: '02', title: 'Exterior Architecture', desc: 'Find a visual direction for your façade, outdoor spaces, finishes and architectural details.', photo: 'photo-1600607687939-ce8a6c25118c' },
+  { n: '02', title: 'Exterior Architecture', desc: 'Find a visual direction for your façade, outdoor spaces, finishes and architectural details.', photo: 'photo-1600210492486-724fe5c67fb0' },
   { n: '03', title: '3D Home Concepts', desc: 'Preview an early vision of your future home and explore how the spaces might come together.', photo: 'photo-1600607687920-4e2a09cf159d' },
   { n: '04', title: 'Space & Floor Planning', desc: 'Think through room placement, circulation and practical use of your available plot area.', photo: 'photo-1600566753086-00f18fb6b3ea' },
 ];
