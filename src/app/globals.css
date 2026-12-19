@@ -942,7 +942,3 @@ body{color:var(--ink);background:#fff}
 .card,.monarch-blog-card{border-color:#dfe6ec}
 @media(max-width:640px){.home-hero-content{padding-top:72px;padding-bottom:72px}}
 
-
-/* Original Monarch logo placement */
-.brand-logo{display:block;width:clamp(150px,16vw,205px);height:auto;max-height:58px;object-fit:contain}.site-footer-logo{display:block;width:190px;max-width:70vw;height:auto;object-fit:contain}
-@media(max-width:560px){.brand-logo{width:145px;max-height:48px}}
