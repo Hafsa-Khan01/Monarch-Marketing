@@ -14,7 +14,7 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <main className="about-page">
-      <section style={{ background: 'var(--ivory)', padding: '76px 0' }}>
+      <section className="about-hero" style={{ background: 'linear-gradient(100deg,rgba(233,238,242,.97),rgba(233,238,242,.82)),url(https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1800&q=88) center/cover', padding: '76px 0' }}>
         <div className="container">
           <div className="eyebrow">ABOUT MONARCH</div>
           <h1 className="serif" style={{ color: 'var(--navy)', fontSize: 'clamp(42px, 6vw, 62px)', fontWeight: 500, maxWidth: 760, lineHeight: 1.12, margin: '14px 0' }}>Property decisions deserve clarity. Home dreams deserve care.</h1>
