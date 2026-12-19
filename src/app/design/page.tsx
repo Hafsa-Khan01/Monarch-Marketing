@@ -9,17 +9,17 @@ const image = (id: string, width = 1400) => `https://images.unsplash.com/${id}?a
 
 const services = [
   { n: '01', title: 'Interior Design', desc: 'Explore materials, lighting, textures and colour palettes that make each room feel considered.', photo: 'photo-1600210492486-724fe5c67fb0' },
-  { n: '02', title: 'Exterior Architecture', desc: 'Find a visual direction for your façade, outdoor spaces, finishes and architectural details.', photo: 'photo-1600607687939-ce8a6c25118c' },
+  { n: '02', title: 'Exterior Architecture', desc: 'Find a visual direction for your façade, outdoor spaces, finishes and architectural details.', photo: 'photo-1600210492486-724fe5c67fb0' },
   { n: '03', title: '3D Home Concepts', desc: 'Preview an early vision of your future home and explore how the spaces might come together.', photo: 'photo-1600607687920-4e2a09cf159d' },
   { n: '04', title: 'Space & Floor Planning', desc: 'Think through room placement, circulation and practical use of your available plot area.', photo: 'photo-1600566753086-00f18fb6b3ea' },
 ];
 
 export default function DesignPage() {
   return (
-    <main className="design-page" style={{ background: '#f5f3ee' }}>
+    <main className="design-page" style={{ background: '#E9EEF2' }}>
       <section style={{ minHeight: '82vh', position: 'relative', display: 'flex', alignItems: 'center', color: '#fff', backgroundImage: `linear-gradient(90deg,rgba(17,31,44,.82),rgba(17,31,44,.3) 70%),url(${image('photo-1600607687939-ce8a6c25118c',2200)})`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
         <div className="container" style={{ width: '100%', paddingTop: 90, paddingBottom: 90, position: 'relative', zIndex: 1 }}>
-          <div className="eyebrow" style={{ color: '#e4d4b0' }}>DESIGN · DETAILS · POSSIBILITY</div>
+          <div className="eyebrow" style={{ color: '#C7D9E7' }}>DESIGN · DETAILS · POSSIBILITY</div>
           <h1 className="serif" style={{ fontSize: 'clamp(46px,7vw,82px)', fontWeight: 500, lineHeight: 1.04, maxWidth: 820, margin: '20px 0' }}>Spaces shaped<br/><em>around you.</em></h1>
           <p style={{ color: 'rgba(255,255,255,.9)', lineHeight: 1.9, maxWidth: 570, fontSize: 15 }}>A home should feel like your own from the very first idea. Explore inspiring interiors, architectural details and thoughtful layouts before shaping your design brief.</p>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 28 }}>
@@ -34,7 +34,7 @@ export default function DesignPage() {
           <div className="eyebrow">DESIGN SERVICES</div>
           <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 'clamp(34px,4.5vw,54px)', fontWeight: 500, maxWidth: 720, lineHeight: 1.15, margin: '15px 0 38px' }}>From the first sketch to the feeling of home.</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))', gap: 18 }}>
-            {services.map((service) => <article key={service.n} style={{ background: '#f7f6f2', overflow: 'hidden' }}>
+            {services.map((service) => <article key={service.n} style={{ background: '#F4F7FA', overflow: 'hidden' }}>
               <div role="img" aria-label={service.title} style={{ height: 245, backgroundImage: `url(${image(service.photo,900)})`, backgroundPosition: 'center', backgroundSize: 'cover' }} />
               <div style={{ padding: '23px 23px 27px' }}>
                 <div style={{ color: 'var(--gold)', fontSize: 10, letterSpacing: 2, fontWeight: 700 }}>{service.n} / MONARCH DESIGN</div>
@@ -61,7 +61,7 @@ export default function DesignPage() {
 
       <section style={{ minHeight: 430, display: 'flex', alignItems: 'center', color: '#fff', backgroundImage: `linear-gradient(90deg,rgba(17,31,44,.82),rgba(17,31,44,.25)),url(${image('photo-1600566753086-00f18fb6b3ea',2000)})`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
         <div className="container" style={{ paddingTop: 80, paddingBottom: 80 }}>
-          <div className="eyebrow" style={{ color: '#e4d4b0' }}>LET’S BRING YOUR VISION CLOSER</div>
+          <div className="eyebrow" style={{ color: '#C7D9E7' }}>LET’S BRING YOUR VISION CLOSER</div>
           <h2 className="serif" style={{ fontSize: 'clamp(34px,5vw,58px)', fontWeight: 500, maxWidth: 690, lineHeight: 1.15, margin: '15px 0 24px' }}>Your home. Your style. A thoughtful beginning.</h2>
           <Link href="/contact" className="btn" style={{ color: '#26394f', background: '#fff', borderColor: '#fff' }}>Start a conversation ↗</Link>
         </div>

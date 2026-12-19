@@ -24,7 +24,7 @@ export default function InquiryCTA() {
     window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(text),'_blank','noopener,noreferrer');
   }
   return <>
-    <button type="button" onClick={()=>setOpen(true)} aria-haspopup="dialog" className="monarch-cta-trigger">Enquire Now <span>↗</span></button>
+    <button type="button" onClick={()=>setOpen(true)} aria-haspopup="dialog" className="monarch-cta-trigger">Inquire Now <span>↗</span></button>
     {open && <div className="monarch-inquiry-overlay" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setOpen(false)}}>
       <section className="monarch-inquiry-modal" role="dialog" aria-modal="true" aria-labelledby="monarch-inquiry-title">
         <button type="button" className="monarch-inquiry-close" aria-label="Close inquiry form" onClick={()=>setOpen(false)}>×</button>

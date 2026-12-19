@@ -8,9 +8,9 @@ export const metadata = {
 export default function LocationPage() {
   return (
     <main className="location-page">
-      <section style={{ minHeight: 430, display: 'flex', alignItems: 'center', color: '#fff', background: 'linear-gradient(90deg,rgba(20,35,50,.88),rgba(20,35,50,.28)),url(https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1900&q=88) center/cover' }}>
+      <section style={{ minHeight: 430, display: 'flex', alignItems: 'center', color: '#fff', background: 'linear-gradient(90deg,rgba(20,35,50,.88),rgba(20,35,50,.28)),url(https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1900&q=88) center/cover' }}>
         <div className="container" style={{ paddingTop: 86, paddingBottom: 86 }}>
-          <div className="eyebrow" style={{ color: '#e4d4b0' }}>MONARCH MARKETING / LOCATION 02</div>
+          <div className="eyebrow" style={{ color: '#C7D9E7' }}>MONARCH MARKETING / LOCATION 02</div>
           <h1 className="serif" style={{ fontSize: 'clamp(42px,6vw,66px)', fontWeight: 500, margin: '16px 0', lineHeight: 1.1 }}>B-17 Islamabad</h1>
           <p style={{ maxWidth: 610, color: '#edf0f2', lineHeight: 1.85, fontSize: 15 }}>Start your B-17 property search with a focused conversation about your requirements and the information available.</p>
           <Link className="btn home-light-btn" href="/contact" style={{ marginTop: 18 }}>Ask about this location <span>↗</span></Link>
@@ -26,6 +26,13 @@ export default function LocationPage() {
             <Link href="/contact" className="btn btn-primary">Request location details <span>↗</span></Link>
           </div>
           <div style={{ minHeight: 340, background: 'url(https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&q=85) center/cover' }} />
+        </div>
+      </section>
+
+      <section className="section" style={{ background: '#fff' }}>
+        <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: 28, alignItems: 'center' }}>
+          <div><div className="eyebrow">FIND THE AREA</div><h2 className="serif" style={{ color: 'var(--navy)', fontSize: 34, fontWeight: 500 }}>Explore B-17 Islamabad on the map.</h2><p className="muted" style={{ lineHeight: 1.8, fontSize: 13 }}>Open the map to check the area and plan your route. Confirm the exact property pin and directions with our team before travelling.</p><a className="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=B-17%20Islamabad%2C%20Pakistan" target="_blank" rel="noreferrer">Open directions ↗</a></div>
+          <div style={{ minHeight: 320, overflow: 'hidden', border: '1px solid #d9e0e6' }}><iframe title="Map of B-17 Islamabad" src="https://maps.google.com/maps?q=B-17%20Islamabad%2C%20Pakistan&z=13&output=embed" width="100%" height="320" style={{ border: 0, display: 'block' }} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div>
         </div>
       </section>
 

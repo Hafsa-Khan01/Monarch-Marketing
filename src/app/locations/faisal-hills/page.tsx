@@ -8,9 +8,9 @@ export const metadata = {
 export default function LocationPage() {
   return (
     <main className="location-page">
-      <section style={{ minHeight: 430, display: 'flex', alignItems: 'center', color: '#fff', background: 'linear-gradient(90deg,rgba(20,35,50,.88),rgba(20,35,50,.28)),url(https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1900&q=88) center/cover' }}>
+      <section style={{ minHeight: 430, display: 'flex', alignItems: 'center', color: '#fff', background: 'linear-gradient(90deg,rgba(20,35,50,.88),rgba(20,35,50,.28)),url(https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1900&q=88) center/cover' }}>
         <div className="container" style={{ paddingTop: 86, paddingBottom: 86 }}>
-          <div className="eyebrow" style={{ color: '#e4d4b0' }}>MONARCH MARKETING / LOCATION 01</div>
+          <div className="eyebrow" style={{ color: '#C7D9E7' }}>MONARCH MARKETING / LOCATION 01</div>
           <h1 className="serif" style={{ fontSize: 'clamp(42px,6vw,66px)', fontWeight: 500, margin: '16px 0', lineHeight: 1.1 }}>Faisal Hills</h1>
           <p style={{ maxWidth: 610, color: '#edf0f2', lineHeight: 1.85, fontSize: 15 }}>Explore your options in Faisal Hills and speak with Monarch about current, verified property opportunities.</p>
           <Link className="btn home-light-btn" href="/contact" style={{ marginTop: 18 }}>Ask about this location <span>↗</span></Link>
@@ -26,6 +26,13 @@ export default function LocationPage() {
             <Link href="/contact" className="btn btn-primary">Request location details <span>↗</span></Link>
           </div>
           <div style={{ minHeight: 340, background: 'url(https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=85) center/cover' }} />
+        </div>
+      </section>
+
+      <section className="section" style={{ background: '#fff' }}>
+        <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: 28, alignItems: 'center' }}>
+          <div><div className="eyebrow">FIND THE AREA</div><h2 className="serif" style={{ color: 'var(--navy)', fontSize: 34, fontWeight: 500 }}>Explore Faisal Hills on the map.</h2><p className="muted" style={{ lineHeight: 1.8, fontSize: 13 }}>Open the map to check the area and plan your route. Confirm the exact property pin and directions with our team before travelling.</p><a className="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Faisal%20Hills%2C%20Taxila%2C%20Pakistan" target="_blank" rel="noreferrer">Open directions ↗</a></div>
+          <div style={{ minHeight: 320, overflow: 'hidden', border: '1px solid #d9e0e6' }}><iframe title="Map of Faisal Hills" src="https://maps.google.com/maps?q=Faisal%20Hills%2C%20Taxila%2C%20Pakistan&z=13&output=embed" width="100%" height="320" style={{ border: 0, display: 'block' }} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div>
         </div>
       </section>
 
