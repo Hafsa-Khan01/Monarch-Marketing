@@ -9,21 +9,70 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const post = journalPosts.find((item) => item.slug === slug);
-  return post ? { title: `${post.title} | Monarch Marketing & Builders`, description: post.excerpt } : {};
+  return post ? {
+    title: `${post.title} | Monarch Journal`,
+    description: post.excerpt,
+    openGraph: { title: post.title, description: post.excerpt, images: [`https://images.unsplash.com/${post.image}?auto=format&fit=crop&w=1200&q=88`] },
+  } : {};
 }
+
+const imageUrl = (image: string) =>
+  `https://images.unsplash.com/${image}?auto=format&fit=crop&w=1800&q=90`;
 
 export default async function BlogArticle({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const post = journalPosts.find((item) => item.slug === slug);
   if (!post) notFound();
+  const related = journalPosts.filter((item) => item.slug !== post.slug).slice(0, 2);
 
-  return <main style={{background:'#F4F7FA',minHeight:'75vh'}}>
-    <section style={{background:'var(--navy)',color:'#fff',padding:'34px 0 70px'}}>
-      <div className="container"><Link href="/blog" style={{color:'#C7D9E7'}}>← Back to journal</Link><div className="eyebrow" style={{color:'#C7D9E7',marginTop:42}}>{post.category}</div><h1 className="serif" style={{fontSize:'clamp(36px,6vw,64px)',fontWeight:500,lineHeight:1.12,maxWidth:950,margin:'16px 0 24px'}}>{post.title}</h1><p style={{maxWidth:720,lineHeight:1.8,color:'#e5edf3'}}>{post.excerpt}</p></div>
-    </section>
-    <article className="container" style={{maxWidth:900,paddingTop:42,paddingBottom:76}}>
-      <div role="img" aria-label={post.imageAlt} style={{width:'100%',aspectRatio:'16/8',borderRadius:14,backgroundImage:`url(https://images.unsplash.com/${post.image}?auto=format&fit=crop&w=1600&q=88)`,backgroundPosition:'center',backgroundSize:'cover'}}/>
-      <div style={{maxWidth:760,margin:'38px auto 0',color:'#303b46',fontSize:17,lineHeight:1.95}}>{post.body.map((paragraph,index)=><p key={index} style={{margin:'0 0 22px'}}>{paragraph}</p>)}<div style={{background:'#E7EEF4',borderLeft:'4px solid #506880',padding:'18px 22px',marginTop:30,color:'#263448'}}><strong>Key focus</strong><p style={{margin:'8px 0 0'}}>{post.focus}</p></div><p style={{fontSize:13,color:'#687684',marginTop:26}}>The milestones and service information in this article are provided by Monarch Marketing and Builders. Please confirm current availability, project scope and contractual details directly with the company.</p><div style={{display:'flex',gap:18,flexWrap:'wrap',alignItems:'center',marginTop:28}}><Link href="/blog/" style={{display:'inline-block',color:'#506880',fontWeight:600}}>← Read more blogs</Link><Link href="/contact/" style={{display:'inline-block',background:'#263448',color:'#fff',padding:'12px 20px',borderRadius:3,fontWeight:600}}>Discuss your property needs ↗</Link></div></div>
-    </article>
-  </main>;
+  return (
+    <main className="monarch-article-page">
+      <div className="article-topline"><div className="container"><Link href="/blog/">← Back to The Journal</Link><span>MONARCH MARKETING &amp; BUILDERS</span></div></div>
+      <header className="article-header">
+        <div className="container article-header-inner">
+          <div className="journal-category">{post.category}</div>
+          <h1 className="serif">{post.title}</h1>
+          <p className="article-deck">{post.excerpt}</p>
+          <div className="article-byline"><span>By <strong>{post.author}</strong></span><i /><span>{post.publishedAt}</span><i /><span>{post.readTime}</span></div>
+        </div>
+      </header>
+
+      <div className="container article-hero-image"><img src={imageUrl(post.image)} alt={post.imageAlt} /></div>
+
+      <div className="container article-layout">
+        <aside className="article-aside">
+          <div className="article-aside-label">IN THIS ARTICLE</div>
+          <ol>{post.sections.map((section, index) => <li key={section.heading}><a href={`#section-${index + 1}`}>{section.heading}</a></li>)}</ol>
+          <div className="article-aside-note">Thoughtful decisions begin with good questions and reliable information.</div>
+        </aside>
+        <article className="article-body">
+          <p className="article-opening">{post.sections[0].paragraphs[0]}</p>
+          {post.sections.map((section, index) => (
+            <section className="article-content-section" id={`section-${index + 1}`} key={section.heading}>
+              <h2 className="serif">{section.heading}</h2>
+              {section.paragraphs.map((paragraph, paragraphIndex) => <p key={paragraphIndex}>{paragraph}</p>)}
+            </section>
+          ))}
+          <div className="article-key-points"><div className="eyebrow">A FEW THINGS TO REMEMBER</div><p>{post.focus}</p></div>
+          <p className="article-disclaimer">Company milestones, team experience and service details in this article are provided by Monarch Marketing and Builders. This article is general information, not legal, financial or technical advice. Confirm current details with the relevant authorities and qualified professionals before making a decision.</p>
+          <div className="article-end-links"><Link href="/blog/">← Explore more stories</Link><Link href="/contact/">Discuss your requirements ↗</Link></div>
+        </article>
+      </div>
+
+      <section className="article-related">
+        <div className="container">
+          <div className="journal-section-kicker"><span>+</span> CONTINUE READING</div>
+          <h2 className="serif">More from the journal.</h2>
+          <div className="article-related-grid">
+            {related.map((item) => <article className="article-related-card" key={item.slug}>
+              <Link href={`/blog/${item.slug}/`}><img src={`https://images.unsplash.com/${item.image}?auto=format&fit=crop&w=800&q=85`} alt={item.imageAlt} loading="lazy" /></Link>
+              <div className="journal-category">{item.category}</div>
+              <h3 className="serif"><Link href={`/blog/${item.slug}/`}>{item.title}</Link></h3>
+              <Link className="journal-read-link" href={`/blog/${item.slug}/`}>Read article <span>↗</span></Link>
+            </article>)}
+          </div>
+        </div>
+      </section>
+    </main>
+  );
 }
