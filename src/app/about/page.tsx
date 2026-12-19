@@ -18,7 +18,7 @@ export default function AboutPage() {
       <section style={{ background: 'var(--ivory)', padding: '56px 0' }}>
         <div className="container">
           <div className="eyebrow">OUR STORY</div>
-          <h1 className="serif" style={{ color: 'var(--navy)', fontSize: 'clamp(42px, 6vw, 62px)', fontWeight: 500, maxWidth: 760, lineHeight: 1.12, margin: '14px 0' }}>A considered way to find your place and shape what comes next.</h1>
+          <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 'clamp(42px, 6vw, 62px)', fontWeight: 500, maxWidth: 760, lineHeight: 1.12, margin: '14px 0' }}>A considered way to find your place and shape what comes next.</h2>
           <p className="muted" style={{ maxWidth: 650, lineHeight: 1.9 }}>Monarch Marketing brings property exploration and custom home construction conversations together, helping people take a more considered next step.</p>
         </div>
       </section>
