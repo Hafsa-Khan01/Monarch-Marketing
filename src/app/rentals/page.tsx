@@ -59,7 +59,7 @@ export default function RentalsPage() {
   ), [rentalData, area, type, beds, maxPrice, query]);
 
   return <main className="rentals-page" style={{ background: '#f7f7f5', minHeight: '80vh' }}>
-    <section style={{ background: 'linear-gradient(115deg,rgba(20,38,55,.94),rgba(38,57,79,.78)),url(https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1800&q=85) center/cover', color: '#fff', padding: '76px 0 58px' }}>
+    <section style={{ background: 'linear-gradient(115deg,rgba(20,38,55,.94),rgba(38,57,79,.78)),url(https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1800&q=85) center/cover', color: '#fff', padding: '76px 0 58px' }}>
       <div className="container">
         <div className="eyebrow" style={{ color: '#e4d4b0' }}>MONARCH RENTALS</div>
         <h1 className="serif" style={{ fontSize: 'clamp(38px,6vw,66px)', lineHeight: 1.08, fontWeight: 500, maxWidth: 760, margin: '15px 0' }}>Find a rental that<br /><em style={{ color: '#d9c49c' }}>feels like home.</em></h1>
