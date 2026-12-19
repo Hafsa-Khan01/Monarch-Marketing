@@ -21,8 +21,8 @@ export default function LocationPage() {
         <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(270px,1fr))', gap: 42, alignItems: 'center' }}>
           <div>
             <div className="eyebrow">LOCATION GUIDE</div>
-            <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 38, fontWeight: 500, lineHeight: 1.2 }}>Make your next move with clear information.</h2>
-            <p className="muted" style={{ lineHeight: 1.9, fontSize: 14 }}>Use this page to begin a conversation about the area, your preferred property type and the details you need before making a decision. Monarch can share current information once it has been verified and approved for publication.</p>
+            <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 38, fontWeight: 500, lineHeight: 1.2 }}>Compare the details behind every Multi Gardens option.</h2>
+            <p className="muted" style={{ lineHeight: 1.9, fontSize: 14 }}>When exploring Multi Gardens, give yourself time to compare the exact block, plot setting and access rather than relying on a broad location label. Think about the way you plan to use the property, visit the surrounding streets and request current documents and development information for the specific option you are considering.</p>
             <Link href="/contact" className="btn btn-primary">Request location details <span>↗</span></Link>
           </div>
           <div style={{ minHeight: 340, background: 'url(https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1200&q=85) center/cover' }} />
@@ -32,13 +32,13 @@ export default function LocationPage() {
       <section className="section" style={{ background: '#fff' }}>
         <div className="container">
           <div className="eyebrow">PLAN YOUR PROPERTY SEARCH</div>
-          <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 36, fontWeight: 500 }}>What would you like to know?</h2>
+          <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 36, fontWeight: 500 }}>Four checks for a considered Multi Gardens search</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(210px,1fr))', gap: 14, marginTop: 25 }}>
             {[
-              ['Property type', 'Tell us whether you are considering a residential or commercial option.'],
-              ['Size & budget', 'Share your preferred size range and approximate budget.'],
-              ['Current availability', 'Ask for up-to-date listings and availability confirmation.'],
-              ['Documentation', 'Request the relevant documents and details for independent review.'],
+              ['Block & surroundings', 'Confirm the exact block and look carefully at the immediate surroundings.'],
+              ['Plot orientation', 'Check dimensions, position, access and the way the plot meets the street.'],
+              ['Services & access', 'Ask for current information about access and relevant services.'],
+              ['Independent verification', 'Have ownership, approvals and transfer requirements checked independently.'],
             ].map(([title, copy], i) => (
               <article key={title} className="card" style={{ padding: 22 }}>
                 <div className="eyebrow">0{i + 1}</div>
