@@ -21,8 +21,8 @@ export default function LocationPage() {
         <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(270px,1fr))', gap: 42, alignItems: 'center' }}>
           <div>
             <div className="eyebrow">LOCATION GUIDE</div>
-            <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 38, fontWeight: 500, lineHeight: 1.2 }}>Make your next move with clear information.</h2>
-            <p className="muted" style={{ lineHeight: 1.9, fontSize: 14 }}>Use this page to begin a conversation about the area, your preferred property type and the details you need before making a decision. Monarch can share current information once it has been verified and approved for publication.</p>
+            <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 38, fontWeight: 500, lineHeight: 1.2 }}>Start with the details that make a place feel right.</h2>
+            <p className="muted" style={{ lineHeight: 1.9, fontSize: 14 }}>A search in Faisal Hills should begin with the exact block and plot—not just the name of the community. Consider the route you would use each day, the position of the property, the surrounding streets and the documents that describe the specific plot. Ask for current details and have them independently checked before making a commitment.</p>
             <Link href="/contact" className="btn btn-primary">Request location details <span>↗</span></Link>
           </div>
           <div style={{ minHeight: 340, background: 'url(https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=85) center/cover' }} />
@@ -32,13 +32,13 @@ export default function LocationPage() {
       <section className="section" style={{ background: '#fff' }}>
         <div className="container">
           <div className="eyebrow">PLAN YOUR PROPERTY SEARCH</div>
-          <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 36, fontWeight: 500 }}>What would you like to know?</h2>
+          <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 36, fontWeight: 500 }}>A closer look at your Faisal Hills shortlist</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(210px,1fr))', gap: 14, marginTop: 25 }}>
             {[
-              ['Property type', 'Tell us whether you are considering a residential or commercial option.'],
-              ['Size & budget', 'Share your preferred size range and approximate budget.'],
-              ['Current availability', 'Ask for up-to-date listings and availability confirmation.'],
-              ['Documentation', 'Request the relevant documents and details for independent review.'],
+              ['Block & plot position', 'Ask for the exact block, plot number, dimensions and position.'],
+              ['Access & everyday routes', 'Consider the routes you use regularly and visit the specific street.'],
+              ['Development information', 'Request current, plot-specific information from the relevant source.'],
+              ['Ownership & transfer', 'Have ownership, transfer requirements and dues independently reviewed.'],
             ].map(([title, copy], i) => (
               <article key={title} className="card" style={{ padding: 22 }}>
                 <div className="eyebrow">0{i + 1}</div>
