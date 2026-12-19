@@ -15,7 +15,7 @@ export const journalPosts: JournalPost[] = [
     category: 'PROPERTY BUYING GUIDE',
     title: 'Buying Property in Islamabad? 8 Checks to Make Before You Commit',
     excerpt: 'A practical guide to checking documents, development status, location, costs and long-term suitability before buying a plot or home.',
-    image: 'photo-1600596127731-0a6c1b7b5a4f',
+    image: 'photo-1600607687920-4e2a09cf159d',
     imageAlt: 'Contemporary home in a landscaped residential setting',
     body: [
       'Buying property is a major financial decision. Whether you are considering a residential plot, a completed home or an investment opportunity in Islamabad, a little careful research before making a commitment can help you avoid costly surprises. The right property is not simply the one with the most attractive price or location; it is the one whose documents, development position, total cost and suitability stand up to independent checks.',
