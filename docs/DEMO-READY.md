@@ -37,6 +37,7 @@ The admin route remains protected by Supabase Auth and the `profiles.role = 'adm
 ## Current demo limitations
 
 - Property and rental pages read published `properties` records from Supabase when configured. If no published records are available, they fall back to clearly labelled illustrative demo cards.
+- A basic privacy notice is linked in the footer and enquiry modal; the client must review and approve its data-retention and legal wording before public launch.
 - The map panels are visual area selectors, not live geospatial maps or verified property pins.
 - Blog content is static editorial sample content; blog authoring and publishing are not yet connected to admin.
 - Reviews page intentionally shows no fabricated testimonials.
