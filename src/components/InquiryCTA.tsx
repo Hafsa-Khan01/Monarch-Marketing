@@ -1,5 +1,6 @@
 "use client";
 import { useState } from 'react';
+import Link from 'next/link';
 import { getSupabase } from '@/lib/supabase';
 
 const categories = ['Flat / Apartment','Plot','House','Buy Property','Rent Property','Construction','Interior Designing','Other'];
@@ -76,7 +77,7 @@ export default function InquiryCTA() {
           <button className="btn btn-primary" type="submit" disabled={submitting}>{submitting?'Preparing your enquiry…':'Continue to WhatsApp ↗'}</button>
         </form>
         {saveMessage && <p className="monarch-inquiry-note" role="status">{saveMessage}</p>}
-        {!saveMessage && <p className="monarch-inquiry-note">WhatsApp opens with your details pre-filled. You will need to press Send in WhatsApp. If Supabase is configured, the enquiry is also recorded for admin follow-up.</p>}
+        {!saveMessage && <p className="monarch-inquiry-note">WhatsApp opens with your details pre-filled. You will need to press Send in WhatsApp. If Supabase is configured, the enquiry is also recorded for admin follow-up. <Link href="/privacy">Privacy notice</Link>.</p>}
       </section>
     </div>}
   </>;
