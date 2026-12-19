@@ -40,6 +40,7 @@ export default function Imagine() {
   const [rooms, setRooms] = useState<Room[]>(plans['5 Marla']);
   const [selected, setSelected] = useState<number | null>(null);
   const [saved, setSaved] = useState(false);
+  const [saveNotice, setSaveNotice] = useState('');
   const [designName, setDesignName] = useState('My Monarch Home');
   const [savedDesigns, setSavedDesigns] = useState<SavedDesign[]>([]);
   const [customerId, setCustomerId] = useState<string | null>(null);
@@ -145,13 +146,15 @@ export default function Imagine() {
     const supabase = getSupabase();
     if (supabase && customerId) {
       const { error } = await supabase.from('home_designs').insert({ id: item.id, user_id: customerId, name: item.name, design: item, updated_at: item.savedAt });
-      if (error) { setSaved(false); return; }
+      if (error) { setSaved(false); setSaveNotice('Your design could not sync to your account. Please try again.'); return; }
       setSavedDesigns([item, ...savedDesigns]);
       setSaved(true);
+      setSaveNotice('Your design has been saved to your Monarch account.');
       return;
     }
     persistDesigns([item, ...savedDesigns.filter((design) => design.name !== item.name)]);
     setSaved(true);
+    setSaveNotice('Your design has been saved in this browser on this device.');
   }
 
   async function deleteDesign(item: SavedDesign) {
@@ -275,7 +278,7 @@ export default function Imagine() {
                 <button className="btn btn-primary" onClick={saveDesign} disabled={!storageReady}>Save design</button>
                 <button className="btn btn-outline" onClick={() => window.print()}>Print concept plan</button>
               </div>
-              {saved && <p role="status" style={{ color: '#2d6b4d', fontSize: 12, marginTop: 12 }}>Saved on this device. Customer sign-in and cloud sync are not connected yet.</p>}
+              {(saved || saveNotice) && <p role="status" style={{ color: saveNotice.includes('could not') ? '#9b3b3b' : '#2d6b4d', fontSize: 12, marginTop: 12 }}>{saveNotice}</p>}
             </div>
 
             <div className="card home-3d-card" style={{ padding: 22, marginTop: 20 }}>
@@ -292,7 +295,7 @@ export default function Imagine() {
             <div className="card" style={{ padding: 22, marginTop: 20 }}>
               <div className="eyebrow">04 / YOUR SAVED DESIGNS</div>
               <h3 className="serif" style={{ fontSize: 26, color: 'var(--navy)', margin: '8px 0 14px' }}>Your design library</h3>
-              <p className="muted" style={{ fontSize: 12, lineHeight: 1.7 }}>Saved designs remain in this browser on this device. Customer login and secure cloud storage need a connected account backend.</p>
+              <p className="muted" style={{ fontSize: 12, lineHeight: 1.7 }}>{customerId ? 'Your saved designs are synced to your signed-in Monarch account.' : 'Saved designs stay in this browser on this device until you sign in to a connected Monarch account.'}</p>
               {savedDesigns.length === 0 ? <p className="muted" style={{ fontSize: 12 }}>No saved designs yet. Name your concept and choose Save design.</p> : savedDesigns.map((item) => (
                 <div key={item.id} style={{ display: 'flex', justifyContent: 'space-between', gap: 12, alignItems: 'center', borderTop: '1px solid #e8e7e2', padding: '13px 0', flexWrap: 'wrap' }}>
                   <div><strong style={{ color: 'var(--navy)', fontSize: 13 }}>{item.name}</strong><div className="muted" style={{ fontSize: 10, marginTop: 4 }}>{item.plot} · {item.floors} floors · {new Date(item.savedAt).toLocaleString()}</div></div>
