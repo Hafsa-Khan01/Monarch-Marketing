@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { getSupabase } from '@/lib/supabase';
 
-type Rental = { id: number; title: string; area: string; type: string; price: number; beds: number; baths: number; size: string; image: string; tag: string };
+type Rental = { id: number | string; title: string; area: string; type: string; price: number; beds: number; baths: number; size: string; image: string; tag: string };
 
 const rentals: Rental[] = [
   { id: 1, title: 'Contemporary family residence', area: 'B-17 Islamabad', type: 'House', price: 125000, beds: 5, baths: 5, size: '10 Marla', image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1000&q=85', tag: 'Featured' },
@@ -24,7 +24,7 @@ export default function RentalsPage() {
   const [maxPrice, setMaxPrice] = useState('Any');
   const [view, setView] = useState<'list' | 'map'>('list');
   const [query, setQuery] = useState('');
-  const [saved, setSaved] = useState<number[]>([]);
+  const [saved, setSaved] = useState<(number | string)[]>([]);
   useEffect(() => {
     let active = true;
     const supabase = getSupabase();
