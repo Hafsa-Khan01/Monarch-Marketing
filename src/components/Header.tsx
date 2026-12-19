@@ -4,7 +4,7 @@ import { useState } from 'react';
 import CustomerAccount from '@/components/CustomerAccount';
 
 const links = [
-  ['Properties','/properties'], ['Rentals','/rentals'], ['Locations','/locations/faisal-hills'],
+  ['Properties','/properties'], ['Rentals','/rentals'], ['Locations','/locations'],
   ['Construction','/construction'], ['Interiors','/design'], ['Journal','/blog'], ['Reviews','/reviews'],
   ['About','/about'], ['Contact','/contact'],
 ];
