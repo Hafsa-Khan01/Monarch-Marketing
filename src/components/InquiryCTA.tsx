@@ -14,9 +14,13 @@ export default function InquiryCTA() {
   const [location,setLocation] = useState('');
   const [message,setMessage] = useState('');
   const [saveMessage,setSaveMessage] = useState('');
+  const [website,setWebsite] = useState('');
+  const [submitting,setSubmitting] = useState(false);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (website.trim() || submitting) return;
+    setSubmitting(true);
     const details = [
       'Assalam-o-Alaikum, I would like to enquire with Monarch Marketing.',
       'Name: '+name,
@@ -49,6 +53,7 @@ export default function InquiryCTA() {
     setSaveMessage(error
       ? 'WhatsApp is ready, but the online enquiry record could not be saved. Please send your message in WhatsApp.'
       : 'Your enquiry details were also recorded. Please press Send in WhatsApp to contact Monarch.');
+    setSubmitting(false);
   }
 
   return <>
@@ -60,13 +65,14 @@ export default function InquiryCTA() {
         <h2 id="monarch-inquiry-title" className="serif">How can we help?</h2>
         <p className="muted">Share a few details. Your WhatsApp message will be prepared for you to review and send.</p>
         <form onSubmit={submit} className="monarch-inquiry-form">
+          <input name="website" type="text" value={website} onChange={e=>setWebsite(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" style={{position:'absolute',left:'-10000px',width:1,height:1,opacity:0}} />
           <label>Your name<input required maxLength={100} value={name} onChange={e=>setName(e.target.value)} placeholder="Enter your name" /></label>
           <label>Email address<input required type="email" maxLength={254} value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com" /></label>
           <label>WhatsApp number<input required type="tel" maxLength={30} value={number} onChange={e=>setNumber(e.target.value)} placeholder="e.g. 03xx xxxxxxx" /></label>
           <label>I'm interested in<select value={category} onChange={e=>setCategory(e.target.value)}>{categories.map(x=><option key={x}>{x}</option>)}</select></label>
           <label>Preferred location <span>(optional)</span><input maxLength={120} value={location} onChange={e=>setLocation(e.target.value)} placeholder="e.g. B-17, Faisal Hills" /></label>
           <label>Message <span>(optional)</span><textarea rows={2} maxLength={1500} value={message} onChange={e=>setMessage(e.target.value)} placeholder="Any specific requirement?" /></label>
-          <button className="btn btn-primary" type="submit">Continue to WhatsApp ↗</button>
+          <button className="btn btn-primary" type="submit" disabled={submitting}>{submitting?'Preparing your enquiry…':'Continue to WhatsApp ↗'}</button>
         </form>
         {saveMessage && <p className="monarch-inquiry-note" role="status">{saveMessage}</p>}
         {!saveMessage && <p className="monarch-inquiry-note">WhatsApp opens with your details pre-filled. You will need to press Send in WhatsApp. If Supabase is configured, the enquiry is also recorded for admin follow-up.</p>}
