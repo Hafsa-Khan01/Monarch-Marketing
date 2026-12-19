@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 const groups = [
   { title:'Explore', links:[['Buy property','/properties'],['Rentals','/rentals'],['Locations','/locations/faisal-hills'],['Journal','/blog']] },
-  { title:'Make it yours', links:[['Construction','/construction'],['Interior design','/design'],['Imagine your home','/imagine'],['Our projects','/construction']] },
+  { title:'Make it yours', links:[['Construction','/construction'],['Interior design','/design'],['Imagine your home','/imagine']] },
   { title:'Monarch', links:[['About','/about'],['Client experiences','/reviews'],['Contact','/contact'],['Privacy notice','/privacy']] },
 ];
 
