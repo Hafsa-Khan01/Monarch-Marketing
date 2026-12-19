@@ -1,6 +1,8 @@
 name: Monarch demo validation
 
 on:
+  push:
+    branches: ["feat/monarch-complete-redesign"]
   pull_request:
     branches: ["main", "demo/monarch-full-demo"]
   workflow_dispatch:
