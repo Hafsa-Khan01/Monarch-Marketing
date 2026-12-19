@@ -19,7 +19,7 @@ export default function Construction() {
     <main className="construction-page">
       <section style={{ minHeight: 490, display: 'flex', alignItems: 'center', color: '#fff', background: 'linear-gradient(90deg,rgba(20,35,50,.88),rgba(20,35,50,.3)),url(https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=2000&q=90) center/cover' }}>
         <div className="container" style={{ paddingTop: 90, paddingBottom: 90 }}>
-          <div className="eyebrow" style={{ color: '#e4d4b0' }}>CUSTOM HOME CONSTRUCTION</div>
+          <div className="eyebrow" style={{ color: '#c5d9e8' }}>CUSTOM HOME CONSTRUCTION</div>
           <h1 className="serif" style={{ fontSize: 'clamp(42px,6vw,68px)', fontWeight: 500, lineHeight: 1.08, maxWidth: 760, margin: '18px 0' }}>A home shaped<br /><em>around your life.</em></h1>
           <p style={{ color: '#edf0f2', lineHeight: 1.85, maxWidth: 590, fontSize: 15 }}>Every home begins with a conversation. Bring your plot, your ideas and your priorities — and start shaping a clear direction for what comes next.</p>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 22 }}>
