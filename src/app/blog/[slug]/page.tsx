@@ -50,7 +50,7 @@ export default async function BlogArticle({ params }: { params: Promise<{ slug: 
           {post.sections.map((section, index) => (
             <section className="article-content-section" id={`section-${index + 1}`} key={section.heading}>
               <h2 className="serif">{section.heading}</h2>
-              {section.paragraphs.map((paragraph, paragraphIndex) => <p key={paragraphIndex}>{paragraph}</p>)}
+              {section.paragraphs.slice(index === 0 ? 1 : 0).map((paragraph, paragraphIndex) => <p key={paragraphIndex}>{paragraph}</p>)}
             </section>
           ))}
           <div className="article-key-points"><div className="eyebrow">A FEW THINGS TO REMEMBER</div><p>{post.focus}</p></div>
