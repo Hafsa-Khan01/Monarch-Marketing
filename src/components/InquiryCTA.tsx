@@ -39,6 +39,7 @@ export default function InquiryCTA() {
     const supabase = getSupabase();
     if (!supabase) {
       setSaveMessage('WhatsApp is ready. Online enquiry storage will be available after the Supabase project is configured.');
+      setSubmitting(false);
       return;
     }
 
