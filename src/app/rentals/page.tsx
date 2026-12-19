@@ -39,7 +39,7 @@ export default function RentalsPage() {
             beds: p.bedrooms === null ? null : Number(p.bedrooms),
             baths: p.bathrooms === null ? null : Number(p.bathrooms),
             size: p.area_value ? String(p.area_value) + ' ' + (p.area_unit || '') : 'Area on request',
-            image: p.cover_image || rentals[0].image,
+            image: p.cover_image || 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1100&q=88',
             tag: 'Published listing',
           })));
           setLiveInventory(true);
