@@ -11,7 +11,7 @@ const photo = (id: string, width = 1800) => `https://images.unsplash.com/${id}?a
 export default function Contact() {
   return (
     <main className="contact-page" style={{ background: '#f5f3ee' }}>
-      <section style={{ minHeight: '88vh', position: 'relative', display: 'flex', alignItems: 'center', color: '#fff', backgroundImage: `linear-gradient(90deg,rgba(15,29,43,.82),rgba(15,29,43,.42) 58%,rgba(15,29,43,.08)),url(${photo('photo-1600607687939-ce8a6c25118c',2200)})`, backgroundPosition: 'center', backgroundSize: 'cover' }}>
+      <section style={{ minHeight: '88vh', position: 'relative', display: 'flex', alignItems: 'center', color: '#fff', backgroundImage: `linear-gradient(90deg,rgba(15,29,43,.82),rgba(15,29,43,.42) 58%,rgba(15,29,43,.08)),url(${photo('photo-1497366754035-f200968a6e72',2200)})`, backgroundPosition: 'center', backgroundSize: 'cover' }}>
         <div className="container" style={{ width: '100%', paddingTop: 90, paddingBottom: 90, position: 'relative', zIndex: 1 }}>
           <div style={{ maxWidth: 690 }}>
             <div className="eyebrow" style={{ color: '#e4d4b0' }}>CONTACT MONARCH · YOUR NEXT CHAPTER</div>
