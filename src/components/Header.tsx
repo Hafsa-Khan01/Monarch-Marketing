@@ -5,7 +5,7 @@ import CustomerAccount from '@/components/CustomerAccount';
 
 const links = [
   ['Properties','/properties'], ['Rentals','/rentals'], ['Locations','/locations/faisal-hills'],
-  ['Construction','/construction'], ['Interiors','/design'], ['Journal','/blog'],
+  ['Construction','/construction'], ['Interiors','/design'], ['Journal','/blog'], ['Reviews','/reviews'],
   ['About','/about'], ['Contact','/contact'],
 ];
 
