@@ -8,7 +8,7 @@ export default function Header(){
  const links=[['Buy / Properties','/properties'],['Rent','/rentals'],['Locations','/locations/faisal-hills'],['Construction','/construction'],['Design','/design'],['Blog','/blog'],['Reviews','/reviews'],['About','/about'],['Contact','/contact']];
  return <header className="site-header">
   <div className="container site-header-inner">
-   <Link href="/" className="brand-lockup" onClick={()=>setOpen(false)}><div className="brand-mark">MM</div><div><div className="brand-name serif">MONARCH</div><div className="brand-sub">MARKETING</div></div></Link>
+   <Link href="/" className="brand-lockup" onClick={()=>setOpen(false)}><img src="/Monarch-Marketing/brand/monarch-logo.webp" alt="Monarch Marketing" className="brand-logo" /></Link>
    <nav className="desktop-nav">{links.map(([label,href])=><Link key={href} href={href}>{label}</Link>)}</nav>
    <div className="header-actions"><CustomerAccount/><button className="mobile-menu-toggle" aria-label="Toggle navigation" aria-expanded={open} onClick={()=>setOpen(!open)}>{open?'Close':'Menu'} <span aria-hidden="true">{open?'×':'☰'}</span></button></div>
   </div>
