@@ -11,6 +11,28 @@ export type JournalPost = {
 
 export const journalPosts: JournalPost[] = [
   {
+    slug: 'smart-property-buying-islamabad-checklist',
+    category: 'PROPERTY BUYING GUIDE',
+    title: 'Buying Property in Islamabad? 8 Checks to Make Before You Commit',
+    excerpt: 'A practical guide to checking documents, development status, location, costs and long-term suitability before buying a plot or home.',
+    image: 'photo-1600596127731-0a6c1b7b5a4f',
+    imageAlt: 'Contemporary home in a landscaped residential setting',
+    body: [
+      'Buying property is a major financial decision. Whether you are considering a residential plot, a completed home or an investment opportunity in Islamabad, a little careful research before making a commitment can help you avoid costly surprises. The right property is not simply the one with the most attractive price or location; it is the one whose documents, development position, total cost and suitability stand up to independent checks.',
+      '1. Verify the ownership and paperwork. Ask for the original ownership and transfer documents, confirm that the seller has the legal authority to sell, and check the property details against the relevant society or development authority records. Do not rely only on screenshots, photocopies or verbal assurances. Where needed, have the documents reviewed by a qualified property lawyer before paying a token or advance.',
+      '2. Check the approval and development position. Confirm the current approval or No Objection Certificate status directly with the relevant authority, using its official records or office. Also ask what development work is complete, what remains pending and whether the specific plot or block is included in the approved layout. A society name or marketing claim alone is not proof of approval or possession readiness.',
+      '3. Visit the exact location. A map pin can help you find an area, but it cannot tell you everything about a particular street or plot. Visit the site in person, check road access, surrounding development, drainage, utilities and nearby facilities, and compare the physical location with the plot number and layout plan. If you cannot visit, arrange an independent on-ground inspection rather than relying on promotional photographs.',
+      '4. Calculate the full cost, not just the asking price. Ask for a written breakdown of the sale price, transfer charges, taxes, outstanding instalments, development or possession charges and any other applicable fees. Confirm the payment schedule and the method of payment, and obtain a dated receipt for every amount paid. Make sure the agreement clearly records what is included and what remains payable.',
+      '5. Understand the transfer process. Before signing, confirm the documents required, the office responsible for transfer, the expected steps and the official charges. Avoid informal arrangements that leave the transfer incomplete or place important documents outside your control. Keep copies of the signed agreement, receipts and all correspondence.',
+      '6. Think about access and everyday life. For a home, consider commute times, schools, healthcare, shopping, public transport and the needs of your household. For an investment, consider who the likely future buyer or tenant may be and whether the location meets their practical requirements. Visit at different times when possible to understand traffic, activity and the surrounding environment.',
+      '7. Be realistic about investment potential. No agent or seller can guarantee future appreciation, rental income or a quick resale. Compare similar properties, look at actual market activity where reliable information is available, and consider how long you could comfortably hold the property. Be cautious of pressure to make an immediate decision based on promised returns or claims that an opportunity is risk-free.',
+      '8. Match the property to your purpose. A plot for long-term investment, a home for immediate family use and a property intended for rental income each require different checks. Write down your budget, timeline and non-negotiables before comparing options. A clear brief makes it easier to identify suitable properties and walk away from ones that do not meet your requirements.',
+      'At Monarch Marketing and Builders, we believe a confident property decision begins with clear information and careful conversations. Our team can help you explore property options across Islamabad communities including Faisal Margalla City, Faisal Hills and Multi Gardens B-17, understand the questions to ask and arrange a discussion around your requirements. Buyers should independently verify all legal, approval, payment and development details with the relevant authorities and qualified professionals before proceeding.',
+      'The best property decision is an informed one. Take your time, verify every important detail and make sure the property fits both your budget today and your plans for tomorrow.'
+    ],
+    focus: 'Verify ownership · Check approval status · Visit the exact site · Calculate total costs · Avoid guaranteed-return promises'
+  },
+  {
     slug: 'building-trust-across-islamabad',
     category: 'COMPANY PROFILE & MILESTONES',
     title: 'Building Trust Across Islamabad: Monarch Marketing and Builders’ Journey to 100+ Closed Deals',
