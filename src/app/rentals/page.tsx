@@ -6,17 +6,12 @@ import { getSupabase } from '@/lib/supabase';
 
 type Rental = { id: number | string; title: string; area: string; type: string; price: number | null; beds: number | null; baths: number | null; size: string; image: string; tag: string };
 
-const rentals: Rental[] = [
-  { id: 1, title: 'Contemporary family residence', area: 'B-17 Islamabad', type: 'House', price: 125000, beds: 5, baths: 5, size: '10 Marla', image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1000&q=85', tag: 'Featured' },
-  { id: 2, title: 'Bright, spacious modern home', area: 'Faisal Hills', type: 'House', price: 85000, beds: 4, baths: 4, size: '8 Marla', image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1000&q=85', tag: 'Family living' },
-  { id: 3, title: 'Elegant apartment-style living', area: 'B-17 Islamabad', type: 'Apartment', price: 55000, beds: 2, baths: 2, size: '1,200 sq ft', image: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1000&q=85', tag: 'Apartment' },
-  { id: 4, title: 'Calm and welcoming residence', area: 'Multi Gardens', type: 'House', price: 95000, beds: 3, baths: 3, size: '5 Marla', image: 'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1000&q=85', tag: 'New to explore' },
-];
+const rentals: Rental[] = [];
 
 const money = (n: number | null) => n === null ? 'Rent on request' : 'PKR ' + n.toLocaleString('en-PK') + '/mo';
 
 export default function RentalsPage() {
-  const [rentalData, setRentalData] = useState<Rental[]>(rentals);
+  const [rentalData, setRentalData] = useState<Rental[]>([]);
   const [liveInventory, setLiveInventory] = useState(false);
   const [area, setArea] = useState('All areas');
   const [type, setType] = useState('Any property type');
@@ -85,7 +80,7 @@ export default function RentalsPage() {
       </div>
 
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 15, flexWrap: 'wrap', margin: '30px 0 20px' }}>
-        <div><div className="eyebrow">{liveInventory ? 'PUBLISHED RENTAL INVENTORY' : 'DEMO RENTAL COLLECTION'}</div><h2 className="serif" style={{ color: 'var(--navy)', fontWeight: 500, fontSize: 30, margin: '8px 0 0' }}>{filtered.length} rental matches</h2></div>
+        <div><div className="eyebrow">{liveInventory ? 'PUBLISHED RENTAL INVENTORY' : 'RENTAL AVAILABILITY'}</div><h2 className="serif" style={{ color: 'var(--navy)', fontWeight: 500, fontSize: 30, margin: '8px 0 0' }}>{filtered.length} rental matches</h2></div>
         <div style={{ display: 'none', gap: 6, background: '#fff', padding: 4, border: '1px solid #e2e3e0' }}>
           <button onClick={() => setView('list')} aria-pressed={view === 'list'} style={{ border: 0, padding: '10px 15px', background: view === 'list' ? 'var(--navy)' : '#fff', color: view === 'list' ? '#fff' : 'var(--navy)', cursor: 'pointer', fontSize: 12 }}>☷ List</button>
           <button onClick={() => setView('map')} aria-pressed={view === 'map'} style={{ border: 0, padding: '10px 15px', background: view === 'map' ? 'var(--navy)' : '#fff', color: view === 'map' ? '#fff' : 'var(--navy)', cursor: 'pointer', fontSize: 12 }}>⌖ Map</button>
@@ -107,7 +102,7 @@ export default function RentalsPage() {
               <Link href="/contact" className="btn btn-outline" style={{ alignSelf:'flex-start',marginTop:16 }}>Ask about this property ↗</Link>
             </div>
           </article>)}
-        </div> : <div style={{ background:'#fff',padding:45,textAlign:'center',border:'1px solid #e6e6e2' }}><h3 className="serif" style={{ color:'var(--navy)',fontSize:25 }}>No rentals match those filters.</h3><p className="muted" style={{ fontSize:13 }}>Try a wider budget or choose another area.</p></div>}</div>
+        </div> : <div style={{ background:'#fff',padding:45,textAlign:'center',border:'1px solid #e6e6e2' }}><h3 className="serif" style={{ color:'var(--navy)',fontSize:25 }}>No verified rentals are currently published.</h3><p className="muted" style={{ fontSize:13 }}>Try a wider budget or choose another area.</p></div>}</div>
         <aside style={{ position:'sticky',top:18,minHeight:560,height:'min(72vh,760px)',border:'1px solid #d5ddd9',background:'#e8eee9',overflow:'hidden' }}>
           <div style={{ position:'absolute',inset:0,opacity:.8,backgroundImage:'linear-gradient(28deg,transparent 47%,#fff 48%,#fff 50%,transparent 51%),linear-gradient(115deg,transparent 46%,#fff 47%,#fff 49%,transparent 50%)',backgroundSize:'125px 100px,175px 135px' }} />
           <div style={{ position:'relative',padding:18 }}>
@@ -118,7 +113,7 @@ export default function RentalsPage() {
         </aside>
       </div>
 
-      <p style={{ fontSize: 11, lineHeight: 1.8, color: '#78838b', marginTop: 28 }}>{liveInventory ? 'Showing published rental records supplied by Monarch Marketing. Confirm current availability, terms and property details directly before making a decision.' : 'Demo preview: these rental cards, prices and images are illustrative sample content, not confirmed live listings. Connect Supabase and publish verified rental records to replace this collection.'}</p>
+      <p style={{ fontSize: 11, lineHeight: 1.8, color: '#78838b', marginTop: 28 }}>{liveInventory ? 'Showing published rental records supplied by Monarch Marketing. Confirm current availability, terms and property details directly before making a decision.' : 'No verified rental listings are currently published. Contact Monarch to request current availability; sample homes and invented rental prices are not displayed.'}</p>
       <div style={{ marginTop: 38, padding: 28, background: 'var(--navy)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 20, flexWrap: 'wrap' }}><div><div className="eyebrow">CAN'T FIND THE RIGHT FIT?</div><h3 className="serif" style={{ fontSize: 27, fontWeight: 500, margin: '8px 0' }}>Tell us what you are looking for.</h3></div><Link href="/contact" className="btn home-light-btn">Request rental assistance ↗</Link></div>
     </section>
   <style jsx>{`@media(max-width:760px){.container{width:calc(100% - 30px)}.listing-map-layout{grid-template-columns:1fr!important}article{grid-template-columns:1fr!important}article>div:first-child{min-height:220px!important}aside{position:relative!important;top:auto!important;height:300px!important;min-height:300px!important;margin-top:20px}}`}</style>
