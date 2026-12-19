@@ -106,9 +106,9 @@ export default function RentalsPage() {
         <aside style={{ position:'sticky',top:18,minHeight:560,height:'min(72vh,760px)',border:'1px solid #d5ddd9',background:'#e8eee9',overflow:'hidden' }}>
           <div style={{ position:'absolute',inset:0,opacity:.8,backgroundImage:'linear-gradient(28deg,transparent 47%,#fff 48%,#fff 50%,transparent 51%),linear-gradient(115deg,transparent 46%,#fff 47%,#fff 49%,transparent 50%)',backgroundSize:'125px 100px,175px 135px' }} />
           <div style={{ position:'relative',padding:18 }}>
-            <div style={{ background:'#fff',padding:'11px 13px',fontSize:11,fontWeight:700,color:'var(--navy)' }}>Map view · Islamabad region</div>
+            <div style={{ background:'#fff',padding:'11px 13px',fontSize:11,fontWeight:700,color:'var(--navy)' }}>Area quick filters · Islamabad</div>
             <div style={{ display:'grid',gap:12,marginTop:28 }}>{['Faisal Hills','B-17 Islamabad','Multi Gardens'].map((name,i)=><button key={name} onClick={()=>setArea(name)} style={{ justifySelf:i===1?'end':'start',border:'1px solid #d5ddd8',background:'#fff',padding:'12px 14px',fontSize:11,color:'var(--navy)',boxShadow:'0 4px 14px #26394f18',cursor:'pointer' }}>⌖ {name}</button>)}</div>
-            <p style={{ position:'absolute',top:470,left:18,right:18,fontSize:10,lineHeight:1.7,color:'#5d6c68' }}>Interactive area filters · Live map tiles and property pins can be connected when verified coordinates are available.</p>
+            <p style={{ position:'absolute',top:470,left:18,right:18,fontSize:10,lineHeight:1.7,color:'#5d6c68' }}>Area quick filters only. This panel is not a live map; verified property pins can be added when exact coordinates are available.</p>
           </div>
         </aside>
       </div>
