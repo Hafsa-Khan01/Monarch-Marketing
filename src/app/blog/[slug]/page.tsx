@@ -23,7 +23,7 @@ const articles = {
     ], takeaway:'Treat every location page as a starting point. Verify the exact property, current documentation, access and status before making a decision.'
   },
   'planning-a-home-build': {
-    category:'CONSTRUCTION', title:'A better first conversation about building your home', intro:'A successful home project begins before the first drawing or construction activity. A clear brief helps everyone understand the plot, the people who will use the home, the desired scope and the decisions that need professional input.', image:'photo-1497366216548-37526070297c', read:'7 MIN READ',
+    category:'CONSTRUCTION', title:'A better first conversation about building your home', intro:'A successful home project begins before the first drawing or construction activity. A clear brief helps everyone understand the plot, the people who will use the home, the desired scope and the decisions that need professional input.', image:'photo-1504307651254-35680f356dfd', read:'7 MIN READ',
     sections:[
       ['Bring the plot information','Gather the plot dimensions, location, available survey information and any relevant society or authority requirements. Ask a qualified professional to confirm site conditions and applicable building regulations before design decisions are finalised.'],
       ['Describe the way you live','Think about household size, privacy, guests, accessibility, storage, work-from-home needs and how rooms connect. These details are often more useful at the beginning than choosing finishes or copying a reference photograph.'],
