@@ -25,7 +25,7 @@ export default function LocationPage() {
             <p className="muted" style={{ lineHeight: 1.9, fontSize: 14 }}>B-17 is a broad starting point, not a complete property description. Narrow your search to the relevant sector and street, then compare access, plot orientation, neighbouring activity and the paperwork for the exact property. A site visit and independent document review help turn a general area search into a more informed decision.</p>
             <Link href="/contact" className="btn btn-primary">Request location details <span>↗</span></Link>
           </div>
-          <div style={{ minHeight: 340, background: 'url(https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&q=85) center/cover' }} />
+          <div style={{ minHeight: 340, background: 'url(https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=1200&q=85) center/cover' }} />
         </div>
       </section>
 
