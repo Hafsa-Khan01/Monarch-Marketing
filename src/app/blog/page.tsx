@@ -6,10 +6,10 @@ export const metadata = {
 };
 
 const posts = [
-  { slug:'choosing-a-residential-plot', category:'PROPERTY GUIDE', title:'Before you choose a plot: the questions worth asking', excerpt:'A considered property decision starts with location, documentation, access, services and a clear understanding of what is—and is not—being offered.', image:'photo-1500382017468-9049fed747ef', read:'6 MIN READ', number:'01' },
-  { slug:'getting-to-know-islamabad-communities', category:'LOCATION NOTES', title:'Getting to know the communities around Islamabad', excerpt:'A practical way to compare Faisal Hills, B-17 and Multi Gardens without relying on assumptions or marketing promises.', image:'photo-1511818966892-d7d671e672a2', read:'5 MIN READ', number:'02' },
-  { slug:'planning-a-home-build', category:'CONSTRUCTION', title:'A better first conversation about building your home', excerpt:'Your plot, family routines, room requirements, scope and professional responsibilities all belong in the brief before a project begins.', image:'photo-1504307651254-35680f356dfd', read:'7 MIN READ', number:'03' },
-  { slug:'creating-an-interior-design-brief', category:'INTERIOR DESIGN', title:'A home that works beautifully starts with how you live', excerpt:'Translate everyday habits into a useful interior brief: light, storage, circulation, materials and the feeling you want each room to create.', image:'photo-1600210492486-724fe5c67fb0', read:'5 MIN READ', number:'04' },
+  { slug:'choosing-a-residential-plot', category:'PROPERTY GUIDE', title:'Before you choose a plot: the questions worth asking', excerpt:'A considered property decision starts with location, documentation, access, services and a clear understanding of what is—and is not—being offered.', image:'photo-1486406146926-c627a92ad1ab', read:'6 MIN READ', number:'01' },
+  { slug:'getting-to-know-islamabad-communities', category:'LOCATION NOTES', title:'Getting to know the communities around Islamabad', excerpt:'A practical way to compare Faisal Hills, B-17 and Multi Gardens without relying on assumptions or marketing promises.', image:'photo-1484154218962-a197022b5858', read:'5 MIN READ', number:'02' },
+  { slug:'planning-a-home-build', category:'CONSTRUCTION', title:'A better first conversation about building your home', excerpt:'Your plot, family routines, room requirements, scope and professional responsibilities all belong in the brief before a project begins.', image:'photo-1497366216548-37526070297c', read:'7 MIN READ', number:'03' },
+  { slug:'creating-an-interior-design-brief', category:'INTERIOR DESIGN', title:'A home that works beautifully starts with how you live', excerpt:'Translate everyday habits into a useful interior brief: light, storage, circulation, materials and the feeling you want each room to create.', image:'photo-1600566753086-00f18fb6b3ea', read:'5 MIN READ', number:'04' },
 ];
 
 export default function BlogPage() {
