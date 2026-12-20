@@ -25,7 +25,7 @@ export default function LocationPage() {
             <p className="muted" style={{ lineHeight: 1.9, fontSize: 14 }}>A search in Faisal Hills should begin with the exact block and plot—not just the name of the community. Consider the route you would use each day, the position of the property, the surrounding streets and the documents that describe the specific plot. Ask for current details and have them independently checked before making a commitment.</p>
             <Link href="/contact" className="btn btn-primary">Request location details <span>↗</span></Link>
           </div>
-          <div style={{ minHeight: 340, background: 'url(https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=85) center/cover' }} />
+          <div style={{ minHeight: 340, background: 'url(https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1200&q=85) center/cover' }} />
         </div>
       </section>
 
