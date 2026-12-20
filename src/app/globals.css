@@ -121,7 +121,7 @@ img{max-width:100%}
 .home-intro-copy p,.home-design-copy p,.home-construction-panel p{font-size:13px;line-height:2;color:var(--muted);max-width:480px;margin:0 0 25px}
 .text-link{display:inline-flex;gap:18px;align-items:center;color:var(--navy);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--gold);padding-bottom:10px}
 .text-link span{color:var(--gold);font-size:16px}
-.home-intro-image{min-height:410px;background:url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1100&q=85') center/cover}
+.home-intro-image{min-height:410px;background:url('https://images.unsplash.com/photo-1494526585095-c41746248156?w=1100&q=85') center/cover}
 .home-locations{background:var(--ivory);padding:110px 0 100px}
 .home-section-heading{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:42px}
 .home-section-heading h2{margin:12px 0 0}
@@ -143,14 +143,14 @@ img{max-width:100%}
 .home-design{padding:125px 0}
 .home-design-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(45px,8vw,110px);align-items:center}
 .home-design-visual{position:relative;min-height:530px}
-.home-design-photo{position:absolute;inset:0 45px 35px 0;background:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&q=85') center/cover}
+.home-design-photo{position:absolute;inset:0 45px 35px 0;background:url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1200&q=85') center/cover}
 .home-design-note{position:absolute;right:0;bottom:0;background:#fff;padding:25px 28px;min-width:210px;box-shadow:0 12px 40px rgba(31,45,58,.1);display:grid;gap:6px}
 .home-design-note span{font-size:9px;letter-spacing:.18em;color:var(--gold);font-weight:700}
 .home-design-note strong{font-size:30px;color:var(--navy);font-weight:500}
 .home-design-copy h2{margin:15px 0 22px}
 .home-design-copy .btn{margin-top:5px}
 .home-construction{display:grid;grid-template-columns:1.15fr .85fr;min-height:580px;background:var(--navy)}
-.home-construction-image{background:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1500&q=85') center/cover;min-height:580px}
+.home-construction-image{background:url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1500&q=85') center/cover;min-height:580px}
 .home-construction-panel{padding:clamp(45px,7vw,100px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
 .home-construction-panel h2{color:#fff;margin:16px 0 22px}
 .home-construction-panel p{color:#d2d9df}
@@ -314,7 +314,7 @@ img{max-width:100%}
   overflow:hidden;
   text-align:center;
   color:#fff;
-  background:#1c2c3b url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=2200&q=90') center 54%/cover no-repeat;
+  background:#1c2c3b url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=2200&q=90') center 54%/cover no-repeat;
 }
 .imagine-hero-shade{
   position:absolute;
