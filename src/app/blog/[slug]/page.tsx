@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 
 const articles = {
   'choosing-a-residential-plot': {
-    category:'PROPERTY GUIDE', title:'Before you choose a plot: the questions worth asking', intro:'A plot can look right in a photograph and still require careful questions. Before making a commitment, take time to understand the location, the documentation and the practical details that affect how you may use the property.', image:'photo-1500382017468-9049fed747ef', read:'6 MIN READ',
+    category:'PROPERTY GUIDE', title:'Before you choose a plot: the questions worth asking', intro:'A plot can look right in a photograph and still require careful questions. Before making a commitment, take time to understand the location, the documentation and the practical details that affect how you may use the property.', image:'photo-1486406146926-c627a92ad1ab', read:'6 MIN READ',
     sections:[
       ['Start with the location, not the brochure','Visit the area at different times if possible. Consider the routes you would use regularly, access to essential services, surrounding development and the environment immediately around the plot. Ask for the exact plot location rather than relying only on a society name or a broad map.'],
       ['Understand the paperwork','Request the relevant ownership and transfer documents and have them reviewed independently by a qualified property lawyer or the appropriate authority. Confirm plot identification, transfer process, outstanding dues and any restrictions that may apply. Never treat a verbal assurance as a substitute for documentation.'],
@@ -13,7 +13,7 @@ const articles = {
     ], takeaway:'A useful checklist is simple: exact location, independently reviewed documents, confirmed availability, written costs and time for professional advice.'
   },
   'getting-to-know-islamabad-communities': {
-    category:'LOCATION NOTES', title:'Getting to know the communities around Islamabad', intro:'Faisal Hills, B-17 and Multi Gardens may all appear in a property search around Islamabad, but choosing between areas is a personal decision. The best starting point is to compare the things that matter to your daily routine rather than assume that one location suits everyone.', image:'photo-1511818966892-d7d671e672a2', read:'5 MIN READ',
+    category:'LOCATION NOTES', title:'Getting to know the communities around Islamabad', intro:'Faisal Hills, B-17 and Multi Gardens may all appear in a property search around Islamabad, but choosing between areas is a personal decision. The best starting point is to compare the things that matter to your daily routine rather than assume that one location suits everyone.', image:'photo-1484154218962-a197022b5858', read:'5 MIN READ',
     sections:[
       ['Map your everyday routes','Think about work, education, family visits and the places you travel to most often. Check realistic journey times at the hours you would normally travel, and visit the route rather than relying only on estimated distances.'],
       ['Visit the surroundings','A location guide can introduce an area, but it cannot replace a visit. Look at the immediate streets, access roads, nearby services, noise, construction activity and the condition of the route to the specific property.'],
@@ -23,7 +23,7 @@ const articles = {
     ], takeaway:'Treat every location page as a starting point. Verify the exact property, current documentation, access and status before making a decision.'
   },
   'planning-a-home-build': {
-    category:'CONSTRUCTION', title:'A better first conversation about building your home', intro:'A successful home project begins before the first drawing or construction activity. A clear brief helps everyone understand the plot, the people who will use the home, the desired scope and the decisions that need professional input.', image:'photo-1504307651254-35680f356dfd', read:'7 MIN READ',
+    category:'CONSTRUCTION', title:'A better first conversation about building your home', intro:'A successful home project begins before the first drawing or construction activity. A clear brief helps everyone understand the plot, the people who will use the home, the desired scope and the decisions that need professional input.', image:'photo-1497366216548-37526070297c', read:'7 MIN READ',
     sections:[
       ['Bring the plot information','Gather the plot dimensions, location, available survey information and any relevant society or authority requirements. Ask a qualified professional to confirm site conditions and applicable building regulations before design decisions are finalised.'],
       ['Describe the way you live','Think about household size, privacy, guests, accessibility, storage, work-from-home needs and how rooms connect. These details are often more useful at the beginning than choosing finishes or copying a reference photograph.'],
@@ -33,7 +33,7 @@ const articles = {
     ], takeaway:'The first brief should explain your plot, lifestyle, priorities, budget range and the professional decisions that still need confirmation.'
   },
   'creating-an-interior-design-brief': {
-    category:'INTERIOR DESIGN', title:'A home that works beautifully starts with how you live', intro:'An inviting room is more than a collection of beautiful objects. The most useful interior design brief begins with daily routines, how people move through a space and what the room needs to make possible.', image:'photo-1600210492486-724fe5c67fb0', read:'5 MIN READ',
+    category:'INTERIOR DESIGN', title:'A home that works beautifully starts with how you live', intro:'An inviting room is more than a collection of beautiful objects. The most useful interior design brief begins with daily routines, how people move through a space and what the room needs to make possible.', image:'photo-1600566753086-00f18fb6b3ea', read:'5 MIN READ',
     sections:[
       ['Describe the feeling you want','Collect a small number of references and explain what you like about them: natural light, calm colours, warmth, contrast, texture or a sense of openness. A clear reason is more helpful than a folder of unrelated inspiration images.'],
       ['Start with function','List the activities that happen in each room. Consider seating, storage, circulation, lighting needs, privacy and how the space may need to adapt over time.'],
