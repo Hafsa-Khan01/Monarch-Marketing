@@ -8,10 +8,10 @@ export const metadata = {
 const image = (id: string, width = 1400) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=88`;
 
 const services = [
-  { n: '01', title: 'Interior Design', desc: 'Explore materials, lighting, textures and colour palettes that make each room feel considered.', photo: 'photo-1600210492486-724fe5c67fb0' },
-  { n: '02', title: 'Exterior Architecture', desc: 'Find a visual direction for your façade, outdoor spaces, finishes and architectural details.', photo: 'photo-1600210492486-724fe5c67fb0' },
-  { n: '03', title: '3D Home Concepts', desc: 'Preview an early vision of your future home and explore how the spaces might come together.', photo: 'photo-1484154218962-a197022b5858' },
-  { n: '04', title: 'Space & Floor Planning', desc: 'Think through room placement, circulation and practical use of your available plot area.', photo: 'photo-1494526585095-c41746248156' },
+  { n: '01', title: 'Interior Design', desc: 'Explore materials, lighting, textures and colour palettes that make each room feel considered.', photo: 'photo-1600607687920-4e2a09cf159d' },
+  { n: '02', title: 'Exterior Architecture', desc: 'Find a visual direction for your façade, outdoor spaces, finishes and architectural details.', photo: 'photo-1600566753190-17f0baa2a6c3' },
+  { n: '03', title: '3D Home Concepts', desc: 'Preview an early vision of your future home and explore how the spaces might come together.', photo: 'photo-1486406146926-c627a92ad1ab' },
+  { n: '04', title: 'Space & Floor Planning', desc: 'Think through room placement, circulation and practical use of your available plot area.', photo: 'photo-1600585154526-990dced4db0d' },
 ];
 
 export default function DesignPage() {
@@ -49,7 +49,7 @@ export default function DesignPage() {
 
       <section className="section" style={{ padding: '88px 0', background: '#eae7df' }}>
         <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(290px,1fr))', gap: 48, alignItems: 'center' }}>
-          <div style={{ minHeight: 500, backgroundImage: `url(${image('photo-1600210492486-724fe5c67fb0',1400)})`, backgroundPosition: 'center', backgroundSize: 'cover' }} />
+          <div style={{ minHeight: 500, backgroundImage: `url(${image('photo-1600596542815-ffad4c1539a9',1400)})`, backgroundPosition: 'center', backgroundSize: 'cover' }} />
           <div>
             <div className="eyebrow">YOUR IDEAS, IN VIEW</div>
             <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 'clamp(35px,4.5vw,52px)', fontWeight: 500, lineHeight: 1.14, margin: '15px 0' }}>Make room for what matters.</h2>
