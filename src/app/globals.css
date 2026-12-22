@@ -1056,3 +1056,30 @@ footer a:hover{color:#b9d3e6}
 @media(max-width:1180px){
   .monarch-header .mobile-nav{margin-top:0}
 }
+
+
+/* Final placement and image treatment requested for the Monarch redesign. */
+.monarch-cta-trigger{
+  left:auto!important;
+  right:24px!important;
+  bottom:29px!important;
+}
+@media(max-width:640px){
+  .monarch-cta-trigger{
+    left:auto!important;
+    right:16px!important;
+    bottom:27px!important;
+  }
+}
+/* Round photographic content throughout the public marketing pages.
+   The cinematic full-bleed hero video remains edge-to-edge as requested. */
+main img{
+  border-radius:14px;
+}
+.monarch-blog-image,
+.monarch-property-image,
+.monarch-location-image,
+.monarch-service-image{
+  overflow:hidden;
+  border-radius:14px;
+}
