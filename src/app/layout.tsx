@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import './inquiry-position.css';
 import SiteShell from '@/components/SiteShell';
 
 export const metadata: Metadata = {
