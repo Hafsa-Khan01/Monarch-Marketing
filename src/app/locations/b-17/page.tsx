@@ -8,9 +8,9 @@ export const metadata = {
 export default function LocationPage() {
   return (
     <main className="location-page">
-      <section style={{ minHeight: 430, display: 'flex', alignItems: 'center', color: '#fff', background: 'linear-gradient(90deg,rgba(20,35,50,.88),rgba(20,35,50,.28)),url(https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1900&q=88) center/cover' }}>
+      <section style={{ minHeight: 430, display: 'flex', alignItems: 'center', color: '#fff', background: 'linear-gradient(90deg,rgba(20,35,50,.88),rgba(20,35,50,.28)),url(https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1900&q=88) center/cover' }}>
         <div className="container" style={{ paddingTop: 86, paddingBottom: 86 }}>
-          <div className="eyebrow" style={{ color: '#e4d4b0' }}>MONARCH MARKETING / LOCATION 02</div>
+          <div className="eyebrow" style={{ color: '#c5d9e8' }}>MONARCH MARKETING / LOCATION 02</div>
           <h1 className="serif" style={{ fontSize: 'clamp(42px,6vw,66px)', fontWeight: 500, margin: '16px 0', lineHeight: 1.1 }}>B-17 Islamabad</h1>
           <p style={{ maxWidth: 610, color: '#edf0f2', lineHeight: 1.85, fontSize: 15 }}>Start your B-17 property search with a focused conversation about your requirements and the information available.</p>
           <Link className="btn home-light-btn" href="/contact" style={{ marginTop: 18 }}>Ask about this location <span>↗</span></Link>
@@ -21,24 +21,24 @@ export default function LocationPage() {
         <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(270px,1fr))', gap: 42, alignItems: 'center' }}>
           <div>
             <div className="eyebrow">LOCATION GUIDE</div>
-            <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 38, fontWeight: 500, lineHeight: 1.2 }}>Make your next move with clear information.</h2>
-            <p className="muted" style={{ lineHeight: 1.9, fontSize: 14 }}>Use this page to begin a conversation about the area, your preferred property type and the details you need before making a decision. Monarch can share current information once it has been verified and approved for publication.</p>
+            <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 38, fontWeight: 500, lineHeight: 1.2 }}>A B-17 search is strongest when it is specific.</h2>
+            <p className="muted" style={{ lineHeight: 1.9, fontSize: 14 }}>B-17 is a broad starting point, not a complete property description. Narrow your search to the relevant sector and street, then compare access, plot orientation, neighbouring activity and the paperwork for the exact property. A site visit and independent document review help turn a general area search into a more informed decision.</p>
             <Link href="/contact" className="btn btn-primary">Request location details <span>↗</span></Link>
           </div>
-          <div style={{ minHeight: 340, background: 'url(https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&q=85) center/cover' }} />
+          <div style={{ minHeight: 340, background: 'url(https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=1200&q=85) center/cover' }} />
         </div>
       </section>
 
       <section className="section" style={{ background: '#fff' }}>
         <div className="container">
           <div className="eyebrow">PLAN YOUR PROPERTY SEARCH</div>
-          <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 36, fontWeight: 500 }}>What would you like to know?</h2>
+          <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 36, fontWeight: 500 }}>Build a more useful B-17 shortlist</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(210px,1fr))', gap: 14, marginTop: 25 }}>
             {[
-              ['Property type', 'Tell us whether you are considering a residential or commercial option.'],
-              ['Size & budget', 'Share your preferred size range and approximate budget.'],
-              ['Current availability', 'Ask for up-to-date listings and availability confirmation.'],
-              ['Documentation', 'Request the relevant documents and details for independent review.'],
+              ['Sector & street', 'Identify the exact sector, street and plot before comparing options.'],
+              ['Plot details', 'Confirm dimensions, orientation, access and any site-specific considerations.'],
+              ['Daily access', 'Check the routes and services that matter to your household.'],
+              ['Records & transfer', 'Review ownership, transfer steps and outstanding dues with qualified help.'],
             ].map(([title, copy], i) => (
               <article key={title} className="card" style={{ padding: 22 }}>
                 <div className="eyebrow">0{i + 1}</div>

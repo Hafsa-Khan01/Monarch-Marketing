@@ -1,23 +1,31 @@
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Property & Home Journal | Monarch Marketing',
-  description: 'Guides and insights about property decisions, construction planning and interior design in Islamabad.',
+  title: 'The Monarch Journal | Property, Construction & Design',
+  description: 'Clear, practical reading for property decisions, home construction and interior design in Islamabad.',
 };
 
 const posts = [
-  { category:'PROPERTY GUIDE', title:'A practical checklist before choosing a residential plot', excerpt:'The location, documentation, access and development details worth reviewing before making a property decision.', date:'PROPERTY KNOWLEDGE', image:'photo-1500382017468-9049fed747ef' },
-  { category:'LOCATION GUIDE', title:'Getting to know B-17, Faisal Hills and Multi Gardens', excerpt:'A starting point for comparing communities, access and the lifestyle considerations that matter to your search.', date:'LOCATION INSIGHTS', image:'photo-1600607687939-ce8a6c25118c' },
-  { category:'CONSTRUCTION', title:'What to discuss before starting a home construction project', excerpt:'Plot information, space requirements, professional responsibilities and project scope are useful first conversations.', date:'PLANNING A HOME', image:'photo-1600210492486-724fe5c67fb0' },
-  { category:'INTERIOR DESIGN', title:'Build an interior design brief around everyday living', excerpt:'Think about how each room is used, storage, lighting, materials and the feeling you want your home to have.', date:'DESIGN NOTES', image:'photo-1600566753086-00f18fb6b3ea' },
+  { slug:'choosing-a-residential-plot', category:'PROPERTY GUIDE', title:'Before you choose a plot: the questions worth asking', excerpt:'A considered property decision starts with location, documentation, access, services and a clear understanding of what is—and is not—being offered.', image:'photo-1486406146926-c627a92ad1ab', read:'6 MIN READ', number:'01' },
+  { slug:'getting-to-know-islamabad-communities', category:'LOCATION NOTES', title:'Getting to know the communities around Islamabad', excerpt:'A practical way to compare Faisal Hills, B-17 and Multi Gardens without relying on assumptions or marketing promises.', image:'photo-1484154218962-a197022b5858', read:'5 MIN READ', number:'02' },
+  { slug:'planning-a-home-build', category:'CONSTRUCTION', title:'A better first conversation about building your home', excerpt:'Your plot, family routines, room requirements, scope and professional responsibilities all belong in the brief before a project begins.', image:'photo-1504307651254-35680f356dfd', read:'7 MIN READ', number:'03' },
+  { slug:'creating-an-interior-design-brief', category:'INTERIOR DESIGN', title:'A home that works beautifully starts with how you live', excerpt:'Translate everyday habits into a useful interior brief: light, storage, circulation, materials and the feeling you want each room to create.', image:'photo-1600566753086-00f18fb6b3ea', read:'5 MIN READ', number:'04' },
 ];
 
 export default function BlogPage() {
-  return <main style={{background:'#f7f6f2',minHeight:'75vh'}}>
-    <section style={{background:'linear-gradient(90deg,rgba(20,35,50,.88),rgba(20,35,50,.35)),url(https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=2000&q=88) center/cover',color:'#fff',padding:'105px 0 90px'}}>
-      <div className="container"><div className="eyebrow" style={{color:'#e4d4b0'}}>THE MONARCH JOURNAL</div><h1 className="serif" style={{fontSize:'clamp(44px,7vw,76px)',fontWeight:500,lineHeight:1.08,maxWidth:760,margin:'18px 0'}}>Ideas for property,<br/><em>design and home.</em></h1><p style={{maxWidth:580,lineHeight:1.9,color:'#edf0f2'}}>Practical starting points and inspiration for your next property decision or home project.</p></div>
+  return <main className="monarch-journal">
+    <section className="monarch-page-hero" style={{backgroundImage:"url(https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2200&q=88)"}}>
+      <div className="container"><div className="eyebrow" style={{color:'#c5d9e8'}}>THE MONARCH JOURNAL · ISSUE 01</div><h1 className="serif">Good decisions begin<br/><em>with better questions.</em></h1><p>Notes and useful starting points for property, place, construction and the spaces we call home.</p></div>
     </section>
-    <section className="section"><div className="container"><div className="eyebrow">PROPERTY · CONSTRUCTION · DESIGN</div><h2 className="serif" style={{fontSize:38,color:'var(--navy)',fontWeight:500,margin:'12px 0 32px'}}>Explore the journal</h2><div className="monarch-blog-grid">{posts.map((post,i)=><article className="monarch-blog-card" key={post.title}><div className="monarch-blog-image" style={{backgroundImage:'url(https://images.unsplash.com/'+post.image+'?auto=format&fit=crop&w=1000&q=85)'}}/><div className="monarch-blog-copy"><div className="eyebrow">{post.category}</div><h3 className="serif">{post.title}</h3><p>{post.excerpt}</p><span>{post.date}</span></div></article>)}</div><p className="monarch-blog-disclaimer">These introductory articles are general information, not legal, financial, architectural or construction advice. Verify property and project details independently before making decisions.</p></div></section>
-    <section style={{background:'var(--navy)',color:'#fff',padding:'58px 0'}}><div className="container" style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:22,flexWrap:'wrap'}}><div><div className="eyebrow" style={{color:'#e4d4b0'}}>HAVE A QUESTION?</div><h2 className="serif" style={{fontSize:32,fontWeight:500,margin:'10px 0 0'}}>Let's talk about your next step.</h2></div><Link href="/contact" className="btn home-light-btn">Contact Monarch ↗</Link></div></section>
+    <section className="section" style={{background:'#f7f9fb'}}>
+      <div className="container"><div className="eyebrow">READ, CONSIDER, THEN DECIDE</div><h2 className="serif" style={{fontSize:'clamp(34px,4vw,48px)',fontWeight:500,color:'var(--navy)',margin:'14px 0 34px'}}>Stories for your next step.</h2>
+        <div className="monarch-blog-grid">{posts.map(post=><article className="monarch-blog-card" key={post.slug}>
+          <Link href={'/blog/'+post.slug} aria-label={'Read '+post.title}><div className="monarch-blog-image" role="img" aria-label={post.category+' editorial photograph'} style={{backgroundImage:'url(https://images.unsplash.com/'+post.image+'?auto=format&fit=crop&w=1200&q=88)'}}/></Link>
+          <div className="monarch-blog-copy"><div className="eyebrow">{post.category} · {post.number}</div><h3 className="serif"><Link href={'/blog/'+post.slug}>{post.title}</Link></h3><p>{post.excerpt}</p><div className="monarch-article-meta" style={{color:'#71808d'}}>{post.read}</div><Link className="monarch-blog-read" href={'/blog/'+post.slug}>Read the story <span>↗</span></Link></div>
+        </article>)}</div>
+        <p className="monarch-blog-disclaimer">Journal articles are general educational information, not legal, financial, architectural or construction advice. Confirm current property, approval, pricing and project details with the relevant qualified parties before making a decision.</p>
+      </div>
+    </section>
+    <section style={{background:'var(--navy)',color:'#fff',padding:'62px 0'}}><div className="container" style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:24,flexWrap:'wrap'}}><div><div className="eyebrow" style={{color:'#b8d1e3'}}>A QUESTION ON YOUR MIND?</div><h2 className="serif" style={{fontSize:34,fontWeight:500,margin:'10px 0 0'}}>Let’s make the next step clearer.</h2></div><Link href="/contact" className="btn home-light-btn">Talk to Monarch ↗</Link></div></section>
   </main>;
 }

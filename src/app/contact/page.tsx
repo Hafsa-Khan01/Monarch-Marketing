@@ -14,7 +14,7 @@ export default function Contact() {
       <section style={{ minHeight: '88vh', position: 'relative', display: 'flex', alignItems: 'center', color: '#fff', backgroundImage: `linear-gradient(90deg,rgba(15,29,43,.82),rgba(15,29,43,.42) 58%,rgba(15,29,43,.08)),url(${photo('photo-1600607687939-ce8a6c25118c',2200)})`, backgroundPosition: 'center', backgroundSize: 'cover' }}>
         <div className="container" style={{ width: '100%', paddingTop: 90, paddingBottom: 90, position: 'relative', zIndex: 1 }}>
           <div style={{ maxWidth: 690 }}>
-            <div className="eyebrow" style={{ color: '#e4d4b0' }}>CONTACT MONARCH · YOUR NEXT CHAPTER</div>
+            <div className="eyebrow" style={{ color: '#c5d9e8' }}>CONTACT MONARCH · YOUR NEXT CHAPTER</div>
             <h1 className="serif" style={{ fontSize: 'clamp(46px,7vw,84px)', fontWeight: 500, lineHeight: 1.04, margin: '22px 0' }}>Let’s find the place<br/><em>that feels like yours.</em></h1>
             <p style={{ maxWidth: 560, color: 'rgba(255,255,255,.9)', fontSize: 16, lineHeight: 1.9 }}>From finding the right property to planning a home from the ground up, tell us what you’re imagining. We’ll help you take the next step.</p>
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 28 }}>

@@ -1,2 +1,19 @@
 import Link from 'next/link';
-export default function Footer(){return <footer style={{background:'var(--navy)',color:'#fff',padding:'48px 0 24px'}}><div className="container" style={{display:'flex',justifyContent:'space-between',gap:30,flexWrap:'wrap'}}><div><div className="serif" style={{fontSize:26}}>Monarch Marketing</div><p style={{color:'#cbd3da',fontSize:13}}>Find Your Property. Build Your Dream Home.</p></div><div style={{display:'flex',gap:20,fontSize:12,alignItems:'center',flexWrap:'wrap'}}><Link href="/properties">Properties</Link><Link href="/construction">Construction</Link><Link href="/design">Design</Link><Link href="/blog">Blog</Link><Link href="/reviews">Client Reviews</Link><Link href="/imagine">Imagine Your Home</Link><Link href="/about">About</Link><Link href="/contact">Contact</Link><Link href="/privacy">Privacy Notice</Link></div></div><div className="container" style={{borderTop:'1px solid #526274',marginTop:35,paddingTop:18,color:'#cbd3da',fontSize:11}}>© {new Date().getFullYear()} Monarch Marketing. All rights reserved.</div></footer>}
+
+const groups = [
+  { title:'Explore', links:[['Buy property','/properties'],['Rentals','/rentals'],['Locations','/locations'],['Journal','/blog']] },
+  { title:'Make it yours', links:[['Construction','/construction'],['Interior design','/design'],['Imagine your home','/imagine']] },
+  { title:'Monarch', links:[['About','/about'],['Client experiences','/reviews'],['Contact','/contact'],['Privacy notice','/privacy']] },
+];
+
+export default function Footer(){
+ return <footer className="monarch-footer">
+  <div className="container">
+   <div className="monarch-footer-top">
+    <div className="monarch-footer-brand"><div className="serif">MONARCH</div><span>MARKETING</span><p>Find your place. Shape what comes next.</p><Link href="/contact" className="monarch-footer-cta">Start a conversation ↗</Link></div>
+    {groups.map(group=><div className="monarch-footer-group" key={group.title}><h2>{group.title}</h2>{group.links.map(([label,href])=><Link key={label} href={href}>{label}</Link>)}</div>)}
+   </div>
+   <div className="monarch-footer-bottom"><span>© {new Date().getFullYear()} Monarch Marketing. All rights reserved.</span><span>Islamabad · Pakistan</span></div>
+  </div>
+ </footer>;
+}
