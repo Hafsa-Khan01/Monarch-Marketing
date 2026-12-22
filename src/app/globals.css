@@ -893,7 +893,7 @@ body:has(.monarch-admin) .monarch-admin {
 
 
 /* Global WhatsApp inquiry CTA and compact WhatsApp form */
-.monarch-cta-trigger{position:fixed;right:92px;bottom:29px;z-index:899;border:1px solid #c2a878;background:#26394f;color:#fff;padding:15px 19px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 8px 26px rgba(20,40,60,.2);cursor:pointer}
+.monarch-cta-trigger{position:fixed;left:24px;right:auto;bottom:29px;z-index:899;border:1px solid #c2a878;background:#26394f;color:#fff;padding:15px 19px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 8px 26px rgba(20,40,60,.2);cursor:pointer}
 .monarch-cta-trigger span{margin-left:8px;color:#e4d4b0}
 .monarch-inquiry-overlay{position:fixed;inset:0;z-index:1200;background:rgba(15,27,39,.62);display:grid;place-items:center;padding:18px;overflow-y:auto}
 .monarch-inquiry-modal{position:relative;width:min(100%,510px);max-height:min(92vh,850px);overflow-y:auto;background:#fff;padding:clamp(23px,5vw,38px);box-shadow:0 24px 80px rgba(0,0,0,.28)}
