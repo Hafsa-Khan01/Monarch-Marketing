@@ -3,9 +3,9 @@ import HeroSearch from '@/components/HeroSearch';
 import ClientReviews from '@/components/ClientReviews';
 
 const locations = [
-  { number: '01', name: 'Faisal Hills', href: '/locations/faisal-hills', note: 'Explore the area', image: '/Monarch-Marketing/videos/faisal-hills-residential-home.webp' },
-  { number: '02', name: 'B-17 Islamabad', href: '/locations/b-17', note: 'Discover the community', image: '/Monarch-Marketing/videos/b17-residential-street.webp' },
-  { number: '03', name: 'Multi Gardens', href: '/locations/multi-gardens', note: 'View location details', image: '/Monarch-Marketing/videos/multi-gardens-aerial-community.webp' },
+  { number: '01', name: 'Faisal Hills', href: '/locations/faisal-hills', note: 'Explore the area', image: '/Monarch-Marketing/videos/community-gateway.webp' },
+  { number: '02', name: 'B-17 Islamabad', href: '/locations/b-17', note: 'Discover the community', image: '/Monarch-Marketing/videos/b17-multi-gardens-entry-sign.webp' },
+  { number: '03', name: 'Multi Gardens', href: '/locations/multi-gardens', note: 'View location details', image: '/Monarch-Marketing/videos/multi-gardens-entrance-sign.webp' },
 ];
 
 export const metadata = {
