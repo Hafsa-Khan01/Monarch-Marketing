@@ -49,7 +49,7 @@ export default function Construction() {
 
       <section className="section" style={{ background: '#fff' }}>
         <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(270px,1fr))', gap: 42, alignItems: 'center' }}>
-          <div style={{ minHeight: 360, background: 'url(/Monarch-Marketing/videos/about-architect-at-work.webp) center/cover' }} />
+          <div style={{ minHeight: 360, background: 'linear-gradient(135deg,#dfe6eb,#aebdca)' }} />
           <div>
             <div className="eyebrow">MAKE YOUR IDEAS VISIBLE</div>
             <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 38, fontWeight: 500, lineHeight: 1.2 }}>Start with the home you imagine.</h2>
