@@ -6,13 +6,17 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import InquiryCTA from "@/components/InquiryCTA";
 
 export default function SiteShell({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
+  const pathname = usePathname() || "/";
+  // Next may expose the configured GitHub Pages basePath in the browser path.
+  // Match the route by its final segment so the standalone dashboard stays
+  // isolated in both local development and the published sub-path deployment.
+  const normalizedPath = pathname.replace(/\\/+$/, "");
   const isAdminRoute =
-    pathname === "/admin" ||
-    pathname.startsWith("/admin/") ||
-    pathname === "/admin-preview" ||
-    pathname.startsWith("/admin-preview/");
-  const isContactPage = pathname === "/contact" || pathname === "/contact/";
+    normalizedPath === "/admin" ||
+    normalizedPath.endsWith("/admin") ||
+    normalizedPath === "/admin-preview" ||
+    normalizedPath.endsWith("/admin-preview");
+  const isContactPage = normalizedPath === "/contact" || normalizedPath.endsWith("/contact");
   return <>
     {!isAdminRoute && <Header />}
     {children}
