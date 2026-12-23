@@ -17,9 +17,10 @@ export default function Contact() {
             <div className="eyebrow" style={{ color: '#c5d9e8' }}>CONTACT MONARCH · YOUR NEXT CHAPTER</div>
             <h1 className="serif" style={{ fontSize: 'clamp(46px,7vw,84px)', fontWeight: 500, lineHeight: 1.04, margin: '22px 0' }}>Let’s find the place<br/><em>that feels like yours.</em></h1>
             <p style={{ maxWidth: 560, color: 'rgba(255,255,255,.9)', fontSize: 16, lineHeight: 1.9 }}>From finding the right property to planning a home from the ground up, tell us what you’re imagining. We’ll help you take the next step.</p>
-            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 28 }}>
+            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center', marginTop: 28 }}>
               <a href="#contact-details" className="btn" style={{ background: '#fff', color: '#26394f', borderColor: '#fff' }}>Start a conversation ↘</a>
               <Link href="/properties" className="btn" style={{ color: '#fff', borderColor: 'rgba(255,255,255,.7)' }}>Explore properties</Link>
+              <div className="contact-hero-enquire"><InquiryCTA /></div>
             </div>
           </div>
         </div><div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(0deg,rgba(15,29,43,.28),transparent 35%)' }} />
