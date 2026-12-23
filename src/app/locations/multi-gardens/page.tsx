@@ -25,7 +25,7 @@ export default function LocationPage() {
             <p className="muted" style={{ lineHeight: 1.9, fontSize: 14 }}>When exploring Multi Gardens, give yourself time to compare the exact block, plot setting and access rather than relying on a broad location label. Think about the way you plan to use the property, visit the surrounding streets and request current documents and development information for the specific option you are considering.</p>
             <Link href="/contact" className="btn btn-primary">Request location details <span>↗</span></Link>
           </div>
-          <div style={{ minHeight: 340, background: 'url(/Monarch-Marketing/videos/multi-gardens-entrance-sign.webp) center/cover' }} />
+          <div style={{ minHeight: 340, background: 'linear-gradient(135deg,#dfe6eb,#aebdca)' }} />
         </div>
       </section>
 
