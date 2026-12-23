@@ -10,7 +10,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
   // Next may expose the configured GitHub Pages basePath in the browser path.
   // Match the route by its final segment so the standalone dashboard stays
   // isolated in both local development and the published sub-path deployment.
-  const normalizedPath = pathname.replace(/\\/+$/, "");
+  const normalizedPath = pathname.replace(/\/+$/, "");
   const isAdminRoute =
     normalizedPath === "/admin" ||
     normalizedPath.endsWith("/admin") ||
