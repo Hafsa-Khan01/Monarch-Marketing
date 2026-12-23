@@ -121,7 +121,7 @@ img{max-width:100%}
 .home-intro-copy p,.home-design-copy p,.home-construction-panel p{font-size:13px;line-height:2;color:var(--muted);max-width:480px;margin:0 0 25px}
 .text-link{display:inline-flex;gap:18px;align-items:center;color:var(--navy);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--gold);padding-bottom:10px}
 .text-link span{color:var(--gold);font-size:16px}
-.home-intro-image{min-height:410px;background:url('/Monarch-Marketing/videos/community-gateway.webp') center/cover}
+.home-intro-image{min-height:410px;background:url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1100&q=85') center/cover}
 .home-locations{background:var(--ivory);padding:110px 0 100px}
 .home-section-heading{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:42px}
 .home-section-heading h2{margin:12px 0 0}
@@ -143,14 +143,14 @@ img{max-width:100%}
 .home-design{padding:125px 0}
 .home-design-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(45px,8vw,110px);align-items:center}
 .home-design-visual{position:relative;min-height:530px}
-.home-design-photo{position:absolute;inset:0 45px 35px 0;background:url('/Monarch-Marketing/videos/interiors-luxury-living-room.webp') center/cover}
+.home-design-photo{position:absolute;inset:0 45px 35px 0;background:url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=85') center/cover}
 .home-design-note{position:absolute;right:0;bottom:0;background:#fff;padding:25px 28px;min-width:210px;box-shadow:0 12px 40px rgba(31,45,58,.1);display:grid;gap:6px}
 .home-design-note span{font-size:9px;letter-spacing:.18em;color:var(--gold);font-weight:700}
 .home-design-note strong{font-size:30px;color:var(--navy);font-weight:500}
 .home-design-copy h2{margin:15px 0 22px}
 .home-design-copy .btn{margin-top:5px}
 .home-construction{display:grid;grid-template-columns:1.15fr .85fr;min-height:580px;background:var(--navy)}
-.home-construction-image{background:url('/Monarch-Marketing/videos/construction-building-progress.webp') center/cover;min-height:580px}
+.home-construction-image{background:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=88') center/cover;min-height:580px}
 .home-construction-panel{padding:clamp(45px,7vw,100px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
 .home-construction-panel h2{color:#fff;margin:16px 0 22px}
 .home-construction-panel p{color:#d2d9df}
@@ -314,7 +314,7 @@ img{max-width:100%}
   overflow:hidden;
   text-align:center;
   color:#fff;
-  background:#1c2c3b url('/Monarch-Marketing/videos/home-signature-villa.webp') center 54%/cover no-repeat;
+  background:#1c2c3b none center 54%/cover no-repeat;
 }
 .imagine-hero-shade{
   position:absolute;
@@ -390,7 +390,7 @@ img{max-width:100%}
 
 
 /* Full-bleed construction footage for the Imagine Your Home hero */
-.imagine-hero{background-image:linear-gradient(180deg,rgba(14,27,40,.22),rgba(14,27,40,.38)),url('/Monarch-Marketing/videos/home-signature-villa.webp');background-size:cover;background-position:center 54%}
+.imagine-hero{background-image:linear-gradient(180deg,rgba(14,27,40,.22),rgba(14,27,40,.38)),none;background-size:cover;background-position:center 54%}
 .imagine-hero-video{position:absolute;top:50%;left:50%;width:100vw;height:56.25vw;min-width:177.78vh;min-height:100%;max-width:none;border:0;z-index:-2;pointer-events:none;transform:translate(-50%,-50%)}
 .imagine-hero-shade{z-index:-1;background:linear-gradient(180deg,rgba(14,27,40,.48),rgba(14,27,40,.34) 48%,rgba(14,27,40,.66))}
 @media(max-width:640px){.imagine-hero-video{min-width:177.78vh;min-height:100%;height:56.25vw}}
