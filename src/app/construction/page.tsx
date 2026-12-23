@@ -2,16 +2,16 @@ import Link from 'next/link';
 
 export const metadata = {
   title: 'Custom Home Construction | Monarch Marketing',
-  description: 'Explore the custom home planning journey and begin a conversation about your plot, lifestyle and design requirements.',
+  description: 'Start a conversation about your plot, home requirements and the planning decisions involved in a custom construction project.',
 };
 
 const stages = [
-  ['01', 'The first conversation', 'Talk through your vision, priorities, preferred style and the people who will call this place home.'],
-  ['02', 'Plot & requirements', 'Share your plot information, approximate space needs, floor preferences and practical requirements.'],
-  ['03', 'Concept direction', 'Explore an initial design direction and prepare a clear brief for discussion with the relevant professionals.'],
-  ['04', 'Scope & estimate', 'Review the proposed scope, specifications, responsibilities and project-specific estimate before proceeding.'],
-  ['05', 'Planning & execution', 'Agree on the professional team, approvals, schedule, quality checks and construction process.'],
-  ['06', 'Review & handover', 'Review the agreed work, documentation and handover requirements for the completed project.'],
+  ['01', 'Understand your vision', 'Discuss your priorities, preferred style, practical needs and how you want your home to work for everyday life.'],
+  ['02', 'Review the plot', 'Share the plot location and available details, along with your space requirements and initial ideas.'],
+  ['03', 'Develop a direction', 'Bring the initial requirements together into a design brief for discussion with the relevant professionals.'],
+  ['04', 'Define the scope', 'Clarify proposed work, specifications, responsibilities and a project-specific estimate before any commitment.'],
+  ['05', 'Plan the work', 'Discuss the professional team, approvals, schedule, site coordination and quality review arrangements.'],
+  ['06', 'Review the outcome', 'Agree how completed work, documentation and handover requirements will be reviewed.'],
 ];
 
 export default function Construction() {
@@ -20,49 +20,49 @@ export default function Construction() {
       <section style={{ minHeight: 490, display: 'flex', alignItems: 'center', color: '#fff', background: 'linear-gradient(90deg,rgba(20,35,50,.88),rgba(20,35,50,.3)),url(/Monarch-Marketing/videos/construction-building-progress.webp) center/cover' }}>
         <div className="container" style={{ paddingTop: 90, paddingBottom: 90 }}>
           <div className="eyebrow" style={{ color: '#c5d9e8' }}>CUSTOM HOME CONSTRUCTION</div>
-          <h1 className="serif" style={{ fontSize: 'clamp(42px,6vw,68px)', fontWeight: 500, lineHeight: 1.08, maxWidth: 760, margin: '18px 0' }}>A home shaped<br /><em>around your life.</em></h1>
-          <p style={{ color: '#edf0f2', lineHeight: 1.85, maxWidth: 590, fontSize: 15 }}>Every home begins with a conversation. Bring your plot, your ideas and your priorities — and start shaping a clear direction for what comes next.</p>
+          <h1 className="serif" style={{ fontSize: 'clamp(42px,6vw,68px)', fontWeight: 500, lineHeight: 1.08, maxWidth: 760, margin: '18px 0' }}>A home planned<br /><em>around your life.</em></h1>
+          <p style={{ color: '#edf0f2', lineHeight: 1.85, maxWidth: 590, fontSize: 15 }}>Bring your plot, ideas and priorities. Start a conversation about the decisions, people and planning involved in shaping a home that works for you.</p>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 22 }}>
             <Link href="/imagine" className="btn home-light-btn">Imagine your home <span>↗</span></Link>
-            <Link href="/contact" className="btn home-ghost-btn">Talk to Monarch</Link>
+            <Link href="/contact" className="btn home-ghost-btn">Discuss construction</Link>
           </div>
         </div>
       </section>
 
       <section className="section" style={{ background: 'var(--ivory)' }}>
         <div className="container">
-          <div className="eyebrow">A CLEARER WAY TO BEGIN</div>
-          <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 'clamp(32px,4vw,46px)', fontWeight: 500, maxWidth: 700, lineHeight: 1.2 }}>From the first idea to a considered plan.</h2>
-          <p className="muted" style={{ maxWidth: 660, lineHeight: 1.85, fontSize: 14 }}>A thoughtful process helps bring the important decisions into view. The stages below provide a general planning overview; actual services, responsibilities and timelines depend on the agreed project.</p>
+          <div className="eyebrow">THE PLANNING JOURNEY</div>
+          <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 'clamp(32px,4vw,46px)', fontWeight: 500, maxWidth: 700, lineHeight: 1.2 }}>A clear brief comes before the build.</h2>
+          <p className="muted" style={{ maxWidth: 660, lineHeight: 1.85, fontSize: 14 }}>Every project is different. These stages outline the conversations and decisions that may form part of a construction project; the actual scope and responsibilities must be agreed for each project.</p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))', gap: 1, background: '#ded9cf', marginTop: 36, border: '1px solid #ded9cf' }}>
             {stages.map(([number, title, description]) => (
               <article key={number} style={{ background: '#fff', padding: '28px 26px', minHeight: 190 }}>
-                <div style={{ color: '#a58b5d', fontSize: 11, letterSpacing: '.16em', fontWeight: 700 }}>{number} / THE PROCESS</div>
+                <div style={{ color: '#a58b5d', fontSize: 11, letterSpacing: '.16em', fontWeight: 700 }}>{number} / PROJECT STAGE</div>
                 <h3 className="serif" style={{ color: 'var(--navy)', fontSize: 24, fontWeight: 500, margin: '15px 0 9px' }}>{title}</h3>
                 <p className="muted" style={{ fontSize: 13, lineHeight: 1.8, margin: 0 }}>{description}</p>
               </article>
             ))}
           </div>
-          <p className="muted" style={{ fontSize: 11, lineHeight: 1.7, marginTop: 20 }}>This is a general journey overview, not a construction contract or guarantee of services. Structural design, drawings, approvals, estimates, warranties and timelines require project-specific professional confirmation.</p>
+          <p className="muted" style={{ fontSize: 11, lineHeight: 1.7, marginTop: 20 }}>This overview is not a construction contract or guarantee of services. Structural design, technical drawings, approvals, estimates, warranties, schedules and professional appointments require project-specific confirmation.</p>
         </div>
       </section>
 
       <section className="section" style={{ background: '#fff' }}>
         <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(270px,1fr))', gap: 42, alignItems: 'center' }}>
-          <div style={{ minHeight: 360, background: 'linear-gradient(135deg,#dfe6eb,#aebdca)' }} />
+          <div role="img" aria-label="Home design inspiration" style={{ minHeight: 360, background: 'linear-gradient(135deg,#dfe6eb,#aebdca)' }} />
           <div>
-            <div className="eyebrow">MAKE YOUR IDEAS VISIBLE</div>
-            <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 38, fontWeight: 500, lineHeight: 1.2 }}>Start with the home you imagine.</h2>
-            <p className="muted" style={{ lineHeight: 1.85, fontSize: 14 }}>Use the Imagine Your Home studio to explore a style, arrange a preliminary room layout and prepare a brief for your first design conversation.</p>
-            <Link href="/imagine" className="btn btn-primary">Open the design studio <span>↗</span></Link>
+            <div className="eyebrow">PLAN YOUR IDEAS</div>
+            <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 38, fontWeight: 500, lineHeight: 1.2 }}>Begin with the home you imagine.</h2>
+            <p className="muted" style={{ lineHeight: 1.85, fontSize: 14 }}>Explore styles and preliminary room arrangements in the Imagine Your Home studio. Use your ideas to prepare a starting brief for a design conversation.</p>
+            <Link href="/imagine" className="btn btn-primary">Explore the design studio <span>↗</span></Link>
           </div>
         </div>
       </section>
 
       <section style={{ background: 'var(--navy)', color: '#fff', padding: '66px 0' }}>
         <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 28, flexWrap: 'wrap' }}>
-          <div><div className="eyebrow" style={{ color: '#e4d4b0' }}>YOUR PLOT. YOUR PRIORITIES. YOUR HOME.</div><h2 className="serif" style={{ fontSize: 34, fontWeight: 500, margin: '12px 0 0' }}>Let's talk about what you're planning.</h2></div>
-          <Link href="/contact" className="btn home-light-btn">Start a conversation <span>↗</span></Link>
+          <div><div className="eyebrow" style={{ color: '#e4d4b0' }}>HAVE A PLOT OR A PLAN?</div><h2 className="serif" style={{ fontSize: 34, fontWeight: 500, margin: '12px 0 0' }}>Let's discuss your project.</h2></div>
+          <Link href="/contact" className="btn home-light-btn">Talk to Monarch <span>↗</span></Link>
         </div>
       </section>
     </main>
