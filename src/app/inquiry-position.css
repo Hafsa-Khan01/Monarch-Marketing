@@ -1,9 +1,9 @@
-/* Keep the enquiry action aligned with the WhatsApp control, never stranded on the left. */
+/* Keep the enquiry action on the left and WhatsApp on the right. */
 .monarch-cta-trigger {
   position: fixed !important;
-  left: auto !important;
-  right: 22px !important;
-  bottom: 94px !important;
+  left: 22px !important;
+  right: auto !important;
+  bottom: 22px !important;
   z-index: 901 !important;
   min-height: 48px;
   border-radius: 3px;
@@ -11,9 +11,9 @@
 }
 @media (max-width: 640px) {
   .monarch-cta-trigger {
-    left: auto !important;
-    right: 16px !important;
-    bottom: 92px !important;
+    left: 16px !important;
+    right: auto !important;
+    bottom: 18px !important;
     min-height: 44px;
   }
 }
