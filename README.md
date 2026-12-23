@@ -37,8 +37,6 @@ npm install
 npm run dev
 ```
 
-> Local development instructions are for later testing in VS Code. `localhost:3000` is not a public GitHub website URL.
-
 ## Production work still required
 1. Complete TypeScript, production-build and browser/device QA when GitHub Actions runner capacity is available.
 2. Configure the Supabase project, apply `supabase/schema.sql`, and add `NEXT_PUBLIC_SUPABASE_URL` plus `NEXT_PUBLIC_SUPABASE_ANON_KEY` as hosting environment variables.
