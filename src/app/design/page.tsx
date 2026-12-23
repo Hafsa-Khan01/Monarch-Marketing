@@ -5,19 +5,19 @@ export const metadata = {
   description: 'Discover interior design, exterior concepts, 3D home visualisation and preliminary floor-plan ideas with Monarch Marketing.',
 };
 
-const image = (id: string, _width = 1400) => ({'photo-1600607687920-4e2a09cf159d':'/Monarch-Marketing/videos/interiors-luxury-living-room.webp','photo-1600566753190-17f0baa2a6c3':'/Monarch-Marketing/videos/design-architecture-studio.webp','photo-1486406146926-c627a92ad1ab':'/Monarch-Marketing/videos/about-architect-at-work.webp','photo-1600585154526-990dced4db0d':'/Monarch-Marketing/videos/community-gateway.webp','photo-1600210492486-724fe5c67fb0':'/Monarch-Marketing/videos/interiors-luxury-living-room.webp','photo-1600596542815-ffad4c1539a9':'/Monarch-Marketing/videos/faisal-hills-residential-home.webp','photo-1600566753086-00f18fb6b3ea':'/Monarch-Marketing/videos/design-architecture-studio.webp'} as Record<string,string>)[id] || '/Monarch-Marketing/videos/design-architecture-studio.webp';
+const image = (id: string, width = 1400) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=88`;
 
 const services = [
-  { n: '01', title: 'Interior Design', desc: 'Explore materials, lighting, textures and colour palettes that make each room feel considered.', photo: 'photo-1600607687920-4e2a09cf159d' },
-  { n: '02', title: 'Exterior Architecture', desc: 'Find a visual direction for your façade, outdoor spaces, finishes and architectural details.', photo: 'photo-1600566753190-17f0baa2a6c3' },
-  { n: '03', title: '3D Home Concepts', desc: 'Preview an early vision of your future home and explore how the spaces might come together.', photo: 'photo-1486406146926-c627a92ad1ab' },
-  { n: '04', title: 'Space & Floor Planning', desc: 'Think through room placement, circulation and practical use of your available plot area.', photo: 'photo-1600585154526-990dced4db0d' },
+  { n: '01', title: 'Interior Design', desc: 'Explore materials, lighting, textures and colour palettes that make each room feel considered.', photo: 'photo-1600566753086-00f18fb6b3ea' },
+  { n: '02', title: 'Exterior Architecture', desc: 'Find a visual direction for your façade, outdoor spaces, finishes and architectural details.', photo: 'photo-1486406146926-c627a92ad1ab' },
+  { n: '03', title: '3D Home Concepts', desc: 'Preview an early vision of your future home and explore how the spaces might come together.', photo: 'photo-1600585154526-990dced4db0d' },
+  { n: '04', title: 'Space & Floor Planning', desc: 'Think through room placement, circulation and practical use of your available plot area.', photo: 'photo-1497366216548-37526070297c' },
 ];
 
 export default function DesignPage() {
   return (
     <main className="design-page" style={{ background: '#f5f3ee' }}>
-      <section style={{ minHeight: '82vh', position: 'relative', display: 'flex', alignItems: 'center', color: '#fff', backgroundImage: `linear-gradient(90deg,rgba(17,31,44,.82),rgba(17,31,44,.3) 70%),url(${image('photo-1600210492486-724fe5c67fb0',2200)})`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
+      <section style={{ minHeight: '82vh', position: 'relative', display: 'flex', alignItems: 'center', color: '#fff', backgroundImage: 'linear-gradient(90deg,rgba(17,31,44,.82),rgba(17,31,44,.3) 70%),url(/Monarch-Marketing/videos/design-architecture-studio.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
         <div className="container" style={{ width: '100%', paddingTop: 90, paddingBottom: 90, position: 'relative', zIndex: 1 }}>
           <div className="eyebrow" style={{ color: '#c5d9e8' }}>DESIGN · DETAILS · POSSIBILITY</div>
           <h1 className="serif" style={{ fontSize: 'clamp(46px,7vw,82px)', fontWeight: 500, lineHeight: 1.04, maxWidth: 820, margin: '20px 0' }}>Spaces shaped<br/><em>around you.</em></h1>
@@ -49,7 +49,7 @@ export default function DesignPage() {
 
       <section className="section" style={{ padding: '88px 0', background: '#eae7df' }}>
         <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(290px,1fr))', gap: 48, alignItems: 'center' }}>
-          <div style={{ minHeight: 500, backgroundImage: `url(${image('photo-1600596542815-ffad4c1539a9',1400)})`, backgroundPosition: 'center', backgroundSize: 'cover' }} />
+          <div style={{ minHeight: 500, backgroundImage: 'url(/Monarch-Marketing/videos/interiors-luxury-living-room.webp)', backgroundPosition: 'center', backgroundSize: 'cover' }} />
           <div>
             <div className="eyebrow">YOUR IDEAS, IN VIEW</div>
             <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 'clamp(35px,4.5vw,52px)', fontWeight: 500, lineHeight: 1.14, margin: '15px 0' }}>Make room for what matters.</h2>
@@ -59,7 +59,7 @@ export default function DesignPage() {
         </div>
       </section>
 
-      <section style={{ minHeight: 430, display: 'flex', alignItems: 'center', color: '#fff', backgroundImage: `linear-gradient(90deg,rgba(17,31,44,.82),rgba(17,31,44,.25)),url(${image('photo-1600566753086-00f18fb6b3ea',2000)})`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
+      <section style={{ minHeight: 430, display: 'flex', alignItems: 'center', color: '#fff', backgroundImage: 'linear-gradient(110deg,#26394f,#506880)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
         <div className="container" style={{ paddingTop: 80, paddingBottom: 80 }}>
           <div className="eyebrow" style={{ color: '#e4d4b0' }}>LET’S BRING YOUR VISION CLOSER</div>
           <h2 className="serif" style={{ fontSize: 'clamp(34px,5vw,58px)', fontWeight: 500, maxWidth: 690, lineHeight: 1.15, margin: '15px 0 24px' }}>Your home. Your style. A thoughtful beginning.</h2>
