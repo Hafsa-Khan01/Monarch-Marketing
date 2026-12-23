@@ -1,6 +1,44 @@
 import Link from 'next/link';
-import HeroSearch from '@/components/HeroSearch';
-import ClientReviews from '@/components/ClientReviews';
+import { journalPosts } from '@/data/journal';
+
+const services = [
+  {
+    number: '01',
+    title: 'Property Sales',
+    description: 'Find and buy a property with clear information and guidance from our team.',
+    action: 'View properties for sale',
+    href: '/properties',
+    image: '/Monarch-Marketing/videos/properties-modern-villa.webp',
+    alt: 'Contemporary residential property exterior',
+  },
+  {
+    number: '02',
+    title: 'Rentals',
+    description: 'Explore rental options and tell us what you need in your next home.',
+    action: 'Explore rentals',
+    href: '/rentals',
+    image: '/Monarch-Marketing/videos/rentals-luxury-apartment-interior.webp',
+    alt: 'Bright modern rental apartment interior',
+  },
+  {
+    number: '03',
+    title: 'Construction',
+    description: 'Discuss your plot, requirements and the process of planning a home.',
+    action: 'Discuss construction',
+    href: '/construction',
+    image: '/Monarch-Marketing/videos/construction-building-progress.webp',
+    alt: 'Residential home construction in progress',
+  },
+  {
+    number: '04',
+    title: 'Interior Design',
+    description: 'Explore interior ideas, home concepts and a direction for your space.',
+    action: 'Explore interiors',
+    href: '/design',
+    image: '/Monarch-Marketing/videos/interiors-luxury-living-room.webp',
+    alt: 'Calm contemporary living room interior',
+  },
+];
 
 const locations = [
   { number: '01', name: 'Faisal Hills', href: '/locations/faisal-hills', note: 'Explore the area', image: '/Monarch-Marketing/videos/community-gateway.webp' },
@@ -8,9 +46,12 @@ const locations = [
   { number: '03', name: 'Multi Gardens', href: '/locations/multi-gardens', note: 'View location details', image: '/Monarch-Marketing/videos/multi-gardens-entrance-sign.webp' },
 ];
 
+const imageUrl = (image: string) => `https://images.unsplash.com/${image}?auto=format&fit=crop&w=900&q=82`;
+const latestArticles = journalPosts.filter((post) => post.slug !== 'building-trust-across-islamabad').slice(0, 3);
+
 export const metadata = {
-  title: 'Monarch Marketing | Find Your Property. Build Your Dream Home.',
-  description: 'Explore property opportunities in Faisal Hills, B-17 Islamabad and Multi Gardens, or begin planning a custom home with Monarch Marketing.',
+  title: 'Monarch Marketing | Property, Rentals, Construction & Interiors',
+  description: 'Explore property sales, rentals, construction and interior design with Monarch Marketing in Islamabad, serving B-17, Faisal Hills and Multi Gardens.',
 };
 
 export default function Home() {
@@ -23,25 +64,48 @@ export default function Home() {
         <div className="home-hero-shade" />
         <div className="container home-hero-content">
           <div className="eyebrow">MONARCH MARKETING · ISLAMABAD</div>
-          <h1 className="serif">A place to belong.<br /><em>A home to become.</em></h1>
-          <p>Discover considered property opportunities and bring your vision for home to life.</p>
+          <h1 className="serif">Property, rentals,<br /><em>construction and interiors.</em></h1>
+          <p>Explore property opportunities, find a rental, plan construction or shape the interior of your home in Islamabad.</p>
+          <p className="home-hero-service-area">Serving B-17, Faisal Hills and Multi Gardens.</p>
           <div className="home-hero-actions">
-            <Link href="/properties" className="btn home-light-btn">Explore properties</Link>
-            <Link href="/rentals" className="btn home-ghost-btn">Find rentals</Link>
-            <Link href="/construction" className="btn home-ghost-btn">Build your home</Link>
+            <Link href="#services" className="btn home-light-btn">Explore our services <span>↓</span></Link>
+            <Link href="/contact" className="btn home-ghost-btn">Talk to Monarch <span>↗</span></Link>
           </div>
-          <div className="home-hero-search"><HeroSearch /></div>
         </div>
-        <div className="hero-video-caption">REAL HOMES · REAL POSSIBILITIES</div>
-        <a className="hero-scroll-cue" href="#discover">SCROLL TO DISCOVER <span>↓</span></a>
+        <div className="hero-video-caption">PROPERTY · HOME · POSSIBILITY</div>
+        <a className="hero-scroll-cue" href="#services">SCROLL TO EXPLORE <span>↓</span></a>
       </section>
 
-      <section className="home-intro section" id="discover">
+      <section className="home-services section" id="services">
+        <div className="container">
+          <div className="home-section-heading">
+            <div><div className="eyebrow">WHAT WE DO</div><h2 className="serif">Four ways to move forward.</h2></div>
+            <p>Choose the service that matches what you are planning. Each has its own page and a clear next step.</p>
+          </div>
+          <div className="home-service-grid">
+            {services.map((service) => (
+              <article className="home-service-card" key={service.href}>
+                <Link href={service.href} className="home-service-image" aria-label={service.action}>
+                  <img src={service.image} alt={service.alt} />
+                  <span className="home-service-number">{service.number}</span>
+                </Link>
+                <div className="home-service-copy">
+                  <h3 className="serif">{service.title}</h3>
+                  <p>{service.description}</p>
+                  <Link href={service.href} className="home-service-link">{service.action} <span>↗</span></Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="home-intro section">
         <div className="container home-intro-grid">
           <div className="home-intro-kicker"><span>01</span><div className="eyebrow">THE MONARCH APPROACH</div></div>
           <div className="home-intro-copy">
-            <h2 className="serif">More than a property.<br /><em>A place for what comes next.</em></h2>
-            <p>Whether you are searching for the right place or planning a home from the ground up, every good decision starts with clarity. Explore your options, understand the next steps and shape a direction that feels right.</p>
+            <h2 className="serif">A clearer way to make<br /><em>your next move.</em></h2>
+            <p>Whether you are exploring a property, looking for a rental or planning a home, start with the details that matter to you. Share your requirements and discuss the options and next steps with Monarch.</p>
             <Link href="/about" className="text-link">Get to know Monarch <span>↗</span></Link>
           </div>
           <div className="home-intro-image" role="img" aria-label="Contemporary home surrounded by landscaped greenery" />
@@ -51,20 +115,21 @@ export default function Home() {
       <section className="home-locations section">
         <div className="container">
           <div className="home-section-heading">
-            <div><div className="eyebrow">A PLACE TO BEGIN</div><h2 className="serif">Explore the locations.</h2></div>
-            <p>Start with the areas you are considering. Ask Monarch for current inventory, pricing and verified project information.</p>
+            <div><div className="eyebrow">WHERE WE FOCUS</div><h2 className="serif">Explore the areas.</h2></div>
+            <p>Start with the communities you are considering. Ask Monarch about current inventory and confirm property details independently.</p>
           </div>
           <div className="home-location-grid">
             {locations.map((location, index) => (
               <Link href={location.href} className={`home-location-card home-location-card-${index + 1}`} key={location.name}>
                 <div className="home-location-image" style={{ backgroundImage: `url("${location.image}")` }} />
                 <div className="home-location-overlay" />
-                <div className="home-location-meta"><span>0{index + 1} / LOCATION</span><span>↗</span></div>
+                <div className="home-location-meta"><span>0{index + 1} / AREA</span><span>↗</span></div>
                 <div className="home-location-title"><h3 className="serif">{location.name}</h3><span>{location.note}</span></div>
               </Link>
             ))}
           </div>
           <p className="home-disclaimer">Images are illustrative. Property inventory, prices, availability, development details and approvals must be confirmed directly with the relevant parties.</p>
+          <div className="home-area-more"><Link href="/locations" className="text-link">View all area guides <span>↗</span></Link></div>
         </div>
       </section>
 
@@ -75,31 +140,48 @@ export default function Home() {
             <div className="home-design-note"><span>YOUR IDEAS,</span><strong className="serif">Taking shape.</strong></div>
           </div>
           <div className="home-design-copy">
-            <div className="eyebrow">A LITTLE SPACE TO DREAM</div>
-            <h2 className="serif">Imagine the home<br /><em>you have in mind.</em></h2>
+            <div className="eyebrow">IMAGINE YOUR HOME</div>
+            <h2 className="serif">Start with the home<br /><em>you have in mind.</em></h2>
             <p>Explore a style, arrange a preliminary room layout and create a design brief to help communicate your ideas before a professional design discussion.</p>
-            <Link href="/imagine" className="btn btn-primary">Enter the design studio <span>↗</span></Link>
+            <div className="home-design-actions">
+              <Link href="/imagine" className="btn btn-primary">Open the design studio <span>↗</span></Link>
+              <Link href="/construction" className="text-link">Construction <span>↗</span></Link>
+              <Link href="/design" className="text-link">Interior design <span>↗</span></Link>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="home-construction">
-        <div className="home-construction-image" />
-        <div className="home-construction-panel">
-          <div className="eyebrow">FROM FIRST IDEA TO FINISH</div>
-          <h2 className="serif">Build a home<br /><em>that feels like yours.</em></h2>
-          <p>Talk through your plot, lifestyle and requirements. Start with a thoughtful conversation about the home you want to create.</p>
-          <Link href="/construction" className="btn home-light-btn">Explore construction <span>↗</span></Link>
+      <section className="home-journal section">
+        <div className="container">
+          <div className="home-section-heading">
+            <div><div className="eyebrow">THE MONARCH JOURNAL</div><h2 className="serif">Ideas for your next move.</h2></div>
+            <Link href="/blog" className="text-link">Visit the journal <span>↗</span></Link>
+          </div>
+          <div className="home-journal-grid">
+            {latestArticles.map((post) => (
+              <article className="home-journal-card" key={post.slug}>
+                <Link href={`/blog/${post.slug}/`} className="home-journal-image">
+                  <img src={imageUrl(post.image)} alt={post.imageAlt} loading="lazy" />
+                </Link>
+                <div className="home-journal-copy">
+                  <div className="eyebrow">{post.category}</div>
+                  <h3 className="serif"><Link href={`/blog/${post.slug}/`}>{post.title}</Link></h3>
+                  <p>{post.excerpt}</p>
+                  <Link href={`/blog/${post.slug}/`} className="home-service-link">Read article <span>↗</span></Link>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
-
-      <ClientReviews />
 
       <section className="home-closing section">
         <div className="container">
           <div className="eyebrow">YOUR NEXT CHAPTER STARTS HERE</div>
-          <h2 className="serif">Let's find the right way<br /><em>to make it home.</em></h2>
-          <div style={{display:"flex",gap:12,flexWrap:"wrap"}}><Link href="/contact" className="btn btn-primary">Start a conversation <span>↗</span></Link><Link href="/blog" className="btn btn-outline">Read the journal <span>↗</span></Link></div>
+          <h2 className="serif">Tell us what you are<br /><em>planning next.</em></h2>
+          <p>Share your property requirements, rental needs or home ideas with Monarch.</p>
+          <div className="home-closing-actions"><Link href="/contact" className="btn btn-primary">Start an enquiry <span>↗</span></Link><Link href="/about" className="btn btn-outline">About Monarch</Link></div>
         </div>
       </section>
     </main>
