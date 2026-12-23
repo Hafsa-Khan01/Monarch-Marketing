@@ -1,31 +1,81 @@
 import Link from 'next/link';
+import { journalPosts } from '@/data/journal';
 
 export const metadata = {
-  title: 'The Monarch Journal | Property, Construction & Design',
-  description: 'Clear, practical reading for property decisions, home construction and interior design in Islamabad.',
+  title: 'The Journal | Property, Construction & Interiors | Monarch',
+  description: 'Explore thoughtful property guides, Islamabad real estate stories, construction insights and interior design ideas from Monarch Marketing and Builders.',
 };
 
-const posts = [
-  { slug:'choosing-a-residential-plot', category:'PROPERTY GUIDE', title:'Before you choose a plot: the questions worth asking', excerpt:'A considered property decision starts with location, documentation, access, services and a clear understanding of what is—and is not—being offered.', image:'/Monarch-Marketing/videos/properties-modern-villa.webp', read:'6 MIN READ', number:'01' },
-  { slug:'getting-to-know-islamabad-communities', category:'LOCATION NOTES', title:'Getting to know the communities around Islamabad', excerpt:'A practical way to compare Faisal Hills, B-17 and Multi Gardens without relying on assumptions or marketing promises.', image:'/Monarch-Marketing/videos/community-gateway.webp', read:'5 MIN READ', number:'02' },
-  { slug:'planning-a-home-build', category:'CONSTRUCTION', title:'A better first conversation about building your home', excerpt:'Your plot, family routines, room requirements, scope and professional responsibilities all belong in the brief before a project begins.', image:'/Monarch-Marketing/videos/construction-building-progress.webp', read:'7 MIN READ', number:'03' },
-  { slug:'creating-an-interior-design-brief', category:'INTERIOR DESIGN', title:'A home that works beautifully starts with how you live', excerpt:'Translate everyday habits into a useful interior brief: light, storage, circulation, materials and the feeling you want each room to create.', image:'/Monarch-Marketing/videos/interiors-luxury-living-room.webp', read:'5 MIN READ', number:'04' },
-];
+const imageUrl = (image: string, width = 1200) =>
+  `https://images.unsplash.com/${image}?auto=format&fit=crop&w=${width}&q=88`;
 
 export default function BlogPage() {
-  return <main className="monarch-journal">
-    <section className="monarch-page-hero" style={{backgroundImage:"url(/Monarch-Marketing/videos/about-architect-at-work.webp)"}}>
-      <div className="container"><div className="eyebrow" style={{color:'#c5d9e8'}}>THE MONARCH JOURNAL · ISSUE 01</div><h1 className="serif">Good decisions begin<br/><em>with better questions.</em></h1><p>Notes and useful starting points for property, place, construction and the spaces we call home.</p></div>
-    </section>
-    <section className="section" style={{background:'#f7f9fb'}}>
-      <div className="container"><div className="eyebrow">READ, CONSIDER, THEN DECIDE</div><h2 className="serif" style={{fontSize:'clamp(34px,4vw,48px)',fontWeight:500,color:'var(--navy)',margin:'14px 0 34px'}}>Stories for your next step.</h2>
-        <div className="monarch-blog-grid">{posts.map(post=><article className="monarch-blog-card" key={post.slug}>
-          <Link href={'/blog/'+post.slug} aria-label={'Read '+post.title}><div className="monarch-blog-image" role="img" aria-label={post.category+' editorial photograph'} style={{backgroundImage:'url('+post.image+')'}}/></Link>
-          <div className="monarch-blog-copy"><div className="eyebrow">{post.category} · {post.number}</div><h3 className="serif"><Link href={'/blog/'+post.slug}>{post.title}</Link></h3><p>{post.excerpt}</p><div className="monarch-article-meta" style={{color:'#71808d'}}>{post.read}</div><Link className="monarch-blog-read" href={'/blog/'+post.slug}>Read the story <span>↗</span></Link></div>
-        </article>)}</div>
-        <p className="monarch-blog-disclaimer">Journal articles are general educational information, not legal, financial, architectural or construction advice. Confirm current property, approval, pricing and project details with the relevant qualified parties before making a decision.</p>
-      </div>
-    </section>
-    <section style={{background:'var(--navy)',color:'#fff',padding:'62px 0'}}><div className="container" style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:24,flexWrap:'wrap'}}><div><div className="eyebrow" style={{color:'#b8d1e3'}}>A QUESTION ON YOUR MIND?</div><h2 className="serif" style={{fontSize:34,fontWeight:500,margin:'10px 0 0'}}>Let’s make the next step clearer.</h2></div><Link href="/contact" className="btn home-light-btn">Talk to Monarch ↗</Link></div></section>
-  </main>;
+  const featured = journalPosts.find((post) => post.featured) ?? journalPosts[0];
+  const stories = journalPosts.filter((post) => post.slug !== featured.slug);
+  const categories = Array.from(new Set(journalPosts.map((post) => post.category)));
+
+  return (
+    <main className="monarch-journal">
+      <section className="journal-intro">
+        <div className="container journal-intro-inner">
+          <div className="eyebrow">THE MONARCH JOURNAL</div>
+          <h1 className="serif">Perspectives on property,<br /><em>places and living well.</em></h1>
+          <p>Ideas and practical guidance for buying, building and creating spaces across Islamabad.</p>
+          <a className="journal-scroll-link" href="#journal-stories">Explore the journal <span>↓</span></a>
+        </div>
+      </section>
+
+      <section className="journal-feature-section container" aria-labelledby="journal-feature-heading">
+        <div className="journal-section-kicker"><span>01</span> EDITOR'S FEATURE</div>
+        <article className="journal-feature">
+          <Link href={`/blog/${featured.slug}/`} className="journal-feature-image" aria-label={`Read ${featured.title}`}>
+            <img src={imageUrl(featured.image, 1600)} alt={featured.imageAlt} />
+          </Link>
+          <div className="journal-feature-copy">
+            <div className="journal-category">{featured.category}</div>
+            <h2 id="journal-feature-heading" className="serif"><Link href={`/blog/${featured.slug}/`}>{featured.title}</Link></h2>
+            <p>{featured.excerpt}</p>
+            <div className="journal-meta"><span>{featured.author}</span><i /> <span>{featured.readTime}</span></div>
+            <Link className="journal-read-link" href={`/blog/${featured.slug}/`}>Read the story <span>↗</span></Link>
+          </div>
+        </article>
+      </section>
+
+      <section className="journal-list-section" id="journal-stories">
+        <div className="container">
+          <div className="journal-list-heading">
+            <div><div className="journal-section-kicker"><span>02</span> FROM THE JOURNAL</div><h2 className="serif">Ideas worth your time.</h2></div>
+            <p>Useful perspectives for the decisions that shape a property, a project and a home.</p>
+          </div>
+          <div className="journal-category-row" aria-label="Journal categories">
+            {categories.map((category) => <span key={category}>{category}</span>)}
+          </div>
+          <div className="journal-card-grid">
+            {stories.map((post, index) => (
+              <article className="journal-card" key={post.slug}>
+                <Link href={`/blog/${post.slug}/`} className="journal-card-image" aria-label={`Read ${post.title}`}>
+                  <img src={imageUrl(post.image, 1000)} alt={post.imageAlt} loading="lazy" />
+                  <span className="journal-card-number">0{index + 2}</span>
+                </Link>
+                <div className="journal-card-content">
+                  <div className="journal-category">{post.category}</div>
+                  <h3 className="serif"><Link href={`/blog/${post.slug}/`}>{post.title}</Link></h3>
+                  <p>{post.excerpt}</p>
+                  <div className="journal-card-footer"><span>{post.readTime}</span><Link href={`/blog/${post.slug}/`}>Read article <span>↗</span></Link></div>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p className="journal-disclaimer">Company milestones, team experience and service details are provided by Monarch Marketing and Builders. Property, legal, construction and design decisions should be confirmed with the relevant qualified professionals.</p>
+        </div>
+      </section>
+
+      <section className="journal-contact">
+        <div className="container journal-contact-inner">
+          <div><div className="eyebrow">A CONVERSATION STARTS HERE</div><h2 className="serif">Planning your next move?</h2><p>Tell us what you have in mind. We’ll help you take the next step with clarity.</p></div>
+          <Link href="/contact/" className="journal-contact-link">Talk to Monarch <span>↗</span></Link>
+        </div>
+      </section>
+    </main>
+  );
 }
