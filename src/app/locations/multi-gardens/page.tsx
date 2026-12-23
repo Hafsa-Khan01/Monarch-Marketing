@@ -8,7 +8,7 @@ export const metadata = {
 export default function LocationPage() {
   return (
     <main className="location-page">
-      <section style={{ minHeight: 430, display: 'flex', alignItems: 'center', color: '#fff', background: 'linear-gradient(90deg,rgba(20,35,50,.88),rgba(20,35,50,.28)),url(/videos/multi-gardens-aerial-community.webp) center/cover' }}>
+      <section style={{ minHeight: 430, display: 'flex', alignItems: 'center', color: '#fff', background: 'linear-gradient(90deg,rgba(20,35,50,.88),rgba(20,35,50,.28)),url(/Monarch-Marketing/videos/multi-gardens-aerial-community.webp) center/cover' }}>
         <div className="container" style={{ paddingTop: 86, paddingBottom: 86 }}>
           <div className="eyebrow" style={{ color: '#c5d9e8' }}>MONARCH MARKETING / LOCATION 03</div>
           <h1 className="serif" style={{ fontSize: 'clamp(42px,6vw,66px)', fontWeight: 500, margin: '16px 0', lineHeight: 1.1 }}>Multi Gardens</h1>
@@ -25,7 +25,7 @@ export default function LocationPage() {
             <p className="muted" style={{ lineHeight: 1.9, fontSize: 14 }}>When exploring Multi Gardens, give yourself time to compare the exact block, plot setting and access rather than relying on a broad location label. Think about the way you plan to use the property, visit the surrounding streets and request current documents and development information for the specific option you are considering.</p>
             <Link href="/contact" className="btn btn-primary">Request location details <span>↗</span></Link>
           </div>
-          <div style={{ minHeight: 340, background: 'url(/videos/multi-gardens-entrance-sign.webp) center/cover' }} />
+          <div style={{ minHeight: 340, background: 'url(/Monarch-Marketing/videos/multi-gardens-entrance-sign.webp) center/cover' }} />
         </div>
       </section>
 

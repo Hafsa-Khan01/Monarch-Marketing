@@ -6,7 +6,7 @@ export const metadata = {
   description: 'Talk with Monarch Marketing about property enquiries, construction and your next home.',
 };
 
-const photo = (id: string) => ({'contact':'/videos/contact-welcoming-villa.webp','design':'/videos/design-architecture-studio.webp','interior':'/videos/interiors-luxury-living-room.webp'}[id] || '/videos/contact-welcoming-villa.webp');
+const photo = (id: string) => ({'contact':'/Monarch-Marketing/videos/contact-welcoming-villa.webp','design':'/Monarch-Marketing/videos/design-architecture-studio.webp','interior':'/Monarch-Marketing/videos/interiors-luxury-living-room.webp'}[id] || '/Monarch-Marketing/videos/contact-welcoming-villa.webp');
 
 export default function Contact() {
   return (

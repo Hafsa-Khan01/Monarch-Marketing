@@ -6,15 +6,15 @@ export const metadata = {
 };
 
 const posts = [
-  { slug:'choosing-a-residential-plot', category:'PROPERTY GUIDE', title:'Before you choose a plot: the questions worth asking', excerpt:'A considered property decision starts with location, documentation, access, services and a clear understanding of what is—and is not—being offered.', image:'/videos/properties-modern-villa.webp', read:'6 MIN READ', number:'01' },
-  { slug:'getting-to-know-islamabad-communities', category:'LOCATION NOTES', title:'Getting to know the communities around Islamabad', excerpt:'A practical way to compare Faisal Hills, B-17 and Multi Gardens without relying on assumptions or marketing promises.', image:'/videos/community-gateway.webp', read:'5 MIN READ', number:'02' },
-  { slug:'planning-a-home-build', category:'CONSTRUCTION', title:'A better first conversation about building your home', excerpt:'Your plot, family routines, room requirements, scope and professional responsibilities all belong in the brief before a project begins.', image:'/videos/construction-building-progress.webp', read:'7 MIN READ', number:'03' },
-  { slug:'creating-an-interior-design-brief', category:'INTERIOR DESIGN', title:'A home that works beautifully starts with how you live', excerpt:'Translate everyday habits into a useful interior brief: light, storage, circulation, materials and the feeling you want each room to create.', image:'/videos/interiors-luxury-living-room.webp', read:'5 MIN READ', number:'04' },
+  { slug:'choosing-a-residential-plot', category:'PROPERTY GUIDE', title:'Before you choose a plot: the questions worth asking', excerpt:'A considered property decision starts with location, documentation, access, services and a clear understanding of what is—and is not—being offered.', image:'/Monarch-Marketing/videos/properties-modern-villa.webp', read:'6 MIN READ', number:'01' },
+  { slug:'getting-to-know-islamabad-communities', category:'LOCATION NOTES', title:'Getting to know the communities around Islamabad', excerpt:'A practical way to compare Faisal Hills, B-17 and Multi Gardens without relying on assumptions or marketing promises.', image:'/Monarch-Marketing/videos/community-gateway.webp', read:'5 MIN READ', number:'02' },
+  { slug:'planning-a-home-build', category:'CONSTRUCTION', title:'A better first conversation about building your home', excerpt:'Your plot, family routines, room requirements, scope and professional responsibilities all belong in the brief before a project begins.', image:'/Monarch-Marketing/videos/construction-building-progress.webp', read:'7 MIN READ', number:'03' },
+  { slug:'creating-an-interior-design-brief', category:'INTERIOR DESIGN', title:'A home that works beautifully starts with how you live', excerpt:'Translate everyday habits into a useful interior brief: light, storage, circulation, materials and the feeling you want each room to create.', image:'/Monarch-Marketing/videos/interiors-luxury-living-room.webp', read:'5 MIN READ', number:'04' },
 ];
 
 export default function BlogPage() {
   return <main className="monarch-journal">
-    <section className="monarch-page-hero" style={{backgroundImage:"url(/videos/about-architect-at-work.webp)"}}>
+    <section className="monarch-page-hero" style={{backgroundImage:"url(/Monarch-Marketing/videos/about-architect-at-work.webp)"}}>
       <div className="container"><div className="eyebrow" style={{color:'#c5d9e8'}}>THE MONARCH JOURNAL · ISSUE 01</div><h1 className="serif">Good decisions begin<br/><em>with better questions.</em></h1><p>Notes and useful starting points for property, place, construction and the spaces we call home.</p></div>
     </section>
     <section className="section" style={{background:'#f7f9fb'}}>

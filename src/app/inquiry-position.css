@@ -1,3 +1,19 @@
-/* Keep the floating Inquire Now action on the right side on every screen. */
-.monarch-cta-trigger{left:auto!important;right:24px!important}
-@media(max-width:640px){.monarch-cta-trigger{left:auto!important;right:16px!important}}
+/* Keep the enquiry action aligned with the WhatsApp control, never stranded on the left. */
+.monarch-cta-trigger {
+  position: fixed !important;
+  left: auto !important;
+  right: 22px !important;
+  bottom: 94px !important;
+  z-index: 901 !important;
+  min-height: 48px;
+  border-radius: 3px;
+  box-shadow: 0 8px 26px rgba(20, 40, 60, .22);
+}
+@media (max-width: 640px) {
+  .monarch-cta-trigger {
+    left: auto !important;
+    right: 16px !important;
+    bottom: 92px !important;
+    min-height: 44px;
+  }
+}
