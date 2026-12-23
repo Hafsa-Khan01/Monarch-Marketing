@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import './typography.css';
 import './inquiry-position.css';
 import SiteShell from '@/components/SiteShell';
 

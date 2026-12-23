@@ -1,0 +1,85 @@
+/* Site-wide typography refinement: restrained, readable and consistent. */
+body:not(:has(.monarch-admin)) {
+  font-size: 14px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body:not(:has(.monarch-admin)) main p,
+body:not(:has(.monarch-admin)) footer p {
+  font-size: 14px;
+  line-height: 1.75;
+}
+body:not(:has(.monarch-admin)) main h1 {
+  font-size: clamp(2.35rem, 4.8vw, 4.15rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+}
+body:not(:has(.monarch-admin)) main h2 {
+  font-size: clamp(1.85rem, 3.4vw, 2.85rem);
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+  font-weight: 500;
+}
+body:not(:has(.monarch-admin)) main h3 {
+  font-size: clamp(1.2rem, 2vw, 1.65rem);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  font-weight: 500;
+}
+body:not(:has(.monarch-admin)) .home-hero h1 {
+  font-size: clamp(2.65rem, 5.6vw, 5rem);
+  line-height: 1.04;
+  max-width: 760px;
+}
+body:not(:has(.monarch-admin)) .monarch-page-hero h1 {
+  font-size: clamp(2.45rem, 5vw, 4.2rem);
+  line-height: 1.08;
+}
+body:not(:has(.monarch-admin)) .site-header .desktop-nav a,
+body:not(:has(.monarch-admin)) .site-header .mobile-nav a {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .015em;
+}
+body:not(:has(.monarch-admin)) .btn,
+body:not(:has(.monarch-admin)) .account-trigger,
+body:not(:has(.monarch-admin)) .monarch-cta-trigger,
+body:not(:has(.monarch-admin)) .monarch-footer-cta {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .055em;
+}
+body:not(:has(.monarch-admin)) .eyebrow,
+body:not(:has(.monarch-admin)) .monarch-blog-copy > span,
+body:not(:has(.monarch-admin)) .home-location-meta {
+  font-size: 9px;
+  letter-spacing: .16em;
+}
+body:not(:has(.monarch-admin)) .monarch-blog-copy h3,
+body:not(:has(.monarch-admin)) .monarch-review-placeholder h3 {
+  font-size: clamp(1.25rem, 2vw, 1.7rem);
+  line-height: 1.25;
+}
+body:not(:has(.monarch-admin)) .monarch-inquiry-modal h2 {
+  font-size: clamp(1.7rem, 3vw, 2.15rem);
+}
+body:not(:has(.monarch-admin)) input,
+body:not(:has(.monarch-admin)) select,
+body:not(:has(.monarch-admin)) textarea {
+  font-size: 13px;
+}
+@media (max-width: 640px) {
+  body:not(:has(.monarch-admin)) main p,
+  body:not(:has(.monarch-admin)) footer p { font-size: 13px; }
+  body:not(:has(.monarch-admin)) main h1 {
+    font-size: clamp(2.1rem, 9vw, 3.1rem);
+  }
+  body:not(:has(.monarch-admin)) main h2 {
+    font-size: clamp(1.7rem, 7vw, 2.25rem);
+  }
+  body:not(:has(.monarch-admin)) .home-hero h1 {
+    font-size: clamp(2.45rem, 10vw, 3.65rem);
+  }
+}
