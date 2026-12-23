@@ -63,7 +63,7 @@ export const journalPosts: JournalPost[] = [
       ]},
       { heading: '8. Match the property to your purpose', paragraphs: [
         'Bring your checks together and assess the property against the brief you prepared at the start. A lower asking price may not represent better value if the location, paperwork, development position or total cost does not suit your plans.',
-        'At Monarch Marketing and Builders, our team can help you explore property options across Islamabad communities including Faisal Margalla City, Faisal Hills and Multi Gardens B-17, and discuss the questions to ask before moving forward.'
+        'At Monarch Marketing, our team can help you explore property options across Islamabad communities including B-17, Faisal Hills and Multi Gardens, and discuss the questions to ask before moving forward.'
       ]},
       { heading: 'Make an informed decision', paragraphs: [
         'Take your time, verify every important detail and make sure the property fits both your budget today and your plans for tomorrow. Buyers should independently confirm legal, approval, payment and development details with the relevant authorities and qualified professionals before proceeding.'
@@ -73,9 +73,9 @@ export const journalPosts: JournalPost[] = [
   },
   {
     slug: 'building-trust-across-islamabad',
-    category: 'COMPANY & MILESTONES',
-    title: 'Building Trust Across Islamabad: Monarch Marketing and Builders’ Journey to 100+ Closed Deals',
-    excerpt: 'A closer look at Monarch’s real estate consultancy, construction work and reported milestones across Islamabad communities.',
+    category: 'PROPERTY & CLIENT GUIDANCE',
+    title: 'Building Trust Across Islamabad: A More Considered Property Experience',
+    excerpt: 'A practical look at clear communication, informed property decisions and the questions worth asking before you move forward.',
     image: 'photo-1600607687939-ce8a6c25118c',
     imageAlt: 'Contemporary residential architecture with a landscaped approach',
     readTime: '5 min read',
@@ -83,29 +83,29 @@ export const journalPosts: JournalPost[] = [
     featured: true,
     sections: [
       { heading: 'A relationship-led approach to property', paragraphs: [
-        'In Islamabad’s evolving real estate landscape, trust is built through clear communication, informed guidance and consistent follow-through. Monarch Marketing and Builders works across real estate consultancy and building services, supporting clients as they explore property opportunities and plan their next steps.',
+        'In Islamabad’s evolving real estate landscape, trust is built through clear communication, informed guidance and consistent follow-through. Monarch Marketing works across property services and building services, supporting clients as they explore property opportunities and plan their next steps.',
         'For buyers and families, a property decision is rarely just a transaction. It involves practical questions about location, documentation, budget and the way a space will support everyday life. A considered advisory process gives those questions the attention they deserve.'
       ]},
-      { heading: 'A milestone built around completed transactions', paragraphs: [
-        'Monarch Marketing and Builders reports more than 100 successfully closed deals across Faisal Margalla City (FMC), Faisal Hills and Multi Gardens B-17. This milestone reflects the company’s work across three communities that form part of its stated service focus.',
-        'Every property requirement is different. Some clients are exploring a place to call home, while others are assessing an investment or considering a future construction project. Understanding the brief is an important starting point for helping clients compare options.'
+      { heading: 'Start with the client’s priorities', paragraphs: [
+        'Every property requirement is different. Some people are exploring a place to call home, while others are assessing a property for rental use or considering a future construction project. Understanding the brief is an important starting point for comparing suitable options.',
+        'Location, documentation, budget and intended use should be discussed clearly. A useful conversation makes room for questions and avoids treating every property decision as if it were the same.'
       ]},
       { heading: 'Beyond consultancy: construction activity', paragraphs: [
-        'Alongside its real estate work, Monarch reports that it is managing six active construction sites across these communities. The company describes its construction approach as combining planning, architectural coordination and attention to structural execution.',
-        'Construction involves many connected decisions, from the interpretation of drawings and selection of materials to site supervision and progress communication. Keeping these elements coordinated helps clients understand how a project is progressing and what decisions may be needed at each stage.'
+        'Construction projects bring together planning, drawings, material decisions, site coordination and progress communication. Clients should understand the agreed scope, who is responsible for each stage and how changes will be discussed.',
+        'Clear communication about these decisions helps clients understand how a project is progressing and what input may be needed at each stage.'
       ]},
       { heading: 'One connected property experience', paragraphs: [
         'By bringing property marketing and hands-on building services together, Monarch aims to offer clients a connected experience—from exploring an opportunity to discussing the practicalities of creating a home.',
-        'The company’s stated focus remains on transparent advisory, personalised client service and careful project execution. As its work continues across FMC, Faisal Hills and Multi Gardens B-17, Monarch Marketing and Builders remains focused on building lasting client relationships.'
+        'The company’s stated focus remains on transparent advisory, personalised client service and careful project execution. As its work continues across B-17, Faisal Hills and Multi Gardens, Monarch Marketing remains focused on building lasting client relationships.'
       ]}
     ],
-    focus: '100+ closed deals · 6 active construction sites · Faisal Margalla City · Faisal Hills · Multi Gardens B-17'
+    focus: 'Clear communication · Informed property decisions · Documented project scope · Practical next steps'
   },
   {
     slug: 'excellence-in-every-brick',
     category: 'CONSTRUCTION',
-    title: 'Excellence in Every Brick: Premium Construction Delivered Ahead of Schedule',
-    excerpt: 'The building blocks of dependable project delivery: capable teams, material selection, site coordination and disciplined schedules.',
+    title: 'Excellence in Every Brick: Planning a Construction Project with Clarity',
+    excerpt: 'A practical look at project scope, material specifications, site coordination and realistic construction schedules.',
     image: 'photo-1600585154340-be6161a56a0c',
     imageAlt: 'Modern home with considered exterior detailing and landscaped surroundings',
     readTime: '5 min read',
@@ -113,7 +113,7 @@ export const journalPosts: JournalPost[] = [
     sections: [
       { heading: 'Quality begins before construction', paragraphs: [
         'Constructing a home or commercial space is one of life’s significant investments. The finished result depends on decisions made well before the final handover: understanding the brief, coordinating drawings, setting a realistic scope and planning the work in a practical sequence.',
-        'At Monarch Marketing and Builders, construction and builders services are presented around three core principles: capable teams, A-quality materials and disciplined delivery. These principles provide a framework for discussing expectations with clients before work begins.'
+        'At Monarch Marketing, construction and builders services are presented around three core principles: capable teams, A-quality materials and disciplined delivery. These principles provide a framework for discussing expectations with clients before work begins.'
       ]},
       { heading: 'The people behind the plans', paragraphs: [
         'A construction project brings together different skills. Engineers, architects, site supervisors and specialist trades each contribute to turning a design into a finished space.',
@@ -124,12 +124,11 @@ export const journalPosts: JournalPost[] = [
         'The right specification depends on the design, intended use and applicable technical requirements. Clients can ask for material specifications, samples where relevant and a clear process for reviewing substitutions before materials are installed.'
       ]},
       { heading: 'A realistic and disciplined schedule', paragraphs: [
-        'A project schedule is more than a target completion date. It should account for work stages, dependencies, material availability, inspections and decisions that require client input.',
-        'Monarch describes its delivery approach as focused on completing projects ahead of agreed deadlines without compromising quality. Transparent updates and proactive site management are important parts of keeping expectations aligned as work progresses.'
+        'A project schedule is more than a target completion date. It should account for work stages, dependencies, material availability, inspections and decisions that require client input. Regular updates and clear responsibility for site coordination help keep expectations aligned as work progresses.'
       ]},
       { heading: 'A clearer route from blueprint to handover', paragraphs: [
         'Before appointing a construction team, discuss the scope of work, drawings, specifications, payment milestones, change-control process and handover requirements in writing. These details make it easier for everyone to understand what has been agreed.',
-        'Monarch Marketing and Builders brings its real estate and construction services together for clients considering a project in Islamabad. A detailed conversation about the site, brief and expected finish is a useful first step.'
+        'Monarch Marketing brings its real estate and construction services together for clients considering a project in Islamabad. A detailed conversation about the site, brief and expected finish is a useful first step.'
       ]}
     ],
     focus: 'Skilled project teams · Clear material specifications · Coordinated site supervision · Agreed delivery milestones'
@@ -146,7 +145,7 @@ export const journalPosts: JournalPost[] = [
     sections: [
       { heading: 'Designing beyond the first impression', paragraphs: [
         'A well-built structure comes to life through thoughtful interior design and refined finishing. A successful space should feel considered, but it should also support the way people live, work and move through it every day.',
-        'Monarch Marketing and Builders offers interior designing and finishing services across Islamabad, with a stated focus on Faisal Margalla City, Faisal Hills and Multi Gardens B-17. Its work includes premium office finishing and luxury residential villas.'
+        'Monarch Marketing offers interior designing and finishing services across Islamabad, with a stated focus on B-17, Faisal Hills and Multi Gardens. Its work includes premium office finishing and luxury residential villas.'
       ]},
       { heading: 'A layout that works for its occupants', paragraphs: [
         'Good planning starts with understanding how a room will be used. In a home, that may mean balancing shared family areas with privacy and storage. In an office, it may mean considering circulation, meeting spaces, focused work and the experience of visitors.',
@@ -161,10 +160,10 @@ export const journalPosts: JournalPost[] = [
         'The best decisions come from aligning the design with the people who will use the space, rather than following a trend without considering its long-term suitability.'
       ]},
       { heading: 'Experience shaped by local projects', paragraphs: [
-        'Monarch states that its construction and finishing team brings more than 30 years of combined experience and has been active in FMC, Faisal Hills and Multi Gardens B-17 since 2018. These are company-provided details about its team and service history.',
+        'Before appointing a construction or finishing team, ask about the people responsible for the work, their relevant experience and examples of comparable projects. Request details that can be checked and discussed against the scope you need.',
         'Whether a client is finishing a shell structure or refreshing an office interior, a clear brief, agreed specifications and a documented scope help create a smoother project process. Monarch’s team can discuss the requirements and the level of finish being considered.'
       ]}
     ],
-    focus: 'Luxury residential villas · Premium office finishing · 30+ years combined team experience · Active in the stated communities since 2018'
+    focus: 'Clear design brief · Agreed specifications · Documented scope · Coordinated delivery milestones'
   }
 ];

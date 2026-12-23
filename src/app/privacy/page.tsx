@@ -11,7 +11,7 @@ export default function PrivacyPage() {
       <div className="container" style={{ maxWidth: 860 }}>
         <div className="eyebrow">MONARCH MARKETING</div>
         <h1 className="serif" style={{ color: 'var(--navy)', fontSize: 'clamp(38px,6vw,58px)', fontWeight: 500, margin: '12px 0 18px' }}>Privacy notice</h1>
-        <p style={{ color: '#66727d', lineHeight: 1.8 }}>This notice explains the information this demonstration website may collect when you contact Monarch Marketing or use the home-design concept tools.</p>
+        <p style={{ color: '#66727d', lineHeight: 1.8 }}>This notice summarises the information you may provide when contacting Monarch Marketing or using the home-design concept tools on this website.</p>
 
         <section style={{ marginTop: 32 }}>
           <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 25 }}>Information you provide</h2>
@@ -30,7 +30,7 @@ export default function PrivacyPage() {
           <p style={{ lineHeight: 1.85, color: '#536170' }}>Do not submit sensitive personal or financial information through the website. For questions about an enquiry or a request concerning your information, contact Monarch Marketing through the official WhatsApp link below.</p>
           <a className="btn btn-primary" href="https://wa.me/923336656665" target="_blank" rel="noreferrer" style={{ marginTop: 12 }}>Contact Monarch Marketing ↗</a>
         </section>
-        <p style={{ marginTop: 38, paddingTop: 18, borderTop: '1px solid #deded8', color: '#7a858d', fontSize: 11, lineHeight: 1.8 }}>This is a basic website privacy notice for the demo. Monarch Marketing should review and approve it, confirm its data-retention practices and applicable legal requirements, and update it before the website is used for unrestricted public customer intake.</p>
+        <p style={{ marginTop: 38, paddingTop: 18, borderTop: '1px solid #deded8', color: '#7a858d', fontSize: 11, lineHeight: 1.8 }}>This privacy notice is a working draft and should be reviewed and approved by Monarch Marketing before unrestricted public customer intake. The business should confirm its data-retention practices, contact route for privacy requests and applicable legal requirements.</p>
         <Link href="/" style={{ display: 'inline-block', marginTop: 22, color: 'var(--navy)', fontSize: 13 }}>← Back to home</Link>
       </div>
     </main>
