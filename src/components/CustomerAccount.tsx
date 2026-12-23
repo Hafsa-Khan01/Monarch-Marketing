@@ -5,6 +5,7 @@ import { getSupabase } from '@/lib/supabase';
 
 export default function CustomerAccount() {
   const [open, setOpen] = useState(false);
+  const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [userEmail, setUserEmail] = useState<string | null>(null);
@@ -43,7 +44,7 @@ export default function CustomerAccount() {
       return;
     }
     const result = mode === 'signup'
-      ? await supabase.auth.signUp({ email, password })
+      ? await supabase.auth.signUp({ email, password, options: { data: { full_name: fullName.trim() } } })
       : await supabase.auth.signInWithPassword({ email, password });
     if (result.error) { setMessage(result.error.message); return; }
     setUserEmail(result.data.session ? (result.data.user?.email ?? null) : null);
@@ -92,6 +93,7 @@ export default function CustomerAccount() {
                   <button type="button" className={mode === 'signin' ? 'active' : ''} aria-pressed={mode === 'signin'} onClick={() => { setMode('signin'); setMessage(''); }}>Sign in</button>
                 </div>
                 <form onSubmit={submit} className="account-form">
+                  {mode === 'signup' && <><label htmlFor="monarch-account-name">Full name</label><input id="monarch-account-name" className="field" type="text" required maxLength={100} autoComplete="name" placeholder="Your full name" value={fullName} onChange={(event) => setFullName(event.target.value)} /></>}
                   <label htmlFor="monarch-account-email">Email address</label>
                   <input id="monarch-account-email" className="field" type="email" required autoComplete="email" placeholder="you@example.com" value={email} onChange={(event) => setEmail(event.target.value)} />
                   <label htmlFor="monarch-account-password">Password</label>
