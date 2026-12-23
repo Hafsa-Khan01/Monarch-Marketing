@@ -7,7 +7,11 @@ import InquiryCTA from "@/components/InquiryCTA";
 
 export default function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isAdminRoute = pathname === "/admin" || pathname.startsWith("/admin/");
+  const isAdminRoute =
+    pathname === "/admin" ||
+    pathname.startsWith("/admin/") ||
+    pathname === "/admin-preview" ||
+    pathname.startsWith("/admin-preview/");
   const isContactPage = pathname === "/contact" || pathname === "/contact/";
   return <>
     {!isAdminRoute && <Header />}
