@@ -17,7 +17,7 @@ const stages = [
 export default function Construction() {
   return (
     <main className="construction-page">
-      <section style={{ minHeight: 490, display: 'flex', alignItems: 'center', color: '#fff', background: 'linear-gradient(90deg,rgba(20,35,50,.88),rgba(20,35,50,.3)),url(https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=2000&q=90) center/cover' }}>
+      <section style={{ minHeight: 490, display: 'flex', alignItems: 'center', color: '#fff', background: 'linear-gradient(90deg,rgba(20,35,50,.88),rgba(20,35,50,.3)),url(/videos/construction-building-progress.webp) center/cover' }}>
         <div className="container" style={{ paddingTop: 90, paddingBottom: 90 }}>
           <div className="eyebrow" style={{ color: '#c5d9e8' }}>CUSTOM HOME CONSTRUCTION</div>
           <h1 className="serif" style={{ fontSize: 'clamp(42px,6vw,68px)', fontWeight: 500, lineHeight: 1.08, maxWidth: 760, margin: '18px 0' }}>A home shaped<br /><em>around your life.</em></h1>
@@ -49,7 +49,7 @@ export default function Construction() {
 
       <section className="section" style={{ background: '#fff' }}>
         <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(270px,1fr))', gap: 42, alignItems: 'center' }}>
-          <div style={{ minHeight: 360, background: 'url(https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1200&q=85) center/cover' }} />
+          <div style={{ minHeight: 360, background: 'url(/videos/about-architect-at-work.webp) center/cover' }} />
           <div>
             <div className="eyebrow">MAKE YOUR IDEAS VISIBLE</div>
             <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 38, fontWeight: 500, lineHeight: 1.2 }}>Start with the home you imagine.</h2>
