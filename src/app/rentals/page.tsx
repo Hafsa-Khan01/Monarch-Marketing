@@ -39,7 +39,7 @@ export default function RentalsPage() {
             beds: p.bedrooms === null ? null : Number(p.bedrooms),
             baths: p.bathrooms === null ? null : Number(p.bathrooms),
             size: p.area_value ? String(p.area_value) + ' ' + (p.area_unit || '') : 'Area on request',
-            image: p.cover_image || 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1100&q=88',
+            image: p.cover_image || '/videos/rentals-luxury-apartment-interior.webp',
             tag: 'Published listing',
           })));
           setLiveInventory(true);
@@ -57,7 +57,7 @@ export default function RentalsPage() {
   ), [rentalData, area, type, beds, maxPrice, query]);
 
   return <main className="rentals-page" style={{ background: '#f7f7f5', minHeight: '80vh' }}>
-    <section style={{ background: 'linear-gradient(115deg,rgba(20,38,55,.94),rgba(38,57,79,.78)),url(https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1800&q=85) center/cover', color: '#fff', padding: '76px 0 58px' }}>
+    <section style={{ background: 'linear-gradient(115deg,rgba(20,38,55,.94),rgba(38,57,79,.78)),url(/videos/rentals-luxury-apartment-interior.webp) center/cover', color: '#fff', padding: '76px 0 58px' }}>
       <div className="container">
         <div className="eyebrow" style={{ color: '#e4d4b0' }}>MONARCH RENTALS</div>
         <h1 className="serif" style={{ fontSize: 'clamp(38px,6vw,66px)', lineHeight: 1.08, fontWeight: 500, maxWidth: 760, margin: '15px 0' }}>Find a rental that<br /><em style={{ color: '#d9c49c' }}>feels like home.</em></h1>
