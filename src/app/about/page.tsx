@@ -1,44 +1,58 @@
 import Link from 'next/link';
 
 const principles = [
-  { number: '01', title: 'Understand first', text: 'Every property search and construction conversation starts with your goals, budget and requirements.' },
-  { number: '02', title: 'Clear guidance', text: 'We aim to make options, next steps and important details easier to understand before you make a decision.' },
-  { number: '03', title: 'A considered process', text: 'From exploring a property to discussing a home concept, each enquiry deserves thoughtful attention.' },
+  { number: '01', title: 'Start by listening', text: 'Understand the person, the property or the home project before discussing possible next steps.' },
+  { number: '02', title: 'Make details clear', text: 'Bring requirements, options and important considerations into focus so decisions are better informed.' },
+  { number: '03', title: 'Keep the process considered', text: 'Give each property enquiry and home-planning conversation the attention it deserves.' },
+];
+
+const services = [
+  { title: 'Property Sales', text: 'Explore residential and commercial property opportunities.', href: '/properties' },
+  { title: 'Rentals', text: 'Discuss rental requirements and suitable options.', href: '/rentals' },
+  { title: 'Construction', text: 'Start a conversation about your plot and home project.', href: '/construction' },
+  { title: 'Interior Design', text: 'Explore design ideas, finishes and preliminary layouts.', href: '/design' },
 ];
 
 export const metadata = {
-  title: 'About Monarch Marketing',
-  description: 'Learn about Monarch Marketing and its property and custom home construction focus in Islamabad.',
+  title: 'About Monarch Marketing | Islamabad',
+  description: 'Discover Monarch Marketing’s focus on property sales, rentals, custom home construction and interior design in Islamabad.',
 };
 
 export default function AboutPage() {
   return (
     <main className="about-page">
-      <section className="monarch-page-hero" style={{backgroundImage:'url(/Monarch-Marketing/videos/about-architect-at-work.webp)'}}><div className="container"><div className="eyebrow" style={{color:'#c5d9e8'}}>ABOUT MONARCH · OUR APPROACH</div><h1 className="serif">Property decisions deserve clarity.<br/><em>Home dreams deserve care.</em></h1><p>Property exploration and custom home conversations, guided by clarity and considered next steps.</p></div></section>
-      <section style={{ background: 'var(--ivory)', padding: '56px 0' }}>
-        <div className="container">
-          <div className="eyebrow">OUR STORY</div>
-          <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 'clamp(42px, 6vw, 62px)', fontWeight: 500, maxWidth: 760, lineHeight: 1.12, margin: '14px 0' }}>A considered way to find your place and shape what comes next.</h2>
-          <p className="muted" style={{ maxWidth: 650, lineHeight: 1.9 }}>Monarch Marketing brings property exploration and custom home construction conversations together, helping people take a more considered next step.</p>
+      <section className="monarch-page-hero" style={{backgroundImage:'url(/Monarch-Marketing/videos/about-architect-at-work.webp)'}}><div className="container"><div className="eyebrow" style={{color:'#c5d9e8'}}>ABOUT MONARCH MARKETING</div><h1 className="serif">Find your place.<br/><em>Shape what comes next.</em></h1><p>Property sales, rentals and home-planning conversations, approached with care and clarity.</p></div></section>
+      <section style={{ background: 'var(--ivory)', padding: '64px 0' }}>
+        <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: 42, alignItems: 'start' }}>
+          <div>
+            <div className="eyebrow">WHO WE ARE</div>
+            <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 'clamp(36px,5vw,54px)', fontWeight: 500, maxWidth: 760, lineHeight: 1.12, margin: '14px 0' }}>A place to explore property and plan what comes next.</h2>
+          </div>
+          <div style={{ paddingTop: 8 }}>
+            <p className="muted" style={{ lineHeight: 1.9, fontSize: 14 }}>Monarch Marketing brings property exploration and home-planning conversations together. Whether you are looking to buy, rent, build or shape the interiors of a home, the first step is understanding what matters to you.</p>
+            <p className="muted" style={{ lineHeight: 1.9, fontSize: 14 }}>We focus on clear conversations and practical next steps. Property availability, pricing, credentials, project scope and professional responsibilities should always be confirmed directly before a decision or commitment.</p>
+            <Link className="btn btn-primary" href="/contact">Talk to Monarch ↗</Link>
+          </div>
         </div>
       </section>
       <section className="section">
-        <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 48, alignItems: 'start' }}>
-          <div>
-            <div className="eyebrow">OUR FOCUS</div>
-            <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 38, fontWeight: 500, lineHeight: 1.2 }}>Find a place to belong. Plan a home to call your own.</h2>
-          </div>
-          <div>
-            <p className="muted" style={{ lineHeight: 1.9 }}>Whether you are exploring residential or commercial property opportunities, comparing locations, or thinking about building a home, the right conversation starts with understanding what matters to you.</p>
-            <p className="muted" style={{ lineHeight: 1.9 }}>Our website currently introduces the areas and services Monarch is focused on. Specific listings, pricing, availability, credentials and construction details should always be confirmed directly before a decision is made.</p>
-            <Link className="btn btn-primary" href="/contact">Talk to Monarch</Link>
+        <div className="container">
+          <div className="eyebrow">WHAT WE DO</div>
+          <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 'clamp(34px,4.5vw,50px)', fontWeight: 500, maxWidth: 700, lineHeight: 1.15, margin: '12px 0 32px' }}>Four ways we can help you move forward.</h2>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))', gap: 16 }}>
+            {services.map((service, index) => <article key={service.title} className="card" style={{ padding: 24 }}>
+              <div className="eyebrow">0{index + 1} / MONARCH SERVICE</div>
+              <h3 className="serif" style={{ color: 'var(--navy)', fontSize: 25, fontWeight: 500, margin: '13px 0 8px' }}>{service.title}</h3>
+              <p className="muted" style={{ fontSize: 13, lineHeight: 1.8, minHeight: 48 }}>{service.text}</p>
+              <Link href={service.href} className="btn btn-outline" style={{ marginTop: 12 }}>Explore service ↗</Link>
+            </article>)}
           </div>
         </div>
       </section>
       <section className="section" style={{ background: 'var(--ivory)' }}>
         <div className="container">
-          <div className="eyebrow">HOW WE APPROACH IT</div>
-          <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 38, fontWeight: 500, margin: '12px 0 30px' }}>A thoughtful experience, step by step.</h2>
+          <div className="eyebrow">OUR APPROACH</div>
+          <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 38, fontWeight: 500, margin: '12px 0 30px' }}>Clarity at every step.</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 16 }}>
             {principles.map((item) => <article key={item.number} className="card" style={{ padding: 24 }}><div className="eyebrow">{item.number}</div><h3 className="serif" style={{ color: 'var(--navy)', fontSize: 24 }}>{item.title}</h3><p className="muted" style={{ fontSize: 13, lineHeight: 1.8 }}>{item.text}</p></article>)}
           </div>
@@ -46,10 +60,10 @@ export default function AboutPage() {
       </section>
       <section className="section">
         <div className="container" style={{ textAlign: 'center' }}>
-          <div className="eyebrow">START A CONVERSATION</div>
-          <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 38, fontWeight: 500 }}>Tell us what you are looking for.</h2>
-          <p className="muted" style={{ maxWidth: 590, margin: '12px auto 24px', lineHeight: 1.8 }}>Share your property requirements or home construction ideas and confirm the next steps with the Monarch team.</p>
-          <Link className="btn btn-primary" href="/contact">Contact us</Link>
+          <div className="eyebrow">ISLAMABAD · OUR FOCUS AREAS</div>
+          <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 38, fontWeight: 500 }}>B-17, Faisal Hills and Multi Gardens.</h2>
+          <p className="muted" style={{ maxWidth: 590, margin: '12px auto 24px', lineHeight: 1.8 }}>Explore our location guides for a closer look at the communities and the questions worth asking about each property.</p>
+          <Link className="btn btn-primary" href="/locations">Explore locations ↗</Link>
         </div>
       </section>
     </main>
