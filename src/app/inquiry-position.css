@@ -17,3 +17,14 @@
     min-height: 44px;
   }
 }
+
+/* On the contact hero, render Enquire Now inline beside the two hero links. */
+.contact-hero-enquire .monarch-cta-trigger {
+  position: static !important;
+  inset: auto !important;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  border-radius: 3px;
+  box-shadow: 0 8px 26px rgba(20, 40, 60, .22);
+}
