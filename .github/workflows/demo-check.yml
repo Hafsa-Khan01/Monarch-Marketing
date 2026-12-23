@@ -1,0 +1,32 @@
+name: Monarch demo validation
+
+on:
+  push:
+    branches: ["feat/monarch-complete-redesign"]
+  pull_request:
+    branches: ["main", "demo/monarch-full-demo"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: monarch-demo-check-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm install
+      - name: Type-check
+        run: npx tsc --noEmit
+      - name: Build static website
+        run: npm run build

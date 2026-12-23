@@ -14,10 +14,11 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <main className="about-page">
-      <section className="about-hero" style={{ background: 'linear-gradient(100deg,rgba(233,238,242,.97),rgba(233,238,242,.82)),url(https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1800&q=88) center/cover', padding: '76px 0' }}>
+      <section className="monarch-page-hero" style={{backgroundImage:'url(/videos/about-architect-at-work.webp)'}}><div className="container"><div className="eyebrow" style={{color:'#c5d9e8'}}>ABOUT MONARCH · OUR APPROACH</div><h1 className="serif">Property decisions deserve clarity.<br/><em>Home dreams deserve care.</em></h1><p>Property exploration and custom home conversations, guided by clarity and considered next steps.</p></div></section>
+      <section style={{ background: 'var(--ivory)', padding: '56px 0' }}>
         <div className="container">
-          <div className="eyebrow">ABOUT MONARCH</div>
-          <h1 className="serif" style={{ color: 'var(--navy)', fontSize: 'clamp(42px, 6vw, 62px)', fontWeight: 500, maxWidth: 760, lineHeight: 1.12, margin: '14px 0' }}>Property decisions deserve clarity. Home dreams deserve care.</h1>
+          <div className="eyebrow">OUR STORY</div>
+          <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 'clamp(42px, 6vw, 62px)', fontWeight: 500, maxWidth: 760, lineHeight: 1.12, margin: '14px 0' }}>A considered way to find your place and shape what comes next.</h2>
           <p className="muted" style={{ maxWidth: 650, lineHeight: 1.9 }}>Monarch Marketing brings property exploration and custom home construction conversations together, helping people take a more considered next step.</p>
         </div>
       </section>

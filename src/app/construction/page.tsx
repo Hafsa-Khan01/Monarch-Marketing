@@ -17,9 +17,9 @@ const stages = [
 export default function Construction() {
   return (
     <main className="construction-page">
-      <section style={{ minHeight: 490, display: 'flex', alignItems: 'center', color: '#fff', background: 'linear-gradient(90deg,rgba(20,35,50,.88),rgba(20,35,50,.3)),url(https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=2000&q=90) center/cover' }}>
+      <section style={{ minHeight: 490, display: 'flex', alignItems: 'center', color: '#fff', background: 'linear-gradient(90deg,rgba(20,35,50,.88),rgba(20,35,50,.3)),url(/videos/construction-building-progress.webp) center/cover' }}>
         <div className="container" style={{ paddingTop: 90, paddingBottom: 90 }}>
-          <div className="eyebrow" style={{ color: '#C7D9E7' }}>CUSTOM HOME CONSTRUCTION</div>
+          <div className="eyebrow" style={{ color: '#c5d9e8' }}>CUSTOM HOME CONSTRUCTION</div>
           <h1 className="serif" style={{ fontSize: 'clamp(42px,6vw,68px)', fontWeight: 500, lineHeight: 1.08, maxWidth: 760, margin: '18px 0' }}>A home shaped<br /><em>around your life.</em></h1>
           <p style={{ color: '#edf0f2', lineHeight: 1.85, maxWidth: 590, fontSize: 15 }}>Every home begins with a conversation. Bring your plot, your ideas and your priorities — and start shaping a clear direction for what comes next.</p>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 22 }}>
@@ -49,7 +49,7 @@ export default function Construction() {
 
       <section className="section" style={{ background: '#fff' }}>
         <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(270px,1fr))', gap: 42, alignItems: 'center' }}>
-          <div style={{ minHeight: 360, background: 'url(https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&q=85) center/cover' }} />
+          <div style={{ minHeight: 360, background: 'url(/videos/about-architect-at-work.webp) center/cover' }} />
           <div>
             <div className="eyebrow">MAKE YOUR IDEAS VISIBLE</div>
             <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 38, fontWeight: 500, lineHeight: 1.2 }}>Start with the home you imagine.</h2>
@@ -61,7 +61,7 @@ export default function Construction() {
 
       <section style={{ background: 'var(--navy)', color: '#fff', padding: '66px 0' }}>
         <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 28, flexWrap: 'wrap' }}>
-          <div><div className="eyebrow" style={{ color: '#C7D9E7' }}>YOUR PLOT. YOUR PRIORITIES. YOUR HOME.</div><h2 className="serif" style={{ fontSize: 34, fontWeight: 500, margin: '12px 0 0' }}>Let's talk about what you're planning.</h2></div>
+          <div><div className="eyebrow" style={{ color: '#e4d4b0' }}>YOUR PLOT. YOUR PRIORITIES. YOUR HOME.</div><h2 className="serif" style={{ fontSize: 34, fontWeight: 500, margin: '12px 0 0' }}>Let's talk about what you're planning.</h2></div>
           <Link href="/contact" className="btn home-light-btn">Start a conversation <span>↗</span></Link>
         </div>
       </section>

@@ -1,0 +1,3 @@
+/* Keep the floating Inquire Now action on the right side on every screen. */
+.monarch-cta-trigger{left:auto!important;right:24px!important}
+@media(max-width:640px){.monarch-cta-trigger{left:auto!important;right:16px!important}}
