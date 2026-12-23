@@ -11,7 +11,7 @@ export type JournalPost = {
   image: string;
   imageAlt: string;
   readTime: string;
-  publishedAt: string;
+  publishedAt?: string;
   author: string;
   featured?: boolean;
   sections: JournalSection[];
@@ -27,9 +27,7 @@ export const journalPosts: JournalPost[] = [
     image: 'photo-1600607687920-4e2a09cf159d',
     imageAlt: 'Contemporary residence framed by a landscaped garden',
     readTime: '7 min read',
-    publishedAt: '19 December 2026',
     author: 'Monarch Editorial Team',
-    featured: true,
     sections: [
       { heading: 'Start with a clear buying brief', paragraphs: [
         'Buying property is a major financial decision. Whether you are considering a residential plot, a completed home or an investment opportunity in Islamabad, careful research before making a commitment can help you avoid costly surprises.',
@@ -81,8 +79,8 @@ export const journalPosts: JournalPost[] = [
     image: 'photo-1600607687939-ce8a6c25118c',
     imageAlt: 'Contemporary residential architecture with a landscaped approach',
     readTime: '5 min read',
-    publishedAt: '19 December 2026',
     author: 'Monarch Editorial Team',
+    featured: true,
     sections: [
       { heading: 'A relationship-led approach to property', paragraphs: [
         'In Islamabad’s evolving real estate landscape, trust is built through clear communication, informed guidance and consistent follow-through. Monarch Marketing and Builders works across real estate consultancy and building services, supporting clients as they explore property opportunities and plan their next steps.',
@@ -111,7 +109,6 @@ export const journalPosts: JournalPost[] = [
     image: 'photo-1600585154340-be6161a56a0c',
     imageAlt: 'Modern home with considered exterior detailing and landscaped surroundings',
     readTime: '5 min read',
-    publishedAt: '19 December 2026',
     author: 'Monarch Editorial Team',
     sections: [
       { heading: 'Quality begins before construction', paragraphs: [
@@ -145,7 +142,6 @@ export const journalPosts: JournalPost[] = [
     image: 'photo-1600210492486-724fe5c67fb0',
     imageAlt: 'Refined contemporary living room with layered lighting and premium finishes',
     readTime: '5 min read',
-    publishedAt: '19 December 2026',
     author: 'Monarch Editorial Team',
     sections: [
       { heading: 'Designing beyond the first impression', paragraphs: [
