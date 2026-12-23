@@ -14,7 +14,7 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <main className="about-page">
-      <section className="monarch-page-hero" style={{backgroundImage:'url(/videos/about-architect-at-work.webp)'}}><div className="container"><div className="eyebrow" style={{color:'#c5d9e8'}}>ABOUT MONARCH · OUR APPROACH</div><h1 className="serif">Property decisions deserve clarity.<br/><em>Home dreams deserve care.</em></h1><p>Property exploration and custom home conversations, guided by clarity and considered next steps.</p></div></section>
+      <section className="monarch-page-hero" style={{backgroundImage:'url(/Monarch-Marketing/videos/about-architect-at-work.webp)'}}><div className="container"><div className="eyebrow" style={{color:'#c5d9e8'}}>ABOUT MONARCH · OUR APPROACH</div><h1 className="serif">Property decisions deserve clarity.<br/><em>Home dreams deserve care.</em></h1><p>Property exploration and custom home conversations, guided by clarity and considered next steps.</p></div></section>
       <section style={{ background: 'var(--ivory)', padding: '56px 0' }}>
         <div className="container">
           <div className="eyebrow">OUR STORY</div>
