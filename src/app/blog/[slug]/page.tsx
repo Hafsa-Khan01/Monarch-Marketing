@@ -33,7 +33,7 @@ export default async function BlogArticle({ params }: { params: Promise<{ slug: 
           <div className="journal-category">{post.category}</div>
           <h1 className="serif">{post.title}</h1>
           <p className="article-deck">{post.excerpt}</p>
-          <div className="article-byline"><span>By <strong>{post.author}</strong></span><i /><span>{post.publishedAt}</span><i /><span>{post.readTime}</span></div>
+          <div className="article-byline"><span>By <strong>{post.author}</strong></span>{post.publishedAt ? <><i /><span>{post.publishedAt}</span></> : null}<i /><span>{post.readTime}</span></div>
         </div>
       </header>
 
