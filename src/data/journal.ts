@@ -73,7 +73,7 @@ export const journalPosts: JournalPost[] = [
   },
   {
     slug: 'building-trust-across-islamabad',
-    category: 'COMPANY & MILESTONES',
+    category: 'PROPERTY & CLIENT GUIDANCE',
     title: 'Building Trust Across Islamabad: A More Considered Property Experience',
     excerpt: 'A practical look at clear communication, informed property decisions and the questions worth asking before you move forward.',
     image: 'photo-1600607687939-ce8a6c25118c',
@@ -83,7 +83,7 @@ export const journalPosts: JournalPost[] = [
     featured: true,
     sections: [
       { heading: 'A relationship-led approach to property', paragraphs: [
-        'In Islamabad’s evolving real estate landscape, trust is built through clear communication, informed guidance and consistent follow-through. Monarch Marketing and Builders works across real estate consultancy and building services, supporting clients as they explore property opportunities and plan their next steps.',
+        'In Islamabad’s evolving real estate landscape, trust is built through clear communication, informed guidance and consistent follow-through. Monarch Marketing works across property services and building services, supporting clients as they explore property opportunities and plan their next steps.',
         'For buyers and families, a property decision is rarely just a transaction. It involves practical questions about location, documentation, budget and the way a space will support everyday life. A considered advisory process gives those questions the attention they deserve.'
       ]},
       { heading: 'Start with the client’s priorities', paragraphs: [
@@ -91,8 +91,8 @@ export const journalPosts: JournalPost[] = [
         'Location, documentation, budget and intended use should be discussed clearly. A useful conversation makes room for questions and avoids treating every property decision as if it were the same.'
       ]},
       { heading: 'Beyond consultancy: construction activity', paragraphs: [
-        'Alongside its real estate work, Construction brings together planning, drawings, material decisions, site coordination and progress communication. Clients should understand the agreed scope, who is responsible for each stage and how changes will be discussed.',
-        'Construction involves many connected decisions, from the interpretation of drawings and selection of materials to site supervision and progress communication. Keeping these elements coordinated helps clients understand how a project is progressing and what decisions may be needed at each stage.'
+        'Construction projects bring together planning, drawings, material decisions, site coordination and progress communication. Clients should understand the agreed scope, who is responsible for each stage and how changes will be discussed.',
+        'Clear communication about these decisions helps clients understand how a project is progressing and what input may be needed at each stage.'
       ]},
       { heading: 'One connected property experience', paragraphs: [
         'By bringing property marketing and hands-on building services together, Monarch aims to offer clients a connected experience—from exploring an opportunity to discussing the practicalities of creating a home.',
@@ -105,7 +105,7 @@ export const journalPosts: JournalPost[] = [
     slug: 'excellence-in-every-brick',
     category: 'CONSTRUCTION',
     title: 'Excellence in Every Brick: Planning a Construction Project with Clarity',
-    excerpt: 'A practical look at project scope, material specifications, site coordination and realistic construction schedules.'
+    excerpt: 'A practical look at project scope, material specifications, site coordination and realistic construction schedules.',
     image: 'photo-1600585154340-be6161a56a0c',
     imageAlt: 'Modern home with considered exterior detailing and landscaped surroundings',
     readTime: '5 min read',
@@ -124,8 +124,7 @@ export const journalPosts: JournalPost[] = [
         'The right specification depends on the design, intended use and applicable technical requirements. Clients can ask for material specifications, samples where relevant and a clear process for reviewing substitutions before materials are installed.'
       ]},
       { heading: 'A realistic and disciplined schedule', paragraphs: [
-        'A project schedule is more than a target completion date. It should account for work stages, dependencies, material availability, inspections and decisions that require client input.',
-        'A realistic schedule should account for work stages, dependencies, material availability, inspections and decisions that require client input. Regular updates and clear responsibility for site coordination help keep expectations aligned as work progresses.'
+        'A project schedule is more than a target completion date. It should account for work stages, dependencies, material availability, inspections and decisions that require client input. Regular updates and clear responsibility for site coordination help keep expectations aligned as work progresses.'
       ]},
       { heading: 'A clearer route from blueprint to handover', paragraphs: [
         'Before appointing a construction team, discuss the scope of work, drawings, specifications, payment milestones, change-control process and handover requirements in writing. These details make it easier for everyone to understand what has been agreed.',
