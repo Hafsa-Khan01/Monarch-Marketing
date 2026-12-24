@@ -69,10 +69,10 @@ Deno.serve(async (request) => {
 
   try {
     const client = new InferenceClient(hfToken);
-    const output = await client.imageToImage({
-      model: "black-forest-labs/FLUX.1-Kontext-dev",
+    const output = await client.imageTextToImage({
+      model: "black-forest-labs/FLUX.2-dev",
       inputs: new Blob([bytes], { type: match[1] }),
-      parameters: { prompt },
+      prompt,
     });
     const outputBytes = new Uint8Array(await output.arrayBuffer());
     let binary = "";
