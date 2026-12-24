@@ -166,4 +166,49 @@ export const journalPosts: JournalPost[] = [
     ],
     focus: 'Clear design brief · Agreed specifications · Documented scope · Coordinated delivery milestones'
   }
+
+  {
+    slug: 'monarch-villas-easy-installment-plan',
+    category: 'NEW HOMES & VILLAS',
+    title: 'Monarch Villas: A New Home, with an Easier Way to Pay',
+    excerpt: 'Explore the Monarch Villas offer: three home categories, a 30% booking down payment and a proposed 18-month monthly instalment plan for eligible villas.',
+    image: 'photo-1600607687920-4e2a09cf159d',
+    imageAlt: 'Contemporary family villa with a landscaped garden and welcoming entrance',
+    gallery: [
+      { image: 'photo-1600585154340-be6161a56a0c', alt: 'Modern villa exterior with a warm, contemporary architectural finish', caption: 'A considered exterior and welcoming sense of arrival.' },
+      { image: 'photo-1600210492486-724fe5c67fb0', alt: 'Bright contemporary living room with comfortable family seating', caption: 'Spaces designed around everyday family living.' },
+      { image: 'photo-1600607687939-ce8a6c25118c', alt: 'Elegant residential home with landscaped approach and large windows', caption: 'Explore the look, layout and finish in person.' }
+    ],
+    readTime: '5 min read',
+    author: 'Monarch Editorial Team',
+    featured: true,
+    sections: [
+      { heading: 'A more considered route to owning a home', paragraphs: [
+        'A home is more than a purchase. It is where everyday routines take shape, families spend time together and new memories begin. For many buyers, however, arranging the full purchase amount at once can make the next step feel difficult.',
+        'Monarch Villas, presented by Monarch Marketing and Monarch Builders, introduces an instalment-based option for buyers considering a newly constructed home. The aim is to make the payment journey more manageable while giving families an opportunity to explore the home before making a decision.'
+      ]},
+      { heading: 'How the proposed payment plan works', paragraphs: [
+        'Under the offer shared by Monarch, buyers can reserve an eligible villa with a 30% down payment, with the remaining amount payable in monthly instalments over 18 months.',
+        'The exact villa price, instalment amount, payment dates, booking conditions and any applicable charges should be confirmed in a written payment schedule before booking. Availability and possession arrangements may vary by villa and project.'
+      ]},
+      { heading: 'Choose the villa category that suits your priorities', paragraphs: [
+        'Category A — Premium Corner Villas: Full corner villas with a more premium specification. Monarch describes these homes as properly constructed and furnished for buyers looking for its highest offered living experience. Confirm the included furnishings, finishes, plot details and specifications for the particular unit.',
+        'Category B — Standard Villas: The same overall villa concept on regular plots, with a comparatively simpler specification. The indicative difference shared by Monarch is around PKR 2–3 million below Category A; the final price difference depends on the specific unit and written quotation.',
+        'Category C — Classic Villas: Quality-built villas on regular plots, positioned as a practical option for families who value a straightforward home and solid construction. Ask the team for the full specification and inclusions before comparing categories.'
+      ]},
+      { heading: 'See the home before you decide', paragraphs: [
+        'Photographs can help you picture a home, but walking through the actual space gives you a much clearer sense of its layout and finish. Monarch says model villas are available to visit, allowing prospective buyers to explore the rooms, look closely at the workmanship and understand how the space may suit their family.',
+        'Arrange a visit with the team and confirm which model villa and category are currently available to view. If a particular unit is described as ready to move in after the down payment, ask for its exact possession conditions and timing in writing.'
+      ]},
+      { heading: 'Questions worth asking before booking', paragraphs: [
+        'Before paying a booking amount, request the complete price and instalment schedule, the villa’s plot and location details, construction and furnishing specifications, the possession or handover conditions, and a copy of the booking agreement.',
+        'Also confirm whether taxes, utility connections, transfer or documentation charges, maintenance costs or other fees apply. Review the documents carefully and seek independent legal or financial advice where needed. Do not rely on verbal assurances where a written term can be provided.'
+      ]},
+      { heading: 'Take the next step with Monarch', paragraphs: [
+        'If you are considering a newly constructed home, speak with Monarch Marketing and Monarch Builders to learn which villa categories and units are currently available, arrange a model-villa visit and receive the latest written payment details.',
+        'Visit monarchmarketing.pk or contact the Monarch team to discuss your requirements and book a visit. A clear conversation and a proper review of the terms can help you decide whether a Monarch Villa is the right next step for your family.'
+      ]}
+    ],
+    focus: '30% proposed down payment · 18-month instalment plan · Three villa categories · Model-villa visits · Confirm every price and condition in writing'
+  },
 ];
