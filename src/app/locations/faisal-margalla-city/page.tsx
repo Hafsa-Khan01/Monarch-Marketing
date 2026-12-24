@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import AreaPropertyListings from '@/components/AreaPropertyListings';
 
 export const metadata = {
   title: 'Faisal Margalla City | Monarch Marketing',
@@ -25,6 +26,7 @@ export default function FaisalMargallaCityPage() {
           <Link href="/contact" className="btn btn-primary">Discuss Faisal Margalla City <span>↗</span></Link>
         </div>
       </section>
+      <AreaPropertyListings areaGroup="faisal-margalla-city" />
     </main>
   );
 }

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import AreaPropertyListings from '@/components/AreaPropertyListings';
 
 export const metadata = {
   title: 'Multi Gardens | Monarch Marketing',
@@ -56,6 +57,7 @@ export default function LocationPage() {
           </div>
         </div>
       </section>
+      <AreaPropertyListings areaGroup="multi-gardens" />
     </main>
   );
 }
