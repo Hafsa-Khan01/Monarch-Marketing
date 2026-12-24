@@ -81,7 +81,6 @@ export const journalPosts: JournalPost[] = [
     imageAlt: 'Contemporary residential architecture with a landscaped approach',
     readTime: '5 min read',
     author: 'Monarch Editorial Team',
-    featured: true,
     sections: [
       { heading: 'A relationship-led approach to property', paragraphs: [
         'In Islamabad’s evolving real estate landscape, trust is built through clear communication, informed guidance and consistent follow-through. Monarch Marketing works across property services and building services, supporting clients as they explore property opportunities and plan their next steps.',
