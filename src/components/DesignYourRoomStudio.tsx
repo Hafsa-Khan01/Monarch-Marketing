@@ -54,6 +54,27 @@ export default function DesignYourRoomStudio() {
   }, []);
 
   useEffect(() => {
+    let active = true;
+    const loadAccountDesigns = async () => {
+      const supabase = getSupabase();
+      if (!supabase) return;
+      const { data: auth } = await supabase.auth.getUser();
+      if (!auth.user) return;
+      const { data, error } = await supabase.from("home_designs").select("id,name,design,updated_at").eq("user_id", auth.user.id).order("updated_at", { ascending: false }).limit(50);
+      if (!active || error || !data) return;
+      const remote = data.map((row) => ({ ...(row.design as SavedRoomDesign), id: row.id, name: row.name, savedAt: row.updated_at }));
+      setSaved((current) => {
+        const merged = [...remote, ...current.filter((local) => !remote.some((item) => item.id === local.id))].slice(0, 50);
+        try { localStorage.setItem("monarch-room-studio-v1", JSON.stringify(merged)); } catch { /* browser storage may be unavailable */ }
+        return merged;
+      });
+    };
+    void loadAccountDesigns();
+    window.addEventListener("monarch-auth-changed", loadAccountDesigns);
+    return () => { active = false; window.removeEventListener("monarch-auth-changed", loadAccountDesigns); };
+  }, []);
+
+  useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     let renderer: THREE.WebGLRenderer;
