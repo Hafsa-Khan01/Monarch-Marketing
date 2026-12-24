@@ -57,6 +57,7 @@ export default function LocationPage() {
           </div>
         </div>
       </section>
+      <AreaPropertyListings areaGroup="faisal-hills" />
     </main>
   );
 }
