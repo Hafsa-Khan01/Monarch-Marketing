@@ -29,12 +29,12 @@ export default function DesignPage() {
   return (
     <main className="interiors-page" style={{ background: '#f5f3ee' }}>
       <section style={{ minHeight: 'min(720px, 76vh)', position: 'relative', display: 'flex', alignItems: 'center', color: '#fff', backgroundImage: 'linear-gradient(90deg,rgba(17,31,44,.82),rgba(17,31,44,.48) 62%,rgba(17,31,44,.18)),url(/Monarch-Marketing/videos/interiors-luxury-living-room.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
-        <div className="container" style={{ width: '100%', paddingTop: 130, paddingBottom: 92, position: 'relative', zIndex: 1 }}>
-          <div style={{ maxWidth: 760 }}>
+        <div className="container" style={{ width: '100%', paddingTop: 130, paddingBottom: 92, position: 'relative', zIndex: 1, textAlign: 'center' }}>
+          <div style={{ maxWidth: 760, margin: '0 auto' }}>
             <div className="eyebrow" style={{ color: '#e5d8bd' }}>MONARCH INTERIORS · ISLAMABAD</div>
             <h1 className="serif" style={{ fontSize: 'clamp(42px,6vw,72px)', fontWeight: 500, lineHeight: 1.08, letterSpacing: '-.035em', margin: '20px 0' }}>Spaces that feel<br /><em style={{ color: '#e5d8bd', fontStyle: 'normal' }}>like your own.</em></h1>
-            <p style={{ maxWidth: 570, color: 'rgba(255,255,255,.91)', fontSize: 15, lineHeight: 1.9 }}>Interior design for the way you live — from a single room refresh to a considered look across your whole home.</p>
-            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 28 }}>
+            <p style={{ maxWidth: 570, margin: '0 auto', color: 'rgba(255,255,255,.91)', fontSize: 15, lineHeight: 1.9 }}>Interior design for the way you live — from a single room refresh to a considered look across your whole home.</p>
+            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center', marginTop: 28 }}>
               <a href="#interior-consultation" className="btn" style={{ color: '#26394f', background: '#fff', borderColor: '#fff' }}>Discuss your space ↓</a>
               <a href="#room-design" className="btn" style={{ color: '#fff', borderColor: 'rgba(255,255,255,.75)' }}>Explore room designs</a>
             </div>
