@@ -44,6 +44,9 @@ export default function DesignYourRoomStudio() {
   const [showPlants, setShowPlants] = useState(true);
   const [showRug, setShowRug] = useState(true);
   const [showCeiling, setShowCeiling] = useState(false);
+  const [renderBusy, setRenderBusy] = useState(false);
+  const [renderResult, setRenderResult] = useState("");
+  const [renderMessage, setRenderMessage] = useState("");
 
   const design = useMemo(() => ({ space, style, wall, floor, furniture, lighting, accent, material, roomWidth, roomDepth, showPlants, showRug, showCeiling }), [space, style, wall, floor, furniture, lighting, accent, material, roomWidth, roomDepth, showPlants, showRug, showCeiling]);
 
@@ -80,7 +83,7 @@ export default function DesignYourRoomStudio() {
     if (!canvas) return;
     let renderer: THREE.WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
     } catch {
       setNotice("Your browser could not start the 3D preview. Try a modern browser with WebGL enabled.");
       return;
@@ -256,6 +259,32 @@ export default function DesignYourRoomStudio() {
     };
   }, [space, wall, floor, style, furniture, lighting, accent, material, roomWidth, roomDepth, showPlants, showRug, showCeiling]);
 
+  async function renderStudioConcept() {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    setRenderBusy(true);
+    setRenderMessage("");
+    setRenderResult("");
+    try {
+      const supabase = getSupabase();
+      if (!supabase) throw new Error("The secure rendering service is not connected yet.");
+      const { data: sessionData } = await supabase.auth.getSession();
+      if (!sessionData.session) throw new Error("Please sign in to create a rendered concept.");
+      const image = canvas.toDataURL("image/png");
+      const { data, error } = await supabase.functions.invoke("renderthink-render", {
+        body: { image, room: space, style, brief: "Use the selected studio palette, room dimensions and furniture direction shown in this 3D concept." },
+      });
+      if (error) throw error;
+      if (!data?.image) throw new Error(data?.error || "The rendering service did not return an image.");
+      setRenderResult(data.image);
+      setRenderMessage(data.testMode ? "Free test mode is connected. This is a sample preview; paid photorealistic rendering remains disabled." : "Rendered concept is ready.");
+    } catch (error) {
+      setRenderMessage(error instanceof Error ? error.message : "Could not render this concept. Please try again.");
+    } finally {
+      setRenderBusy(false);
+    }
+  }
+
   async function saveDesign() {
     setSaving(true);
     setNotice("");
@@ -328,6 +357,15 @@ export default function DesignYourRoomStudio() {
                 <span style={{ fontSize: 10, opacity: .8 }}>Drag to rotate · Scroll to zoom</span>
               </div>
               <canvas ref={canvasRef} aria-label={`Interactive 3D concept preview of a ${space.toLowerCase()}`} style={{ display: "block", width: "100%", height: 440, touchAction: "pan-y" }} />
+            </div>
+            <div style={{ background: "#fff", border: "1px solid #e4dfd6", borderTop: 0, padding: 16 }}>
+              <button type="button" disabled={renderBusy} onClick={renderStudioConcept} className="btn" style={{ background: "#26394f", color: "#fff", borderColor: "#26394f", opacity: renderBusy ? .6 : 1, cursor: renderBusy ? "wait" : "pointer" }}>{renderBusy ? "Preparing free test render…" : "Generate photorealistic render · Free test"}</button>
+              <p className="muted" style={{ fontSize: 10, lineHeight: 1.6, margin: "9px 0 0" }}>Sends a snapshot of this 3D concept to RenderThink. Free test mode returns a sample image; paid rendering stays disabled until approved.</p>
+              {renderMessage && <p role="status" style={{ color: renderResult ? "#526b58" : "#765b39", fontSize: 11, lineHeight: 1.7 }}>{renderMessage}</p>}
+              {renderResult && <div style={{ marginTop: 12 }}>
+                <img src={renderResult} alt="RenderThink test rendering of your room concept" style={{ width: "100%", display: "block", background: "#eee" }} />
+                <a href={renderResult} target="_blank" rel="noreferrer" style={{ display: "inline-block", marginTop: 8, color: "#526b83", fontSize: 11, textDecoration: "underline" }}>Open rendered preview</a>
+              </div>}
             </div>
             <div style={{ background: "#fff", border: "1px solid #e4dfd6", borderTop: 0, padding: 18 }}>
               <label htmlFor="monarch-design-name" style={{ display: "block", color: "var(--navy)", fontSize: 11, marginBottom: 7 }}>Name your design</label>
