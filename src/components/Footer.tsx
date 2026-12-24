@@ -2,7 +2,7 @@ import Link from 'next/link';
 import CustomerAccount from '@/components/CustomerAccount';
 
 const groups = [
-  { title:'Property', links:[['Property Sales','/properties'],['Rentals','/rentals'],['Areas','/locations']] },
+  { title:'Property', links:[['Property Sales','/properties'],['Rentals','/rentals'],['Areas','/locations'],['Villas','/villas']] },
   { title:'Home services', links:[['Construction','/construction'],['Interior design','/design'],['Imagine your home','/imagine']] },
   { title:'Discover Monarch', links:[['About','/about'],['Journal / Blogs','/blog'],['Contact','/contact'],['Privacy notice','/privacy']] },
 ];
