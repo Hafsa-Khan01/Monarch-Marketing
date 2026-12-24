@@ -9,6 +9,8 @@ const corsHeaders = {
 
 const allowedRooms = new Set(["Living room", "Bedroom", "Kitchen", "Bathroom", "Dining room", "Garden", "Porch", "Terrace"]);
 const allowedStyles = new Set(["Warm minimal", "Modern luxury", "Contemporary", "Classic", "Scandinavian", "Natural earthy"]);
+const recentRequests = new Map<string, number>();
+const MIN_REQUEST_INTERVAL_MS = 30_000;
 
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -37,6 +39,11 @@ Deno.serve(async (request) => {
   const accessToken = authorization.slice("Bearer ".length);
   const { data: auth, error: authError } = await supabase.auth.getUser(accessToken);
   if (authError || !auth.user) return json({ error: "Your session could not be verified. Please sign in again." }, 401);
+
+  const now = Date.now();
+  const lastRequest = recentRequests.get(auth.user.id) ?? 0;
+  if (now - lastRequest < MIN_REQUEST_INTERVAL_MS) return json({ error: "Please wait 30 seconds before generating another concept." }, 429);
+  recentRequests.set(auth.user.id, now);
 
   let payload: { image?: string; room?: string; style?: string; brief?: string };
   try {
