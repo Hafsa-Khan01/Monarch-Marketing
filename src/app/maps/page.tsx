@@ -8,19 +8,13 @@ const views = [
   { name: 'Faisal Hills', bounds: '72.84%2C33.70%2C72.94%2C33.78', note: 'A closer, approximate map view of the Faisal Hills area.' },
   { name: 'Multi Gardens (B-17)', bounds: '72.88%2C33.63%2C72.99%2C33.72', note: 'A closer, approximate map view of Multi Gardens, including B-17.' },
   { name: 'Faisal Margalla City', bounds: '72.94%2C33.65%2C73.05%2C33.75', note: 'A closer, approximate map view of Faisal Margalla City.' },
-  { name: 'Shared location pin', bounds: '72.78%2C33.68%2C72.83%2C33.73', note: 'A location pin added from coordinates shared with Monarch Marketing. The specific area or property name has not yet been confirmed.' },
 ];
-
-const sharedPin = { latitude: 33.7017503, longitude: 72.8031296 };
 
 export default function MapsPage() {
   const [selected, setSelected] = useState(0);
   const view = views[selected];
-  const marker = selected === 4 ? '&marker=' + sharedPin.latitude + '%2C' + sharedPin.longitude : '';
-  const mapUrl = 'https://www.openstreetmap.org/export/embed.html?bbox=' + view.bounds + '&layer=mapnik' + marker;
-  const largerMapUrl = selected === 4
-    ? 'https://www.openstreetmap.org/?mlat=' + sharedPin.latitude + '&mlon=' + sharedPin.longitude + '#map=16/' + sharedPin.latitude + '/' + sharedPin.longitude
-    : 'https://www.openstreetmap.org/?#map=12/' + (selected === 1 ? '33.74/72.89' : selected === 2 ? '33.675/72.935' : selected === 3 ? '33.70/72.995' : '33.65/72.99');
+  const mapUrl = 'https://www.openstreetmap.org/export/embed.html?bbox=' + view.bounds + '&layer=mapnik';
+  const largerMapUrl = 'https://www.openstreetmap.org/?#map=12/' + (selected === 1 ? '33.74/72.89' : selected === 2 ? '33.675/72.935' : selected === 3 ? '33.70/72.995' : '33.65/72.99');
 
   const areas = [
     ['Faisal Hills', '/locations/faisal-hills', 'Explore the Faisal Hills area guide.'],
@@ -64,7 +58,7 @@ export default function MapsPage() {
             <iframe key={selected} title={'OpenStreetMap: ' + view.name} src={mapUrl} style={{ display: 'block', width: '100%', height: 'clamp(500px, 74vh, 880px)', minHeight: 500, border: 0 }} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
             <div style={{ padding: '14px 20px 16px', background: '#fff' }}>
               <p style={{ color: '#65727e', fontSize: 11, lineHeight: 1.7, margin: '0 auto', textAlign: 'center', maxWidth: 900 }}>
-                {selected === 4 ? 'Coordinates: 33.7017503, 72.8031296. The specific area or property name has not yet been confirmed.' : 'Map views are indicative only; they do not show verified property pins or confirm boundaries, access, availability or approvals.'}
+                {'Map views are indicative only; they do not show verified property pins or confirm boundaries, access, availability or approvals.'}
                 {' '}© OpenStreetMap contributors.
               </p>
             </div>
