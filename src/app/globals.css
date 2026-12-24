@@ -1266,3 +1266,23 @@ main img{
   .article-photo-gallery{grid-template-columns:1fr;gap:18px;margin-top:18px;margin-bottom:34px}
   .article-photo-gallery img{aspect-ratio:16/10}
 }
+
+
+/* Contact page enquiry and meeting request forms */
+.contact-request-panel{background:#fff;border:1px solid #e7e3dc;padding:clamp(22px,3.5vw,34px);box-shadow:0 18px 50px rgba(38,57,79,.06)}
+.contact-request-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #e8e5df;margin-bottom:20px}
+.contact-request-tabs button{border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);padding:14px 8px;font-size:11px;font-weight:700;letter-spacing:.04em;cursor:pointer}
+.contact-request-tabs button.active{border-bottom-color:var(--gold);color:var(--navy)}
+.contact-request-intro{font-size:12px;line-height:1.8;margin:0 0 22px}
+.contact-request-form{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.contact-request-form label{display:grid;gap:7px;color:var(--navy);font-size:11px;font-weight:700}
+.contact-request-form label span{color:var(--muted);font-weight:400}
+.contact-request-form input,.contact-request-form select,.contact-request-form textarea{width:100%;min-width:0;border:1px solid #d9dce0;background:#fff;color:var(--ink);padding:12px 13px;font-size:12px;border-radius:0}
+.contact-request-form input:focus,.contact-request-form select:focus,.contact-request-form textarea:focus{outline:2px solid #3f6380;outline-offset:1px}
+.contact-request-form>label:nth-child(1),.contact-request-form>label:nth-child(2),.contact-request-form>label:nth-child(3),.contact-request-form>label:nth-child(4),.contact-request-form>label:nth-child(5),.contact-request-form>label:nth-child(6),.contact-request-form>.contact-request-two-col,.contact-request-form>.btn{grid-column:1/-1}
+.contact-request-two-col{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.contact-request-form>.btn{width:100%;margin-top:4px}
+.contact-request-status{padding:13px;background:#eef3f5;color:var(--navy);font-size:12px;line-height:1.7}
+.contact-request-footnote{font-size:10px;line-height:1.8;color:var(--muted);margin:16px 0 0}
+.contact-request-footnote a{text-decoration:underline;color:var(--navy)}
+@media(max-width:640px){.contact-request-form,.contact-request-two-col{grid-template-columns:1fr}.contact-request-form>label,.contact-request-form>.contact-request-two-col,.contact-request-form>.btn{grid-column:1}.contact-request-panel{padding:20px}.contact-request-tabs button{font-size:10px}}
