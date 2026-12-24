@@ -36,8 +36,8 @@ Deno.serve(async (request) => {
 
   let payload: { image?: string; room?: string; style?: string; brief?: string };
   try { payload = await request.json(); } catch { return json({ error: "Invalid request body." }, 400); }
-  if (!payload.image || typeof payload.image !== "string" || payload.image.length > 11_500_000) {
-    return json({ error: "Please provide a JPG, PNG or WebP image smaller than 8 MB." }, 413);
+  if (!payload.image || typeof payload.image !== "string" || payload.image.length > 5_700_000) {
+    return json({ error: "Please provide a JPG, PNG or WebP image smaller than 4 MB." }, 413);
   }
   if (!payload.room || !allowedRooms.has(payload.room) || !payload.style || !allowedStyles.has(payload.style)) {
     return json({ error: "Choose a supported room type and design style." }, 400);
@@ -46,7 +46,7 @@ Deno.serve(async (request) => {
   const match = payload.image.match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/);
   if (!match) return json({ error: "The image must be JPG, PNG or WebP." }, 400);
   const bytes = Uint8Array.from(atob(match[2]), (character) => character.charCodeAt(0));
-  if (bytes.byteLength > 8 * 1024 * 1024) return json({ error: "Please use an image smaller than 8 MB." }, 413);
+  if (bytes.byteLength > 4 * 1024 * 1024) return json({ error: "Please use an image smaller than 8 MB." }, 413);
 
   const file = new File([bytes], "monarch-room-concept." + (match[1] === "image/jpeg" ? "jpg" : match[1].split("/")[1]), { type: match[1] });
   const form = new FormData();
