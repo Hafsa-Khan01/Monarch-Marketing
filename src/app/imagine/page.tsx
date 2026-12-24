@@ -194,7 +194,6 @@ export default function Imagine() {
           <div className="eyebrow">MONARCH DESIGN STUDIO</div>
           <h1 className="serif">Imagine the home<br /><em>you've always pictured.</em></h1>
           <p>From the first idea to the finishing details, bring your dream home into focus. Choose your style, shape your spaces and start creating a place that feels like yours.</p>
-          <a className="btn imagine-hero-cta" href="#home-design-studio">Start designing your home <span aria-hidden="true">→</span></a>
         </div>
         <div className="imagine-hero-foot">YOUR VISION&nbsp;&nbsp; · &nbsp;&nbsp;YOUR SPACE&nbsp;&nbsp; · &nbsp;&nbsp;YOUR HOME</div>
       </section>
