@@ -123,6 +123,7 @@ export default function DesignYourRoomStudio() {
     }
 
     const addPlant = (x: number, z: number, scale = 1) => {
+      if (!showPlants) return;
       makeBox(group, woodMat, x, 0.25 * scale, z, 0.48 * scale, 0.5 * scale, 0.48 * scale);
       const leaves = new THREE.Mesh(new THREE.IcosahedronGeometry(0.48 * scale, 1), greenMat);
       leaves.position.set(x, 0.9 * scale, z);
