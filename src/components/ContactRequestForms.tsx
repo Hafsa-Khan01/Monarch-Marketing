@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import { getSupabase } from "@/lib/supabase";
 
 const phone = "923336656665";
@@ -115,7 +116,7 @@ export default function ContactRequestForms() {
           <>
             <label>Meeting type<select value={meetingType} onChange={e => setMeetingType(e.target.value)}><option>Online</option><option>In-person</option><option>Phone call</option></select></label>
             <div className="contact-request-two-col">
-              <label>Preferred date<input required type="date" min={new Date().toISOString().slice(0, 10)} value={date} onChange={e => setDate(e.target.value)} /></label>
+              <label>Preferred date<input required type="date" min={new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10)} value={date} onChange={e => setDate(e.target.value)} /></label>
               <label>Preferred time<select required value={time} onChange={e => setTime(e.target.value)}><option value="">Choose a time</option><option>10:00 AM – 12:00 PM</option><option>12:00 PM – 2:00 PM</option><option>2:00 PM – 4:00 PM</option><option>4:00 PM – 6:00 PM</option></select></label>
             </div>
             <label>Location / meeting area <span>(optional)</span><input maxLength={120} value={location} onChange={e => setLocation(e.target.value)} placeholder="e.g. Islamabad / Online" /></label>
@@ -125,7 +126,7 @@ export default function ContactRequestForms() {
         <button className="btn btn-primary" type="submit" disabled={submitting}>{submitting ? "Preparing…" : mode === "meeting" ? "Request a meeting ↗" : "Submit enquiry ↗"}</button>
       </form>
       {status && <p className="contact-request-status" role="status">{status}</p>}
-      <p className="contact-request-footnote">WhatsApp opens with your details pre-filled. Press Send there to contact Monarch. Meeting times are subject to confirmation. See our <a href="/privacy/">privacy notice</a>.</p>
+      <p className="contact-request-footnote">WhatsApp opens with your details pre-filled. Press Send there to contact Monarch. Meeting times are subject to confirmation. See our <Link href="/privacy/">privacy notice</Link>.</p>
     </div>
   );
 }
