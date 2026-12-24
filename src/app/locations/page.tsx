@@ -2,13 +2,13 @@ import Link from 'next/link';
 
 export const metadata = {
   title: 'Islamabad Property Locations | Monarch Marketing',
-  description: 'Explore property location guides for Faisal Hills, B-17 and Multi Gardens, with practical checks to make before choosing a property.',
+  description: 'Explore property location guides for Faisal Hills, Multi Gardens (including B-17) and Faisal Margalla City.',
 };
 
 const locations = [
   { name: 'Faisal Hills', line: 'Explore the community, block by block', image: 'photo-1511818966892-d7d671e672a2', href: '/locations/faisal-hills', copy: 'Understand the specific block, plot position, access routes and surrounding development. Look at the individual property and its documents rather than relying on the society name alone.', prompts: ['Confirm the exact block, street and plot number.', 'Check current access and development at the property.', 'Independently verify ownership and transfer documents.'] },
-  { name: 'B-17 Islamabad', line: 'Start with the sector and street', image: 'photo-1600047509807-ba8f99d2cdde', href: '/locations/b-17', copy: 'A useful search starts at street level. Compare the sector, plot dimensions, surroundings and present-day access before deciding whether a property meets your needs.', prompts: ['Confirm the sector, street and plot details.', 'Assess nearby facilities and access as they are today.', 'Verify title, ownership and transfer records.'] },
-  { name: 'Multi Gardens', line: 'Compare the details that matter day to day', image: 'photo-1500382017468-9049fed747ef', href: '/locations/multi-gardens', copy: 'Explore the exact block, plot orientation, surrounding development and everyday accessibility. Assess each property on its own information and documentation.', prompts: ['Confirm the block and plot orientation.', 'Check services and access at the exact location.', 'Identify the independent checks needed before purchase.'] },
+  { name: 'Multi Gardens', line: 'Including B-17', image: 'photo-1500382017468-9049fed747ef', href: '/locations/multi-gardens', copy: 'Explore Multi Gardens, including B-17, by comparing the exact sector or block, plot orientation, surrounding development and everyday accessibility. Assess each property on its own information and documentation.', prompts: ['Confirm the exact sector, block, street and plot details.', 'Check services and access at the exact location.', 'Identify the independent checks needed before purchase.'] },
+  { name: 'Faisal Margalla City', line: 'Explore the community and exact property', image: 'photo-1511818966892-d7d671e672a2', href: '/locations/faisal-margalla-city', copy: 'Use the location as a starting point, then verify the exact block, street, plot or unit, current access and documentation for the property you are considering.', prompts: ['Confirm the exact block, street and plot or unit.', 'Check current access and the immediate surroundings.', 'Independently verify ownership and relevant approvals.'] },
 ];
 
 const photo = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=88`;
