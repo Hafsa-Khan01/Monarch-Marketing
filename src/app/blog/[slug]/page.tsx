@@ -39,6 +39,17 @@ export default async function BlogArticle({ params }: { params: Promise<{ slug: 
 
       <div className="container article-hero-image"><img src={imageUrl(post.image)} alt={post.imageAlt} /></div>
 
+      {post.gallery?.length ? (
+        <section className="container article-photo-gallery" aria-label="Monarch Villas photo gallery">
+          {post.gallery.map((photo) => (
+            <figure key={photo.image}>
+              <img src={imageUrl(photo.image)} alt={photo.alt} loading="lazy" />
+              <figcaption>{photo.caption}</figcaption>
+            </figure>
+          ))}
+        </section>
+      ) : null}
+
       <div className="container article-layout">
         <aside className="article-aside">
           <div className="article-aside-label">IN THIS ARTICLE</div>
