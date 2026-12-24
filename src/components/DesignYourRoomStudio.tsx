@@ -178,11 +178,6 @@ export default function DesignYourRoomStudio() {
     }
 
     if (furniture === "Plants & seating" || outdoor) { addPlant(-2.5, 2.1, 0.85); addPlant(2.6, -2.1, 0.85); }
-    if (furniture === "Minimal") {
-      // Keep the architectural shell and remove the decorative objects for a clean concept.
-      group.children.filter((child) => child.position.y > 0.25 && child !== undefined).slice(4).forEach((child) => group.remove(child));
-    }
-
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({ color: outdoor ? "#dce5df" : "#e8e4dc", roughness: 1 }));
     ground.rotation.x = -Math.PI / 2;
     ground.position.y = -0.27;
@@ -244,6 +239,7 @@ export default function DesignYourRoomStudio() {
   function useDesignInEnquiry() {
     const summary = [`Interior studio design: ${designName || space}`, `Space: ${space}`, `Style: ${style}`, `Wall colour: ${wallColours.find((item) => item.value === wall)?.name ?? wall}`, `Floor: ${floorColours.find((item) => item.value === floor)?.name ?? floor}`, `Furniture: ${furniture}`].join("\n");
     try { sessionStorage.setItem("monarch-interior-design-enquiry", summary); } catch { /* ignore */ }
+    window.dispatchEvent(new Event("monarch-design-selected"));
     document.getElementById("interior-consultation")?.scrollIntoView({ behavior: "smooth" });
     setNotice("Your design details are ready to include in the consultation enquiry.");
   }
