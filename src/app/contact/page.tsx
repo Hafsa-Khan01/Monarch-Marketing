@@ -13,7 +13,7 @@ export default function Contact() {
         <div className="container" style={{ width: '100%', paddingTop: 130, paddingBottom: 100, position: 'relative', zIndex: 1 }}>
           <div style={{ maxWidth: 690 }}>
             <div className="eyebrow" style={{ color: '#d5e2eb' }}>CONTACT MONARCH · YOUR NEXT CHAPTER</div>
-            <h1 className="serif" style={{ fontSize: 'clamp(44px,6.5vw,78px)', fontWeight: 500, lineHeight: 1.06, margin: '20px 0' }}>Let’s find the place<br /><em>that feels like yours.</em></h1>
+            <h1 className="serif" style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 'clamp(38px,5.2vw,64px)', fontWeight: 600, lineHeight: 1.12, letterSpacing: '-0.035em', margin: '20px 0' }}>Let’s find the place<br /><em style={{ fontStyle: 'normal', color: '#d5e2eb' }}>that feels like yours.</em></h1>
             <p style={{ maxWidth: 550, color: 'rgba(255,255,255,.9)', fontSize: 15, lineHeight: 1.9 }}>From finding the right property to planning a home from the ground up, tell us what you’re imagining. We’ll help you take the next step.</p>
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center', marginTop: 28 }}>
               <a href="#contact-details" className="btn" style={{ background: '#fff', color: '#26394f', borderColor: '#fff' }}>Start a conversation ↓</a>
