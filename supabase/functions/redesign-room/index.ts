@@ -54,7 +54,7 @@ Deno.serve(async (request) => {
     return json({ error: "Choose a supported room type and design style." }, 400);
   }
 
-  const match = payload.image.match(/^data:(image\\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/);
+  const match = payload.image.match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/);
   if (!match) return json({ error: "The uploaded photo must be JPG, PNG or WebP." }, 400);
 
   const bytes = Uint8Array.from(atob(match[2]), (character) => character.charCodeAt(0));
