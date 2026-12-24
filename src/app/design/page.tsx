@@ -20,7 +20,7 @@ export default function DesignPage() {
       <section style={{ minHeight: 'min(720px, 72vh)', position: 'relative', display: 'flex', alignItems: 'center', color: '#fff', backgroundImage: 'linear-gradient(90deg,rgba(17,31,44,.86),rgba(17,31,44,.5) 60%,rgba(17,31,44,.16)),url(/Monarch-Marketing/videos/design-architecture-studio.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
         <div className="container" style={{ width: '100%', paddingTop: 130, paddingBottom: 92, position: 'relative', zIndex: 1 }}>
           <div className="eyebrow" style={{ color: '#d5e2eb' }}>INTERIORS · EXTERIORS · HOME CONCEPTS</div>
-          <h1 className="serif" style={{ fontSize: 'clamp(44px,6.5vw,78px)', fontWeight: 500, lineHeight: 1.06, maxWidth: 760, margin: '20px 0' }}>Make space<br /><em>for your style.</em></h1>
+          <h1 className="serif" style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 'clamp(38px,5.2vw,64px)', fontWeight: 600, lineHeight: 1.12, letterSpacing: '-0.035em', maxWidth: 760, margin: '20px 0' }}>Make space<br /><em style={{ fontStyle: 'normal', color: '#d5e2eb' }}>for your style.</em></h1>
           <p style={{ color: 'rgba(255,255,255,.92)', lineHeight: 1.9, maxWidth: 570, fontSize: 15 }}>Explore interior ideas, exterior details and preliminary layouts to help shape a home that reflects your taste and everyday needs.</p>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 27 }}>
             <Link href="/imagine" className="btn" style={{ color: '#26394f', background: '#fff', borderColor: '#fff' }}>Imagine Your Home ↗</Link>
