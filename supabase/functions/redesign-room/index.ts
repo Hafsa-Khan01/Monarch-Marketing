@@ -1,5 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { InferenceClient } from "npm:@huggingface/inference@3.7.1";
+import { InferenceClient } from "npm:@huggingface/inference@4.14.3";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
