@@ -71,6 +71,7 @@ Deno.serve(async (request) => {
     const client = new InferenceClient(hfToken);
     const output = await client.imageTextToImage({
       model: "black-forest-labs/FLUX.2-dev",
+      provider: "fal-ai",
       inputs: new Blob([bytes], { type: match[1] }),
       prompt,
     });
@@ -79,7 +80,7 @@ Deno.serve(async (request) => {
     for (let offset = 0; offset < outputBytes.length; offset += 0x8000) {
       binary += String.fromCharCode(...outputBytes.subarray(offset, offset + 0x8000));
     }
-    return json({ image: "data:image/png;base64," + btoa(binary), room: payload.room, style: payload.style });
+    return json({ image: "data:" + (output.type || "image/png") + ";base64," + btoa(binary), room: payload.room, style: payload.style });
   } catch (error) {
     console.error("Room photo redesign failed", error);
     return json({ error: "The AI provider could not generate this image. Check the connected model access and available credits, then try again." }, 502);
