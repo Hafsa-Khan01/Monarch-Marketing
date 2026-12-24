@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import InquiryCTA from '@/components/InquiryCTA';
+import ContactRequestForms from '@/components/ContactRequestForms';
 
 export const metadata = {
   title: 'Contact | Monarch Marketing',
@@ -55,7 +55,7 @@ export default function Contact() {
               <div className="eyebrow">SEND AN ENQUIRY</div>
               <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 'clamp(27px,3vw,34px)', fontWeight: 500, lineHeight: 1.2, margin: '12px 0' }}>Tell us what you need.</h2>
               <p className="muted" style={{ fontSize: 13, lineHeight: 1.8, marginBottom: 24 }}>Choose a property or service category and tell us how to reach you. Your details will be ready to send through WhatsApp.</p>
-              <InquiryCTA />
+              <ContactRequestForms />
             </div>
           </div>
         </div>
