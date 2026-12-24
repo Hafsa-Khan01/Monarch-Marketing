@@ -59,13 +59,15 @@ export default function MapsPage() {
           </div>
         </div>
 
-        <div style={{ width: '100%', position: 'relative', background: '#e7e8e4', borderTop: '1px solid #d9dcd9', borderBottom: '1px solid #d9dcd9' }}>
-          <iframe key={selected} title={'OpenStreetMap: ' + view.name} src={mapUrl} style={{ display: 'block', width: '100%', height: 'clamp(650px, 88vh, 1080px)', minHeight: 650, border: 0 }} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-          <div className="container" style={{ paddingTop: 13, paddingBottom: 16 }}>
-            <p style={{ color: '#65727e', fontSize: 11, lineHeight: 1.7, margin: '0 auto', textAlign: 'center', maxWidth: 900 }}>
-              {selected === 4 ? 'Coordinates: 33.7017503, 72.8031296. The specific area or property name has not yet been confirmed.' : 'Map views are indicative only; they do not show verified property pins or confirm boundaries, access, availability or approvals.'}
-              {' '}© OpenStreetMap contributors.
-            </p>
+        <div style={{ padding: '18px clamp(12px, 3vw, 42px) 0', background: 'linear-gradient(180deg, #f5f3ee 0%, #eeece6 100%)' }}>
+          <div style={{ width: '100%', maxWidth: 1600, margin: '0 auto', overflow: 'hidden', borderRadius: 22, background: '#e7e8e4', border: '1px solid rgba(38,57,79,.12)', boxShadow: '0 18px 48px rgba(38,57,79,.10)' }}>
+            <iframe key={selected} title={'OpenStreetMap: ' + view.name} src={mapUrl} style={{ display: 'block', width: '100%', height: 'clamp(500px, 74vh, 880px)', minHeight: 500, border: 0 }} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+            <div style={{ padding: '14px 20px 16px', background: '#fff' }}>
+              <p style={{ color: '#65727e', fontSize: 11, lineHeight: 1.7, margin: '0 auto', textAlign: 'center', maxWidth: 900 }}>
+                {selected === 4 ? 'Coordinates: 33.7017503, 72.8031296. The specific area or property name has not yet been confirmed.' : 'Map views are indicative only; they do not show verified property pins or confirm boundaries, access, availability or approvals.'}
+                {' '}© OpenStreetMap contributors.
+              </p>
+            </div>
           </div>
         </div>
 
