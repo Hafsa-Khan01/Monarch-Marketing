@@ -10,6 +10,7 @@ export type JournalPost = {
   excerpt: string;
   image: string;
   imageAlt: string;
+  gallery?: { image: string; alt: string; caption: string }[];
   readTime: string;
   publishedAt?: string;
   author: string;
