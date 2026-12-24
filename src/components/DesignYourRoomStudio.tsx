@@ -84,8 +84,8 @@ export default function DesignYourRoomStudio() {
     const wallMat = new THREE.MeshStandardMaterial({ color: wall, roughness: 0.88 });
     const floorMat = new THREE.MeshStandardMaterial({ color: floor, roughness: 0.82 });
     const trimMat = new THREE.MeshStandardMaterial({ color: "#f7f3eb", roughness: 0.7 });
-    const woodMat = new THREE.MeshStandardMaterial({ color: style === "Luxury" ? "#654b3d" : "#987252", roughness: 0.7 });
-    const fabricMat = new THREE.MeshStandardMaterial({ color: style === "Classic" ? "#b9a58b" : "#c7b9a5", roughness: 1 });
+    const woodMat = new THREE.MeshStandardMaterial({ color: furniture === "Minimal" ? "#b9b1a5" : style === "Luxury" ? "#654b3d" : "#987252", roughness: 0.7 });
+    const fabricMat = new THREE.MeshStandardMaterial({ color: furniture === "Plants & seating" ? "#9ca88f" : furniture === "Minimal" ? "#e5e1d8" : style === "Classic" ? "#b9a58b" : "#c7b9a5", roughness: 1 });
     const darkMat = new THREE.MeshStandardMaterial({ color: "#45464a", roughness: 0.65 });
     const greenMat = new THREE.MeshStandardMaterial({ color: "#567b58", roughness: 0.9 });
     const whiteMat = new THREE.MeshStandardMaterial({ color: "#e9e5dc", roughness: 0.45 });
@@ -139,28 +139,28 @@ export default function DesignYourRoomStudio() {
       for (const dx of [-1, 1]) for (const dz of [-1, 1]) makeBox(group, darkMat, x + dx * (w * 0.42), 0.38, z + dz * (d * 0.38), 0.09, 0.75, 0.09);
     };
 
-    if (space === "Living room") {
+    if (furniture !== "Minimal" && space === "Living room") {
       addSofa(0, 0.7); addTable(0, -0.85, 1.5, 0.8); addPlant(-2.55, -2.05); addPlant(2.65, 1.8);
       makeBox(group, darkMat, 0, 1.1, -2.72, 2.1, 1.15, 0.12);
-    } else if (space === "Bedroom") {
+    } else if (furniture !== "Minimal" && space === "Bedroom") {
       addBed(); addPlant(2.55, -2.1);
       makeBox(group, woodMat, 2.4, 0.55, 0.2, 0.75, 1.1, 0.65);
-    } else if (space === "Kitchen") {
+    } else if (furniture !== "Minimal" && space === "Kitchen") {
       makeBox(group, whiteMat, -1.55, 0.95, -2.35, 3.7, 1.8, 0.65);
       makeBox(group, woodMat, 0.4, 0.62, 0.25, 2.4, 0.16, 1.25);
       makeBox(group, whiteMat, 0.4, 0.32, 0.25, 2.2, 0.55, 1.05);
       addPlant(2.65, -2.1);
-    } else if (space === "Bathroom") {
+    } else if (furniture !== "Minimal" && space === "Bathroom") {
       makeBox(group, whiteMat, -1.75, 0.48, -1.65, 1.5, 0.82, 1.9);
       makeBox(group, whiteMat, 1.6, 0.48, -2.15, 1.3, 0.85, 1.1);
       makeBox(group, darkMat, 1.55, 1.05, -2.15, 1.38, 0.08, 1.18);
       makeBox(group, whiteMat, 0, 0.55, 1.85, 0.75, 1.05, 0.75);
       addPlant(2.65, 1.7, 0.8);
-    } else if (space === "Dining room") {
+    } else if (furniture !== "Minimal" && space === "Dining room") {
       addTable(0, -0.25, 2.5, 1.25);
       for (const x of [-1.8, 1.8]) for (const z of [-0.25, 0.6]) makeBox(group, fabricMat, x, 0.48, z, 0.62, 0.85, 0.62);
       addPlant(2.6, -2.1);
-    } else {
+    } else if (furniture !== "Minimal") {
       if (space === "Garden") {
         const grass = new THREE.MeshStandardMaterial({ color: "#8ea17d", roughness: 1 });
         makeBox(group, grass, 0, 0.015, 0, 7, 0.05, 6);
