@@ -23,6 +23,7 @@ export default function ContactRequestForms() {
   const [meetingType, setMeetingType] = useState("Online");
   const [status, setStatus] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [whatsappUrl, setWhatsappUrl] = useState("");
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -54,12 +55,9 @@ export default function ContactRequestForms() {
         ];
     const whatsappMessage = details.filter(Boolean).join("\n");
 
-    // Open directly during the submit gesture so browser popup blockers do not block WhatsApp.
-    window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(whatsappMessage), "_blank", "noopener,noreferrer");
-
     const supabase = getSupabase();
     if (!supabase) {
-      setStatus("WhatsApp is ready. Online enquiry records are not available right now. Please press Send in WhatsApp.");
+      setStatus("We could not save your request. Please try again later or contact Monarch using the WhatsApp button.");
       setSubmitting(false);
       return;
     }
@@ -81,12 +79,14 @@ export default function ContactRequestForms() {
       phone: number.trim(),
       subject,
       message: recordMessage,
-      source: "website"
     });
 
-    setStatus(error
-      ? "WhatsApp is ready, but we could not save the request online. Please press Send in WhatsApp."
-      : "Your request has been recorded. Please press Send in WhatsApp; Monarch will confirm a meeting separately.");
+    if (error) {
+      setStatus("We could not save your request: " + error.message);
+    } else {
+      setWhatsappUrl("https://wa.me/" + phone + "?text=" + encodeURIComponent(whatsappMessage));
+      setStatus("Your request has been saved for the Monarch team. WhatsApp is optional; use the button below only if you also want to message us. Meeting requests require confirmation.");
+    }
     setSubmitting(false);
   }
 
@@ -99,7 +99,7 @@ export default function ContactRequestForms() {
       <p className="muted contact-request-intro">
         {mode === "meeting"
           ? "Request a consultation. Your preferred slot is a request, not a confirmed booking; Monarch will confirm availability."
-          : "Tell us what you are looking for. Your enquiry will be recorded for follow-up and prepared in WhatsApp."}
+          : "Tell us what you are looking for. Your enquiry will be saved directly to the Monarch team inbox."}
       </p>
       <form onSubmit={submit} className="contact-request-form">
         <label>Full name<input required maxLength={100} autoComplete="name" value={name} onChange={e => setName(e.target.value)} placeholder="Your name" /></label>
@@ -126,7 +126,8 @@ export default function ContactRequestForms() {
         <button className="btn btn-primary" type="submit" disabled={submitting}>{submitting ? "Preparing…" : mode === "meeting" ? "Request a meeting ↗" : "Submit enquiry ↗"}</button>
       </form>
       {status && <p className="contact-request-status" role="status">{status}</p>}
-      <p className="contact-request-footnote">WhatsApp opens with your details pre-filled. Press Send there to contact Monarch. Meeting times are subject to confirmation. See our <Link href="/privacy/">privacy notice</Link>.</p>
+      {whatsappUrl && <a className="btn btn-primary contact-request-whatsapp" href={whatsappUrl} target="_blank" rel="noopener noreferrer">Message on WhatsApp ↗</a>}
+      <p className="contact-request-footnote">Your request is saved to the Monarch Admin Dashboard. WhatsApp is optional. Meeting times are subject to confirmation. See our <Link href="/privacy/">privacy notice</Link>.</p>
     </div>
   );
 }
