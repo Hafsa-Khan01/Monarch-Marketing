@@ -70,7 +70,7 @@ export default function RoomPhotoRedesign() {
         <div>
           <input ref={inputRef} type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => choosePhoto(event.target.files?.[0])} style={{ display: "none" }} />
           <button type="button" onClick={() => inputRef.current?.click()} className="btn btn-outline">Choose room photo</button>
-          <p className="muted" style={{ fontSize: 10, lineHeight: 1.6 }}>JPG, PNG or WebP · max 4 MB. Upload only photos you have permission to use.</p>
+          <p className="muted" style={{ fontSize: 10, lineHeight: 1.6 }}>JPG, PNG or WebP · max 4 MB. Upload only photos you have permission to use. You must be signed in. Your photo is sent to the configured Hugging Face AI provider for processing and is not saved by this function.</p>
           <label htmlFor="ai-redesign-space" style={{ display: "block", color: "var(--navy)", fontSize: 11, margin: "15px 0 7px" }}>SPACE TYPE</label>
           <select id="ai-redesign-space" value={space} onChange={(event) => setSpace(event.target.value)} style={selectStyle}>{spaces.map((item) => <option key={item}>{item}</option>)}</select>
           <label htmlFor="ai-redesign-style" style={{ display: "block", color: "var(--navy)", fontSize: 11, margin: "15px 0 7px" }}>DESIGN STYLE</label>
