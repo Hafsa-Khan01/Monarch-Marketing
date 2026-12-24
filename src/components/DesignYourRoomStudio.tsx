@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { getSupabase } from "@/lib/supabase";
+import RoomPhotoRedesign from "@/components/RoomPhotoRedesign";
 
 type Space = "Living room" | "Bedroom" | "Kitchen" | "Bathroom" | "Dining room" | "Garden" | "Porch" | "Terrace";
 type SavedRoomDesign = { id: string; name: string; space: Space; style: string; wall: string; floor: string; furniture: string; lighting: boolean; accent: string; material: string; roomWidth: number; roomDepth: number; showPlants: boolean; showRug: boolean; showCeiling: boolean; savedAt: string };
@@ -339,6 +340,8 @@ export default function DesignYourRoomStudio() {
             </div>
           </div>
         </div>
+
+        <RoomPhotoRedesign />
 
         <div style={{ marginTop: 24, background: "#fff", border: "1px solid #e4dfd6", padding: "20px clamp(18px,3vw,28px)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12, flexWrap: "wrap" }}>
