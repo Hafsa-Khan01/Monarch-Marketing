@@ -5,7 +5,7 @@ import { getSupabase } from "@/lib/supabase";
 import { LayoutDashboard, Building2, KeyRound, MessageSquareText, Users, CalendarDays, CreditCard, WandSparkles, Settings, Search, Bell, Plus, ArrowUpRight, MapPin, Menu, X, Home, LogOut, Loader2, ShieldCheck, AlertCircle } from "lucide-react";
 
 type Section = "Overview"|"Properties"|"Rentals"|"Enquiries"|"Customers"|"Bookings"|"Payments"|"Home Designs"|"Settings";
-type Property = {id:string;title:string;location:string;listing_type:string;price:number|null;currency:string;status:string;created_at:string};
+type Property = {id:string;title:string;location:string;listing_type:string;price:number|null;currency:string;status:string;created_at:string;cover_image:string|null;gallery:string[]};
 type Enquiry = {id:string;customer_name:string;email:string;phone:string|null;message:string|null;subject:string|null;status:string;created_at:string};
 type Customer = {id:string;full_name:string|null;email:string|null;created_at:string};
 type Booking = {id:string;customer_name:string;email:string;booking_type:string;scheduled_at:string|null;status:string;created_at:string};
@@ -30,6 +30,7 @@ export default function Admin(){
  const [customers,setCustomers]=useState<Customer[]>([]);const [bookings,setBookings]=useState<Booking[]>([]);const [payments,setPayments]=useState<Payment[]>([]);const [designs,setDesigns]=useState<Design[]>([]);
  const [counts,setCounts]=useState({customers:0,bookings:0,payments:0,designs:0});
  const [showCreate,setShowCreate]=useState(false);
+ const [propertyImages,setPropertyImages]=useState<File[]>([]);
  const [draft,setDraft]=useState({title:"",location:"",listing_type:"sale",price:"",status:"draft"});
  const supabase=getSupabase();
 
@@ -42,7 +43,7 @@ export default function Admin(){
   setEmail(session.user.email || "");
   setAuthorized(true);
   const [p,e,c,b,pay,d]=await Promise.all([
-   supabase.from("properties").select("id,title,location,listing_type,price,currency,status,created_at").order("created_at",{ascending:false}),
+   supabase.from("properties").select("id,title,location,listing_type,price,currency,status,created_at,cover_image,gallery").order("created_at",{ascending:false}),
    supabase.from("enquiries").select("id,customer_name,email,phone,message,subject,status,created_at",{count:"exact"}).order("created_at",{ascending:false}).range(0,49),
    supabase.from("profiles").select("id,full_name,email,created_at",{count:"exact"}).eq("role","customer").order("created_at",{ascending:false}).limit(50),
    supabase.from("bookings").select("id,customer_name,email,booking_type,scheduled_at,status,created_at",{count:"exact"}).order("created_at",{ascending:false}).limit(50),
@@ -58,7 +59,29 @@ export default function Admin(){
  useEffect(()=>{void loadWorkspace();},[]);
  async function signIn(ev:FormEvent){ev.preventDefault();if(!supabase)return;setBusy(true);setError("");const {error}=await supabase.auth.signInWithPassword({email,password});if(error){setError(error.message);setBusy(false);return;}await loadWorkspace();setBusy(false);}
  async function signOut(){if(supabase)await supabase.auth.signOut();setAuthorized(false);setActive("Overview");}
- async function createProperty(ev:FormEvent){ev.preventDefault();if(!supabase)return;setBusy(true);const {error}=await supabase.from("properties").insert({title:draft.title,location:draft.location,listing_type:draft.listing_type,price:draft.price?Number(draft.price):null,status:draft.status});if(error)setError(error.message);else{setShowCreate(false);setDraft({title:"",location:"",listing_type:"sale",price:"",status:"draft"});await loadWorkspace();}setBusy(false);}
+ async function createProperty(ev:FormEvent){
+  ev.preventDefault();if(!supabase)return;
+  setError("");
+  const invalidImage=propertyImages.find(file=>!["image/jpeg","image/png","image/webp","image/avif"].includes(file.type)||file.size>8*1024*1024);
+  if(invalidImage){setError(!["image/jpeg","image/png","image/webp","image/avif"].includes(invalidImage.type)?"Only JPG, PNG, WEBP and AVIF images are supported.":"Each property image must be 8 MB or smaller.");return;}
+  setBusy(true);
+  const {data:created,error:createError}=await supabase.from("properties").insert({title:draft.title,location:draft.location,listing_type:draft.listing_type,price:draft.price?Number(draft.price):null,status:draft.status}).select("id").single();
+  if(createError){setError(createError.message);setBusy(false);return;}
+  if(propertyImages.length){
+   const bucket=process.env.NEXT_PUBLIC_SUPABASE_PROPERTY_BUCKET||"property-images";
+   const urls:string[]=[];
+   for(const file of propertyImages){
+    const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
+    const path=`${created.id}/${crypto.randomUUID()}.${ext}`;
+    const {error:uploadError}=await supabase.storage.from(bucket).upload(path,file,{contentType:file.type,upsert:false});
+    if(uploadError){setError(`Property saved, but image upload failed: ${uploadError.message}. Check Storage permissions and retry the photos.`);setBusy(false);await loadWorkspace();return;}
+    urls.push(supabase.storage.from(bucket).getPublicUrl(path).data.publicUrl);
+   }
+   const {error:updateError}=await supabase.from("properties").update({cover_image:urls[0],gallery:urls}).eq("id",created.id);
+   if(updateError){setError("Property and photos uploaded, but image links could not be saved: "+updateError.message);setBusy(false);await loadWorkspace();return;}
+  }
+  setShowCreate(false);setPropertyImages([]);setDraft({title:"",location:"",listing_type:"sale",price:"",status:"draft"});await loadWorkspace();setBusy(false);
+ }
  async function loadMoreEnquiries(){if(!supabase||enquiryLoading||enquiries.length>=enquiryTotal)return;setEnquiryLoading(true);const {data,error}=await supabase.from("enquiries").select("id,customer_name,email,phone,message,subject,status,created_at").order("created_at",{ascending:false}).range(enquiries.length,enquiries.length+49);if(error)setError(error.message);else setEnquiries(current=>[...current,...(data||[])]);setEnquiryLoading(false);}
  async function updateEnquiry(id:string,status:string){if(!supabase)return;const {error}=await supabase.from("enquiries").update({status}).eq("id",id);if(error)setError(error.message);else await loadWorkspace();}
  async function updateBooking(id:string,status:string){if(!supabase)return;const {error}=await supabase.from("bookings").update({status}).eq("id",id);if(error)setError(error.message);else await loadWorkspace();}
@@ -82,7 +105,7 @@ export default function Admin(){
   {active==="Home Designs"&&<div className="admin-panel"><div className="admin-panel-heading"><div><h2>Imagine Your Home designs</h2><p>Customer-saved concept designs · latest 50</p></div><b>{counts.designs} total</b></div><div className="admin-table-wrap"><table><thead><tr><th>DESIGN</th><th>OWNER ID</th><th>LAST UPDATED</th></tr></thead><tbody>{designs.map(x=><tr key={x.id}><td><b>{x.name}</b></td><td>{x.user_id.slice(0,8).toUpperCase()}</td><td>{new Date(x.updated_at).toLocaleDateString()}</td></tr>)}</tbody></table>{!designs.length&&<p className="admin-no-results">No saved home designs yet.</p>}</div></div>}
   {active==="Settings"&&<div className="admin-panel admin-empty-state"><ShieldCheck/><h2>Security and workspace settings</h2><p>Administrator access is protected by Supabase Auth and database Row Level Security. Promote additional administrators only through the trusted SQL editor.</p></div>}
   <footer className="admin-footer"><span>© {new Date().getFullYear()} Monarch Marketing</span><span>Authenticated workspace · Supabase</span></footer></div></section>
-  {showCreate&&<div className="admin-modal-backdrop"><form className="admin-create-modal" onSubmit={createProperty}><div className="admin-panel-heading"><div><h2>Create property listing</h2><p>Save a new record to the live inventory.</p></div><button type="button" onClick={()=>setShowCreate(false)}>×</button></div><label>Property title</label><input required value={draft.title} onChange={e=>setDraft({...draft,title:e.target.value})}/><label>Location</label><input required value={draft.location} onChange={e=>setDraft({...draft,location:e.target.value})}/><div className="admin-form-grid"><div><label>Listing type</label><select value={draft.listing_type} onChange={e=>setDraft({...draft,listing_type:e.target.value})}><option value="sale">For sale</option><option value="rent">For rent</option></select></div><div><label>Price (PKR)</label><input type="number" min="0" value={draft.price} onChange={e=>setDraft({...draft,price:e.target.value})}/></div></div><label>Visibility</label><select value={draft.status} onChange={e=>setDraft({...draft,status:e.target.value})}><option value="draft">Draft</option><option value="published">Published</option></select><div className="admin-modal-actions"><button type="button" className="admin-secondary-button" onClick={()=>setShowCreate(false)}>Cancel</button><button className="admin-primary-button" disabled={busy}>{busy?"Saving…":"Save property"}</button></div></form></div>}
+  {showCreate&&<div className="admin-modal-backdrop"><form className="admin-create-modal" onSubmit={createProperty}><div className="admin-panel-heading"><div><h2>Create property listing</h2><p>Save a new record to the live inventory.</p></div><button type="button" onClick={()=>setShowCreate(false)}>×</button></div><label>Property title</label><input required value={draft.title} onChange={e=>setDraft({...draft,title:e.target.value})}/><label>Location</label><input required value={draft.location} onChange={e=>setDraft({...draft,location:e.target.value})}/><div className="admin-form-grid"><div><label>Listing type</label><select value={draft.listing_type} onChange={e=>setDraft({...draft,listing_type:e.target.value})}><option value="sale">For sale</option><option value="rent">For rent</option></select></div><div><label>Price (PKR)</label><input type="number" min="0" value={draft.price} onChange={e=>setDraft({...draft,price:e.target.value})}/></div></div><label>Property photos</label><input type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple onChange={e=>setPropertyImages(Array.from(e.target.files||[]))}/><small className="admin-cell-sub">First image becomes the cover photo. JPG, PNG, WEBP or AVIF · max 8 MB each.</small>{propertyImages.length>0&&<p className="admin-cell-sub">{propertyImages.length} photo(s) selected</p>}<label>Visibility</label><select value={draft.status} onChange={e=>setDraft({...draft,status:e.target.value})}><option value="draft">Draft</option><option value="published">Published</option></select><div className="admin-modal-actions"><button type="button" className="admin-secondary-button" onClick={()=>setShowCreate(false)}>Cancel</button><button className="admin-primary-button" disabled={busy}>{busy?"Saving…":"Save property"}</button></div></form></div>}
  </main>;
 }
 function Stat({title,value,icon}:{title:string;value:string;icon:React.ReactNode}){return <div className="admin-stat-card"><div className="admin-stat-top"><span>{title}</span><i>{icon}</i></div><strong>{value}</strong><div className="admin-stat-bottom"><small>Live database count</small></div></div>}
