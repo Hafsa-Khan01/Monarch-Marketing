@@ -50,16 +50,16 @@ export default function RoomPhotoRedesign() {
     setResult("");
     try {
       const supabase = getSupabase();
-      if (!supabase) throw new Error("The secure AI service is not connected yet. Please try again later.");
+      if (!supabase) throw new Error("The secure rendering service is not connected yet. Please try again later.");
       const { data: sessionData } = await supabase.auth.getSession();
       if (!sessionData.session) throw new Error("Please sign in to use AI photo redesign.");
-      const { data, error } = await supabase.functions.invoke("redesign-room", {
+      const { data, error } = await supabase.functions.invoke("renderthink-render", {
         body: { image: preview, room: space, style, brief: brief.trim().slice(0, 400) },
       });
       if (error) throw error;
-      if (!data?.image) throw new Error(data?.error || "The AI service did not return an image.");
+      if (!data?.image) throw new Error(data?.error || "The rendering service did not return an image.");
       setResult(data.image);
-      setMessage("Your redesigned concept is ready. This is an AI visual suggestion, not a construction plan.");
+      setMessage("Your concept is ready. You are using RenderThink free test mode, which returns a sample preview. Paid photorealistic rendering is disabled.");
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Could not generate the redesign. Please try again.");
     } finally {
@@ -78,7 +78,7 @@ export default function RoomPhotoRedesign() {
         <div>
           <input ref={inputRef} type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => choosePhoto(event.target.files?.[0])} style={{ display: "none" }} />
           <button type="button" onClick={() => inputRef.current?.click()} className="btn btn-outline">Choose room photo</button>
-          <p className="muted" style={{ fontSize: 10, lineHeight: 1.6 }}>JPG, PNG or WebP · max 4 MB. Upload only photos you have permission to use. You must be signed in. Your photo is sent to the configured Hugging Face AI provider for processing and is not saved by this function.</p>
+          <p className="muted" style={{ fontSize: 10, lineHeight: 1.6 }}>JPG, PNG or WebP · max 4 MB. Upload only photos you have permission to use. You must be signed in. Your photo is sent securely to RenderThink for rendering; its API deletes received images and results 24 hours after generation.</p>
           <label style={{ display: "flex", gap: 8, alignItems: "flex-start", marginTop: 10, color: "#536170", fontSize: 11, lineHeight: 1.6 }}><input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} style={{ marginTop: 3 }} /> I agree to send this photo to the external AI provider to create my design concept.</label>
           <label htmlFor="ai-redesign-space" style={{ display: "block", color: "var(--navy)", fontSize: 11, margin: "15px 0 7px" }}>SPACE TYPE</label>
           <select id="ai-redesign-space" value={space} onChange={(event) => setSpace(event.target.value)} style={selectStyle}>{spaces.map((item) => <option key={item}>{item}</option>)}</select>
