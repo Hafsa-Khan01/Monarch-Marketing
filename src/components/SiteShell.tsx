@@ -15,7 +15,6 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
     normalizedPath.endsWith("/admin") ||
     normalizedPath === "/admin-preview" ||
     normalizedPath.endsWith("/admin-preview");
-  const isContactPage = normalizedPath === "/contact" || normalizedPath.endsWith("/contact");
   return <>
     {!isAdminRoute && <Header />}
     {children}
