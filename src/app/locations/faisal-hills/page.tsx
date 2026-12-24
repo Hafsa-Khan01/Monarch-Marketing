@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import AreaPropertyListings from '@/components/AreaPropertyListings';
 
 export const metadata = {
   title: 'Faisal Hills | Monarch Marketing',
