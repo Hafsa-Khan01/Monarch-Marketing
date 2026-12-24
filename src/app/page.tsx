@@ -42,8 +42,8 @@ const services = [
 
 const locations = [
   { number: '01', name: 'Faisal Hills', href: '/locations/faisal-hills', note: 'Explore the area', image: '/Monarch-Marketing/videos/community-gateway.webp' },
-  { number: '02', name: 'B-17 Islamabad', href: '/locations/b-17', note: 'Discover the community', image: '/Monarch-Marketing/videos/b17-multi-gardens-entry-sign.webp' },
-  { number: '03', name: 'Multi Gardens', href: '/locations/multi-gardens', note: 'View location details', image: '/Monarch-Marketing/videos/multi-gardens-entrance-sign.webp' },
+  { number: '02', name: 'Multi Gardens', href: '/locations/multi-gardens', note: 'Including B-17', image: '/Monarch-Marketing/videos/multi-gardens-entrance-sign.webp' },
+  { number: '03', name: 'Faisal Margalla City', href: '/locations/faisal-margalla-city', note: 'Explore the area', image: '/Monarch-Marketing/videos/faisal-margalla-city.jpg' },
 ];
 
 const imageUrl = (image: string) => `https://images.unsplash.com/${image}?auto=format&fit=crop&w=900&q=82`;
@@ -51,7 +51,7 @@ const latestArticles = journalPosts.filter((post) => post.slug !== 'building-tru
 
 export const metadata = {
   title: 'Monarch Marketing | Property, Rentals, Construction & Interiors',
-  description: 'Explore property sales, rentals, construction and interior design with Monarch Marketing in Islamabad, serving B-17, Faisal Hills and Multi Gardens.',
+  description: 'Explore property sales, rentals, construction and interior design with Monarch Marketing in Islamabad, serving Faisal Hills, Multi Gardens (including B-17) and Faisal Margalla City.',
 };
 
 export default function Home() {
