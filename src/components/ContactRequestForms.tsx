@@ -26,13 +26,18 @@ export default function ContactRequestForms({ initialCategory = categories[0] }:
   const [whatsappUrl, setWhatsappUrl] = useState("");
 
   useEffect(() => {
-    try {
-      const selectedDesign = sessionStorage.getItem("monarch-interior-design-enquiry");
-      if (selectedDesign) {
-        setMessage((current) => current ? current + "\\n\\n" + selectedDesign : selectedDesign);
-        sessionStorage.removeItem("monarch-interior-design-enquiry");
-      }
-    } catch { /* session storage may be unavailable */ }
+    const loadSelectedDesign = () => {
+      try {
+        const selectedDesign = sessionStorage.getItem("monarch-interior-design-enquiry");
+        if (selectedDesign) {
+          setMessage((current) => current ? current + "\\n\\n" + selectedDesign : selectedDesign);
+          sessionStorage.removeItem("monarch-interior-design-enquiry");
+        }
+      } catch { /* session storage may be unavailable */ }
+    };
+    loadSelectedDesign();
+    window.addEventListener("monarch-design-selected", loadSelectedDesign);
+    return () => window.removeEventListener("monarch-design-selected", loadSelectedDesign);
   }, []);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
