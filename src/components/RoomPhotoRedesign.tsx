@@ -35,6 +35,12 @@ export default function RoomPhotoRedesign() {
     reader.readAsDataURL(next);
   }
 
+  function useGeneratedConcept() {
+    try { sessionStorage.setItem("monarch-interior-design-enquiry", `AI photo redesign: ${space}\nStyle: ${style}\nCustomer uploaded a room photo and generated an AI concept. Please discuss the visual direction during consultation.`); } catch { /* ignore unavailable session storage */ }
+    window.dispatchEvent(new Event("monarch-design-selected"));
+    document.getElementById("interior-consultation")?.scrollIntoView({ behavior: "smooth" });
+  }
+
   async function redesign() {
     if (!file || !preview) return;
     setBusy(true);
@@ -87,7 +93,7 @@ export default function RoomPhotoRedesign() {
           </div>
           <div>
             <div style={{ fontSize: 10, color: "#6f7a82", marginBottom: 7 }}>AI CONCEPT</div>
-            {result ? <img src={result} alt="AI redesigned room concept" style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", background: "#eee" }} /> : <div style={{ aspectRatio: "4 / 3", background: "#f3f1ec", display: "grid", placeItems: "center", color: "#7b858b", fontSize: 11 }}>Your concept appears here</div>}
+            {result ? <><img src={result} alt="AI redesigned room concept" style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", background: "#eee" }} /><div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 9 }}><a href={result} download="monarch-ai-room-concept.png" style={{ color: "#526b83", fontSize: 11, textDecoration: "underline" }}>Download concept</a><button type="button" onClick={useGeneratedConcept} style={{ border: 0, padding: 0, background: "transparent", color: "#526b83", fontSize: 11, textDecoration: "underline", cursor: "pointer" }}>Use in consultation</button></div></> : <div style={{ aspectRatio: "4 / 3", background: "#f3f1ec", display: "grid", placeItems: "center", color: "#7b858b", fontSize: 11 }}>Your concept appears here</div>}
           </div>
         </div>
       </div>
