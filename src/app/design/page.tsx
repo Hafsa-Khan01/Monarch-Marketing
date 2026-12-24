@@ -141,7 +141,7 @@ export default function DesignPage() {
       </section>
 
       <section id="interior-consultation" className="section" style={{ background: '#f5f3ee', padding: 'clamp(60px,8vw,96px) 0', scrollMarginTop: 25 }}>
-        <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,300px),.9fr) 1.1fr)', gap: 28, alignItems: 'start' }}>
+        <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,320px),1fr))', gap: 28, alignItems: 'start' }}>
           <div style={{ paddingTop: 12 }}>
             <div className="eyebrow">BOOK A DESIGN CONVERSATION</div>
             <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 'clamp(34px,4.5vw,52px)', fontWeight: 500, lineHeight: 1.14, margin: '14px 0' }}>Let’s talk about the space you want to create.</h2>
