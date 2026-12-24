@@ -1247,3 +1247,22 @@ main img{
   .monarch-header .site-header-inner{gap:10px}
   .monarch-header .header-actions{gap:8px}
 }
+
+
+/* Monarch Villas editorial photo gallery */
+.article-photo-gallery{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;
+  margin-top:24px;margin-bottom:46px;
+}
+.article-photo-gallery figure{margin:0;min-width:0}
+.article-photo-gallery img{
+  display:block;width:100%;aspect-ratio:4/3;object-fit:cover;
+  background:#eeece6;
+}
+.article-photo-gallery figcaption{
+  color:var(--muted);font-size:11px;line-height:1.65;margin-top:9px;
+}
+@media(max-width:760px){
+  .article-photo-gallery{grid-template-columns:1fr;gap:18px;margin-top:18px;margin-bottom:34px}
+  .article-photo-gallery img{aspect-ratio:16/10}
+}
