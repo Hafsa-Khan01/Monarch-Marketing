@@ -165,8 +165,7 @@ export const journalPosts: JournalPost[] = [
       ]}
     ],
     focus: 'Clear design brief · Agreed specifications · Documented scope · Coordinated delivery milestones'
-  }
-
+  },
   {
     slug: 'monarch-villas-easy-installment-plan',
     category: 'NEW HOMES & VILLAS',
