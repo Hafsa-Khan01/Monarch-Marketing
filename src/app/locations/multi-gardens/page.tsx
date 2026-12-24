@@ -8,7 +8,7 @@ export const metadata = {
 export default function LocationPage() {
   return (
     <main className="location-page">
-      <section style={{ minHeight: 430, display: 'flex', alignItems: 'center', color: '#fff', background: 'linear-gradient(90deg,rgba(20,35,50,.88),rgba(20,35,50,.28)),url(https://media.zameen.com/thumbnails/290914885-800x600.jpeg) center/cover' }}>
+      <section style={{ minHeight: 430, display: 'flex', alignItems: 'center', color: '#fff', background: 'linear-gradient(90deg,rgba(20,35,50,.88),rgba(20,35,50,.28)),url(https://mpchs.com/assets/images/gallery/multigarden/IMG_20210808_053508.jpg) center/cover' }}>
         <div className="container" style={{ paddingTop: 86, paddingBottom: 86 }}>
           <div className="eyebrow" style={{ color: '#c5d9e8' }}>MONARCH MARKETING / LOCATION 03</div>
           <h1 className="serif" style={{ fontSize: 'clamp(42px,6vw,66px)', fontWeight: 500, margin: '16px 0', lineHeight: 1.1 }}>Multi Gardens</h1>
