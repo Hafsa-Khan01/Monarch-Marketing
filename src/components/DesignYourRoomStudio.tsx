@@ -6,13 +6,14 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { getSupabase } from "@/lib/supabase";
 
 type Space = "Living room" | "Bedroom" | "Kitchen" | "Bathroom" | "Dining room" | "Garden" | "Porch" | "Terrace";
-type SavedRoomDesign = { id: string; name: string; space: Space; style: string; wall: string; floor: string; furniture: string; savedAt: string };
+type SavedRoomDesign = { id: string; name: string; space: Space; style: string; wall: string; floor: string; furniture: string; lighting: boolean; accent: string; material: string; roomWidth: number; roomDepth: number; showPlants: boolean; showRug: boolean; showCeiling: boolean; savedAt: string };
 
 const spaces: Space[] = ["Living room", "Bedroom", "Kitchen", "Bathroom", "Dining room", "Garden", "Porch", "Terrace"];
 const styles = ["Modern", "Warm minimal", "Contemporary", "Classic", "Luxury"];
 const wallColours = [{ name: "Ivory", value: "#e8dfd0" }, { name: "Warm white", value: "#f4f0e8" }, { name: "Sage", value: "#aab7a0" }, { name: "Dusty blue", value: "#9eafbd" }, { name: "Soft beige", value: "#c9b79e" }, { name: "Charcoal", value: "#55545a" }];
 const floorColours = [{ name: "Oak", value: "#a77b52" }, { name: "Light stone", value: "#c9c5bb" }, { name: "Walnut", value: "#684a38" }, { name: "Marble", value: "#e4e1da" }, { name: "Outdoor stone", value: "#aaa79d" }];
 const furnitureOptions = ["Balanced", "Sofa & lounge", "Bed & side tables", "Kitchen island", "Dining set", "Plants & seating", "Minimal"];
+const materialOptions = ["Natural wood", "Polished marble", "Concrete", "Soft fabric"];
 
 function makeBox(parent: THREE.Group, material: THREE.Material, x: number, y: number, z: number, w: number, h: number, d: number) {
   const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
@@ -35,8 +36,15 @@ export default function DesignYourRoomStudio() {
   const [saving, setSaving] = useState(false);
   const [designName, setDesignName] = useState("My Monarch space");
   const [lighting, setLighting] = useState(true);
+  const [accent, setAccent] = useState("#a78b70");
+  const [material, setMaterial] = useState("Natural wood");
+  const [roomWidth, setRoomWidth] = useState(7);
+  const [roomDepth, setRoomDepth] = useState(6);
+  const [showPlants, setShowPlants] = useState(true);
+  const [showRug, setShowRug] = useState(true);
+  const [showCeiling, setShowCeiling] = useState(false);
 
-  const design = useMemo(() => ({ space, style, wall, floor, furniture, lighting }), [space, style, wall, floor, furniture, lighting]);
+  const design = useMemo(() => ({ space, style, wall, floor, furniture, lighting, accent, material, roomWidth, roomDepth, showPlants, showRug, showCeiling }), [space, style, wall, floor, furniture, lighting, accent, material, roomWidth, roomDepth, showPlants, showRug, showCeiling]);
 
   useEffect(() => {
     try {
@@ -84,7 +92,8 @@ export default function DesignYourRoomStudio() {
     const wallMat = new THREE.MeshStandardMaterial({ color: wall, roughness: 0.88 });
     const floorMat = new THREE.MeshStandardMaterial({ color: floor, roughness: 0.82 });
     const trimMat = new THREE.MeshStandardMaterial({ color: "#f7f3eb", roughness: 0.7 });
-    const woodMat = new THREE.MeshStandardMaterial({ color: furniture === "Minimal" ? "#b9b1a5" : style === "Luxury" ? "#654b3d" : "#987252", roughness: 0.7 });
+    const materialRoughness = material === "Polished marble" ? 0.22 : material === "Concrete" ? 0.94 : material === "Soft fabric" ? 1 : 0.7;
+    const woodMat = new THREE.MeshStandardMaterial({ color: accent || (furniture === "Minimal" ? "#b9b1a5" : style === "Luxury" ? "#654b3d" : "#987252"), roughness: materialRoughness });
     const fabricMat = new THREE.MeshStandardMaterial({ color: furniture === "Plants & seating" ? "#9ca88f" : furniture === "Minimal" ? "#e5e1d8" : style === "Classic" ? "#b9a58b" : "#c7b9a5", roughness: 1 });
     const darkMat = new THREE.MeshStandardMaterial({ color: "#45464a", roughness: 0.65 });
     const greenMat = new THREE.MeshStandardMaterial({ color: "#567b58", roughness: 0.9 });
@@ -177,7 +186,13 @@ export default function DesignYourRoomStudio() {
       }
     }
 
-    if (furniture === "Plants & seating" || outdoor) { addPlant(-2.5, 2.1, 0.85); addPlant(2.6, -2.1, 0.85); }
+    if (showPlants && (furniture === "Plants & seating" || outdoor || furniture !== "Minimal")) { addPlant(-2.5, 2.1, 0.85); addPlant(2.6, -2.1, 0.85); }
+    if (showRug && !outdoor) {
+      const rug = new THREE.Mesh(new THREE.BoxGeometry(3.1, 0.035, 2.2), new THREE.MeshStandardMaterial({ color: accent, roughness: 1 }));
+      rug.position.set(0, 0.035, 0.65); rug.receiveShadow = true; group.add(rug);
+    }
+    if (showCeiling && !outdoor) makeBox(group, trimMat, 0, 3.42, 0, 7, 0.12, 6);
+    group.scale.set(roomWidth / 7, 1, roomDepth / 6);
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({ color: outdoor ? "#dce5df" : "#e8e4dc", roughness: 1 }));
     ground.rotation.x = -Math.PI / 2;
     ground.position.y = -0.27;
@@ -216,7 +231,7 @@ export default function DesignYourRoomStudio() {
       });
       renderer.dispose();
     };
-  }, [space, wall, floor, style, furniture, lighting]);
+  }, [space, wall, floor, style, furniture, lighting, accent, material, roomWidth, roomDepth, showPlants, showRug, showCeiling]);
 
   async function saveDesign() {
     setSaving(true);
@@ -237,7 +252,7 @@ export default function DesignYourRoomStudio() {
   }
 
   function useDesignInEnquiry() {
-    const summary = [`Interior studio design: ${designName || space}`, `Space: ${space}`, `Style: ${style}`, `Wall colour: ${wallColours.find((item) => item.value === wall)?.name ?? wall}`, `Floor: ${floorColours.find((item) => item.value === floor)?.name ?? floor}`, `Furniture: ${furniture}`].join("\n");
+    const summary = [`Interior studio design: ${designName || space}`, `Space: ${space}`, `Style: ${style}`, `Wall colour: ${wallColours.find((item) => item.value === wall)?.name ?? wall}`, `Floor: ${floorColours.find((item) => item.value === floor)?.name ?? floor}`, `Furniture: ${furniture}`, `Accent: ${accent}`, `Surface: ${material}`, `Room size: ${roomWidth}m × ${roomDepth}m`, `Plants: ${showPlants ? "Yes" : "No"}`, `Rug: ${showRug ? "Yes" : "No"}`, `Ceiling: ${showCeiling ? "Yes" : "No"}`].join("\n");
     try { sessionStorage.setItem("monarch-interior-design-enquiry", summary); } catch { /* ignore */ }
     window.dispatchEvent(new Event("monarch-design-selected"));
     document.getElementById("interior-consultation")?.scrollIntoView({ behavior: "smooth" });
@@ -267,7 +282,20 @@ export default function DesignYourRoomStudio() {
             <select id="monarch-floor" value={floor} onChange={(event) => setFloor(event.target.value)} style={selectStyle}>{floorColours.map((item) => <option key={item.value} value={item.value}>{item.name}</option>)}</select>
             <label htmlFor="monarch-furniture" style={{ display: "block", color: "var(--navy)", fontSize: 12, margin: "18px 0 8px" }}>05 · Furniture & decor direction</label>
             <select id="monarch-furniture" value={furniture} onChange={(event) => setFurniture(event.target.value)} style={selectStyle}>{furnitureOptions.map((item) => <option key={item}>{item}</option>)}</select>
-            <label style={{ display: "flex", gap: 9, alignItems: "center", color: "var(--navy)", fontSize: 12, marginTop: 18 }}><input type="checkbox" checked={lighting} onChange={(event) => setLighting(event.target.checked)} /> Bright natural lighting</label>
+            <label htmlFor="monarch-material" style={{ display: "block", color: "var(--navy)", fontSize: 12, margin: "18px 0 8px" }}>06 · Surface material</label>
+            <select id="monarch-material" value={material} onChange={(event) => setMaterial(event.target.value)} style={selectStyle}>{materialOptions.map((item) => <option key={item}>{item}</option>)}</select>
+            <label htmlFor="monarch-accent" style={{ display: "block", color: "var(--navy)", fontSize: 12, margin: "18px 0 8px" }}>07 · Accent colour</label>
+            <input id="monarch-accent" aria-label="Accent colour" type="color" value={accent} onChange={(event) => setAccent(event.target.value)} style={{ width: 60, height: 40, border: "1px solid #ded9d0", background: "#fff", padding: 3 }} />
+            <label style={{ display: "block", color: "var(--navy)", fontSize: 12, margin: "18px 0 8px" }}>08 · Room width: {roomWidth} metres</label>
+            <input aria-label="Room width in metres" type="range" min="4" max="12" step="0.5" value={roomWidth} onChange={(event) => setRoomWidth(Number(event.target.value))} style={{ width: "100%" }} />
+            <label style={{ display: "block", color: "var(--navy)", fontSize: 12, margin: "18px 0 8px" }}>09 · Room depth: {roomDepth} metres</label>
+            <input aria-label="Room depth in metres" type="range" min="4" max="12" step="0.5" value={roomDepth} onChange={(event) => setRoomDepth(Number(event.target.value))} style={{ width: "100%" }} />
+            <div style={{ display: "grid", gap: 9, marginTop: 18 }}>
+              <label style={{ display: "flex", gap: 9, alignItems: "center", color: "var(--navy)", fontSize: 12 }}><input type="checkbox" checked={lighting} onChange={(event) => setLighting(event.target.checked)} /> Bright natural lighting</label>
+              <label style={{ display: "flex", gap: 9, alignItems: "center", color: "var(--navy)", fontSize: 12 }}><input type="checkbox" checked={showPlants} onChange={(event) => setShowPlants(event.target.checked)} /> Include plants / greenery</label>
+              <label style={{ display: "flex", gap: 9, alignItems: "center", color: "var(--navy)", fontSize: 12 }}><input type="checkbox" checked={showRug} onChange={(event) => setShowRug(event.target.checked)} /> Include rug / feature mat</label>
+              <label style={{ display: "flex", gap: 9, alignItems: "center", color: "var(--navy)", fontSize: 12 }}><input type="checkbox" checked={showCeiling} onChange={(event) => setShowCeiling(event.target.checked)} /> Show ceiling plane</label>
+            </div>
           </div>
 
           <div style={{ minWidth: 0 }}>
@@ -295,7 +323,7 @@ export default function DesignYourRoomStudio() {
             <h3 className="serif" style={{ color: "var(--navy)", fontSize: 25, fontWeight: 500, margin: 0 }}>My saved designs</h3>
             <span className="muted" style={{ fontSize: 11 }}>Stored in this browser; signed-in account sync is attempted when available.</span>
           </div>
-          {saved.length === 0 ? <p className="muted" style={{ fontSize: 12, marginBottom: 0 }}>Your saved room and outdoor concepts will appear here.</p> : <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,210px),1fr))", gap: 10, marginTop: 16 }}>{saved.map((item) => <article key={item.id} style={{ padding: 14, border: "1px solid #e8e3da", background: "#faf9f6" }}><strong style={{ display: "block", color: "var(--navy)", fontSize: 13 }}>{item.name}</strong><span className="muted" style={{ display: "block", fontSize: 11, marginTop: 5 }}>{item.space} · {item.style}</span><button type="button" onClick={() => { setSpace(item.space); setStyle(item.style); setWall(item.wall); setFloor(item.floor); setFurniture(item.furniture); setDesignName(item.name); setLighting(true); }} style={{ marginTop: 10, border: 0, background: "transparent", color: "#526b83", padding: 0, fontSize: 11, cursor: "pointer", textDecoration: "underline" }}>Load this design</button></article>)}</div>}
+          {saved.length === 0 ? <p className="muted" style={{ fontSize: 12, marginBottom: 0 }}>Your saved room and outdoor concepts will appear here.</p> : <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,210px),1fr))", gap: 10, marginTop: 16 }}>{saved.map((item) => <article key={item.id} style={{ padding: 14, border: "1px solid #e8e3da", background: "#faf9f6" }}><strong style={{ display: "block", color: "var(--navy)", fontSize: 13 }}>{item.name}</strong><span className="muted" style={{ display: "block", fontSize: 11, marginTop: 5 }}>{item.space} · {item.style}</span><button type="button" onClick={() => { setSpace(item.space); setStyle(item.style); setWall(item.wall); setFloor(item.floor); setFurniture(item.furniture); setDesignName(item.name); setLighting(item.lighting ?? true); setAccent(item.accent ?? "#a78b70"); setMaterial(item.material ?? "Natural wood"); setRoomWidth(item.roomWidth ?? 7); setRoomDepth(item.roomDepth ?? 6); setShowPlants(item.showPlants ?? true); setShowRug(item.showRug ?? true); setShowCeiling(item.showCeiling ?? false); }} style={{ marginTop: 10, border: 0, background: "transparent", color: "#526b83", padding: 0, fontSize: 11, cursor: "pointer", textDecoration: "underline" }}>Load this design</button></article>)}</div>}
         </div>
       </div>
     </section>
