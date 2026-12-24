@@ -10,6 +10,7 @@ const links = [
   ['Imagine Your Home','/imagine'],
   ['Villas','/villas'],
   ['Areas','/locations'],
+  ['Maps','/maps'],
   ['About','/about'],
   ['Contact','/contact'],
 ];
