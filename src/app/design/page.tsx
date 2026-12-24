@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import ContactRequestForms from '@/components/ContactRequestForms';
+import DesignYourRoomStudio from '@/components/DesignYourRoomStudio';
 
 export const metadata = {
   title: 'Interior Design Studio | Monarch Marketing',
@@ -76,6 +77,8 @@ export default function DesignPage() {
           </div>
         </div>
       </section>
+
+      <DesignYourRoomStudio />
 
       <section className="section" style={{ background: '#fff', padding: 'clamp(60px,8vw,96px) 0' }}>
         <div className="container">

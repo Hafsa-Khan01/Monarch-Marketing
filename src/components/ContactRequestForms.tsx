@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { getSupabase } from "@/lib/supabase";
 
@@ -24,6 +24,21 @@ export default function ContactRequestForms({ initialCategory = categories[0] }:
   const [status, setStatus] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [whatsappUrl, setWhatsappUrl] = useState("");
+
+  useEffect(() => {
+    const loadSelectedDesign = () => {
+      try {
+        const selectedDesign = sessionStorage.getItem("monarch-interior-design-enquiry");
+        if (selectedDesign) {
+          setMessage((current) => current ? current + "\\n\\n" + selectedDesign : selectedDesign);
+          sessionStorage.removeItem("monarch-interior-design-enquiry");
+        }
+      } catch { /* session storage may be unavailable */ }
+    };
+    loadSelectedDesign();
+    window.addEventListener("monarch-design-selected", loadSelectedDesign);
+    return () => window.removeEventListener("monarch-design-selected", loadSelectedDesign);
+  }, []);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
