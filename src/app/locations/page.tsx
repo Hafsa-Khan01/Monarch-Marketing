@@ -17,10 +17,10 @@ export default function Locations() {
   return (
     <main className="locations-index-page" style={{ background: '#f5f3ee' }}>
       <section style={{ minHeight: 'min(680px, 68vh)', position: 'relative', display: 'flex', alignItems: 'center', color: '#fff', backgroundImage: `linear-gradient(90deg,rgba(15,29,43,.88),rgba(15,29,43,.55) 58%,rgba(15,29,43,.18)),url(${photo('photo-1449158743715-0a90ebb6d2d8')})`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
-        <div className="container" style={{ width: '100%', paddingTop: 130, paddingBottom: 90, position: 'relative', zIndex: 1 }}>
+        <div className="container" style={{ width: '100%', paddingTop: 130, paddingBottom: 90, position: 'relative', zIndex: 1, textAlign: 'center' }}>
           <div className="eyebrow" style={{ color: '#d5e2eb' }}>ISLAMABAD · LOCATION GUIDES</div>
-          <h1 className="serif" style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 'clamp(38px,5.2vw,64px)', fontWeight: 600, lineHeight: 1.12, letterSpacing: '-0.035em', maxWidth: 760, margin: '20px 0' }}>Find your place.<br /><em style={{ fontStyle: 'normal', color: '#d5e2eb' }}>Know the details.</em></h1>
-          <p style={{ maxWidth: 590, color: 'rgba(255,255,255,.92)', fontSize: 15, lineHeight: 1.9 }}>Explore the Islamabad communities Monarch focuses on. Compare the area, then look closely at the exact block, street and property before making a decision.</p>
+          <h1 className="serif" style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 'clamp(38px,5.2vw,64px)', fontWeight: 600, lineHeight: 1.12, letterSpacing: '-0.035em', maxWidth: 760, margin: '20px auto' }}>Find your place.<br /><em style={{ fontStyle: 'normal', color: '#d5e2eb' }}>Know the details.</em></h1>
+          <p style={{ maxWidth: 590, color: 'rgba(255,255,255,.92)', fontSize: 15, lineHeight: 1.9, marginLeft: 'auto', marginRight: 'auto' }}>Explore the Islamabad communities Monarch focuses on. Compare the area, then look closely at the exact block, street and property before making a decision.</p>
           <Link href="/contact" className="btn" style={{ marginTop: 26, background: '#fff', color: '#26394f', borderColor: '#fff' }}>Discuss a location ↗</Link>
         </div>
       </section>

@@ -10,12 +10,12 @@ export default function Contact() {
   return (
     <main className="contact-page" style={{ background: '#f5f3ee' }}>
       <section style={{ minHeight: 'min(760px, 76vh)', position: 'relative', display: 'flex', alignItems: 'center', color: '#fff', backgroundImage: 'linear-gradient(90deg,rgba(15,29,43,.88),rgba(15,29,43,.58) 55%,rgba(15,29,43,.16)),url(/Monarch-Marketing/videos/contact-welcoming-villa.webp)', backgroundPosition: 'center', backgroundSize: 'cover' }}>
-        <div className="container" style={{ width: '100%', paddingTop: 130, paddingBottom: 100, position: 'relative', zIndex: 1 }}>
-          <div style={{ maxWidth: 690 }}>
+        <div className="container" style={{ width: '100%', paddingTop: 130, paddingBottom: 100, position: 'relative', zIndex: 1, textAlign: 'center' }}>
+          <div style={{ maxWidth: 690, margin: '0 auto' }}>
             <div className="eyebrow" style={{ color: '#d5e2eb' }}>CONTACT MONARCH · YOUR NEXT CHAPTER</div>
             <h1 className="serif" style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 'clamp(38px,5.2vw,64px)', fontWeight: 600, lineHeight: 1.12, letterSpacing: '-0.035em', margin: '20px 0' }}>Let’s find the place<br /><em style={{ fontStyle: 'normal', color: '#d5e2eb' }}>that feels like yours.</em></h1>
-            <p style={{ maxWidth: 550, color: 'rgba(255,255,255,.9)', fontSize: 15, lineHeight: 1.9 }}>From finding the right property to planning a home from the ground up, tell us what you’re imagining. We’ll help you take the next step.</p>
-            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center', marginTop: 28 }}>
+            <p style={{ maxWidth: 550, color: 'rgba(255,255,255,.9)', fontSize: 15, lineHeight: 1.9, marginLeft: 'auto', marginRight: 'auto' }}>From finding the right property to planning a home from the ground up, tell us what you’re imagining. We’ll help you take the next step.</p>
+            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', marginTop: 28 }}>
               <a href="#contact-details" className="btn" style={{ background: '#fff', color: '#26394f', borderColor: '#fff' }}>Start a conversation ↓</a>
               <Link href="/properties" className="btn" style={{ color: '#fff', borderColor: 'rgba(255,255,255,.72)' }}>Explore properties</Link>
             </div>
