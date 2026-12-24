@@ -16,10 +16,12 @@ export default function RoomPhotoRedesign() {
   const [brief, setBrief] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
+  const [consent, setConsent] = useState(false);
 
   function choosePhoto(next: File | undefined) {
     setMessage("");
     setResult("");
+    setConsent(false);
     if (!next) return;
     if (!["image/jpeg", "image/png", "image/webp"].includes(next.type)) {
       setMessage("Please choose a JPG, PNG or WebP photo.");
@@ -77,13 +79,14 @@ export default function RoomPhotoRedesign() {
           <input ref={inputRef} type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => choosePhoto(event.target.files?.[0])} style={{ display: "none" }} />
           <button type="button" onClick={() => inputRef.current?.click()} className="btn btn-outline">Choose room photo</button>
           <p className="muted" style={{ fontSize: 10, lineHeight: 1.6 }}>JPG, PNG or WebP · max 4 MB. Upload only photos you have permission to use. You must be signed in. Your photo is sent to the configured Hugging Face AI provider for processing and is not saved by this function.</p>
+          <label style={{ display: "flex", gap: 8, alignItems: "flex-start", marginTop: 10, color: "#536170", fontSize: 11, lineHeight: 1.6 }}><input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} style={{ marginTop: 3 }} /> I agree to send this photo to the external AI provider to create my design concept.</label>
           <label htmlFor="ai-redesign-space" style={{ display: "block", color: "var(--navy)", fontSize: 11, margin: "15px 0 7px" }}>SPACE TYPE</label>
           <select id="ai-redesign-space" value={space} onChange={(event) => setSpace(event.target.value)} style={selectStyle}>{spaces.map((item) => <option key={item}>{item}</option>)}</select>
           <label htmlFor="ai-redesign-style" style={{ display: "block", color: "var(--navy)", fontSize: 11, margin: "15px 0 7px" }}>DESIGN STYLE</label>
           <select id="ai-redesign-style" value={style} onChange={(event) => setStyle(event.target.value)} style={selectStyle}>{styles.map((item) => <option key={item}>{item}</option>)}</select>
           <label htmlFor="ai-redesign-brief" style={{ display: "block", color: "var(--navy)", fontSize: 11, margin: "15px 0 7px" }}>EXTRA DETAILS (OPTIONAL)</label>
           <textarea id="ai-redesign-brief" value={brief} onChange={(event) => setBrief(event.target.value)} maxLength={400} rows={3} placeholder="e.g. Keep the existing windows, add warm lighting and more storage." style={{ ...selectStyle, resize: "vertical" }} />
-          <button type="button" disabled={!file || busy} onClick={redesign} className="btn" style={{ marginTop: 14, background: "#26394f", color: "#fff", borderColor: "#26394f", opacity: !file || busy ? .55 : 1, cursor: !file || busy ? "not-allowed" : "pointer" }}>{busy ? "Creating your concept…" : "Redesign with AI"}</button>
+          <button type="button" disabled={!file || !consent || busy} onClick={redesign} className="btn" style={{ marginTop: 14, background: "#26394f", color: "#fff", borderColor: "#26394f", opacity: !file || !consent || busy ? .55 : 1, cursor: !file || !consent || busy ? "not-allowed" : "pointer" }}>{busy ? "Creating your concept…" : "Redesign with AI"}</button>
           {message && <p role="status" style={{ color: result ? "#526b58" : "#765b39", fontSize: 11, lineHeight: 1.7, marginTop: 12 }}>{message}</p>}
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(140px,1fr))", gap: 12 }}>
