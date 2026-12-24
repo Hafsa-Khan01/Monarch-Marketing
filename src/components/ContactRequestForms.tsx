@@ -9,12 +9,12 @@ const categories = ["Buy Property", "Rent Property", "Plot", "House", "Construct
 
 type RequestMode = "enquiry" | "meeting";
 
-export default function ContactRequestForms() {
+export default function ContactRequestForms({ initialCategory = categories[0] }: { initialCategory?: string }) {
   const [mode, setMode] = useState<RequestMode>("enquiry");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [number, setNumber] = useState("");
-  const [category, setCategory] = useState(categories[0]);
+  const [category, setCategory] = useState(initialCategory);
   const [location, setLocation] = useState("");
   const [budget, setBudget] = useState("");
   const [message, setMessage] = useState("");
