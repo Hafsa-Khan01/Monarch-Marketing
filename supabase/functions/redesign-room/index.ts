@@ -34,7 +34,8 @@ Deno.serve(async (request) => {
     global: { headers: { Authorization: authorization } },
     auth: { persistSession: false, autoRefreshToken: false },
   });
-  const { data: auth, error: authError } = await supabase.auth.getUser();
+  const accessToken = authorization.slice("Bearer ".length);
+  const { data: auth, error: authError } = await supabase.auth.getUser(accessToken);
   if (authError || !auth.user) return json({ error: "Your session could not be verified. Please sign in again." }, 401);
 
   let payload: { image?: string; room?: string; style?: string; brief?: string };
