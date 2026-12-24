@@ -8,6 +8,7 @@ const links = [
   ['Construction','/construction'],
   ['Interiors','/design'],
   ['Imagine Your Home','/imagine'],
+  ['Villas','/villas'],
   ['Areas','/locations'],
   ['About','/about'],
   ['Contact','/contact'],
