@@ -30,18 +30,18 @@ export default function MapsPage() {
 
   return (
     <main style={{ background: '#f5f3ee', minHeight: '80vh', overflowX: 'clip' }}>
-      <section style={{ position: 'relative', minHeight: 360, display: 'flex', alignItems: 'center', color: '#fff', backgroundImage: "linear-gradient(90deg, rgba(13,27,40,.86) 0%, rgba(20,37,53,.58) 58%, rgba(20,37,53,.18) 100%), url('https://images.unsplash.com/photo-1772536888848-c0e7f0f6cf39?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=2400')", backgroundSize: 'cover', backgroundPosition: 'center 48%', padding: '74px 0 88px' }}>
-        <div className="container" style={{ width: '100%', position: 'relative', zIndex: 1 }}>
-          <div className="eyebrow" style={{ color: '#d5e2eb', letterSpacing: '.18em' }}>MONARCH MARKETING · MAP EXPERIENCE</div>
-          <h1 className="serif" style={{ maxWidth: 800, fontSize: 'clamp(42px,6vw,72px)', lineHeight: 1.04, fontWeight: 500, margin: '18px 0' }}>Step into the map.</h1>
-          <p style={{ maxWidth: 600, color: '#f0f3f5', fontSize: 15, lineHeight: 1.85, margin: 0 }}>Explore the communities around Islamabad and move between locations in one connected map experience.</p>
+      <section style={{ position: 'relative', minHeight: 360, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', textAlign: 'center', backgroundImage: "linear-gradient(90deg, rgba(13,27,40,.86) 0%, rgba(20,37,53,.58) 58%, rgba(20,37,53,.18) 100%), url('https://images.unsplash.com/photo-1772536888848-c0e7f0f6cf39?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=2400')", backgroundSize: 'cover', backgroundPosition: 'center 48%', padding: '74px 0 88px' }}>
+        <div className="container" style={{ width: '100%', position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+          <div className="eyebrow" style={{ color: '#d5e2eb', letterSpacing: '.18em', textAlign: 'center' }}>MONARCH MARKETING · MAP EXPERIENCE</div>
+          <h1 className="serif" style={{ maxWidth: 800, fontSize: 'clamp(42px,6vw,72px)', lineHeight: 1.04, fontWeight: 500, margin: '18px auto' }}>Step into the map.</h1>
+          <p style={{ maxWidth: 600, color: '#f0f3f5', fontSize: 15, lineHeight: 1.85, margin: '0 auto' }}>Explore the communities around Islamabad and move between locations in one connected map experience.</p>
         </div>
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(0deg, rgba(13,27,40,.38), transparent 48%)', pointerEvents: 'none' }} />
       </section>
 
       <section style={{ padding: '34px 0 0' }}>
-        <div className="container" style={{ width: '100%', paddingBottom: 24 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'end', gap: 18, flexWrap: 'wrap' }}>
+        <div className="container" style={{ width: '100%', paddingBottom: 24, textAlign: 'center' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: 12, textAlign: 'center' }}>
             <div>
               <div className="eyebrow">EXPLORE THE REGION</div>
               <h2 className="serif" style={{ color: '#26394f', fontSize: 'clamp(27px,3vw,38px)', fontWeight: 500, margin: '8px 0 0' }}>{view.name}</h2>
@@ -49,7 +49,7 @@ export default function MapsPage() {
             </div>
             <a href={largerMapUrl} target="_blank" rel="noreferrer" style={{ color: '#26394f', fontSize: 13, fontWeight: 700, textDecoration: 'none', paddingBottom: 4 }}>Open larger map ↗</a>
           </div>
-          <div style={{ display: 'flex', gap: 9, flexWrap: 'wrap', marginTop: 22 }} aria-label="Choose map area">
+          <div style={{ display: 'flex', justifyContent: 'center', gap: 9, flexWrap: 'wrap', marginTop: 22 }} aria-label="Choose map area">
             {views.map((item, index) => (
               <button key={item.name} type="button" onClick={() => setSelected(index)} aria-pressed={selected === index}
                 style={{ border: selected === index ? '1px solid #26394f' : '1px solid #d8d8d2', background: selected === index ? '#26394f' : '#fff', color: selected === index ? '#fff' : '#26394f', padding: '11px 16px', borderRadius: 999, fontSize: 12, lineHeight: 1.4, cursor: 'pointer', whiteSpace: 'normal', textAlign: 'center' }}>
@@ -62,7 +62,7 @@ export default function MapsPage() {
         <div style={{ width: '100%', position: 'relative', background: '#e7e8e4', borderTop: '1px solid #d9dcd9', borderBottom: '1px solid #d9dcd9' }}>
           <iframe key={selected} title={'OpenStreetMap: ' + view.name} src={mapUrl} style={{ display: 'block', width: '100%', height: 'clamp(650px, 88vh, 1080px)', minHeight: 650, border: 0 }} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
           <div className="container" style={{ paddingTop: 13, paddingBottom: 16 }}>
-            <p style={{ color: '#65727e', fontSize: 11, lineHeight: 1.7, margin: 0 }}>
+            <p style={{ color: '#65727e', fontSize: 11, lineHeight: 1.7, margin: '0 auto', textAlign: 'center', maxWidth: 900 }}>
               {selected === 4 ? 'Coordinates: 33.7017503, 72.8031296. The specific area or property name has not yet been confirmed.' : 'Map views are indicative only; they do not show verified property pins or confirm boundaries, access, availability or approvals.'}
               {' '}© OpenStreetMap contributors.
             </p>
@@ -70,10 +70,10 @@ export default function MapsPage() {
         </div>
 
         <div className="container" style={{ paddingTop: 42, paddingBottom: 76 }}>
-          <div className="eyebrow">EXPLORE AREA GUIDES</div>
+          <div className="eyebrow" style={{ textAlign: 'center' }}>EXPLORE AREA GUIDES</div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 16, marginTop: 16 }}>
             {areas.map(([name, href, description]) => (
-              <Link key={href} href={href} style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 10, minWidth: 0, minHeight: 126, boxSizing: 'border-box', background: '#fff', border: '1px solid #e5e2dc', padding: '22px 24px', color: '#26394f', textDecoration: 'none', overflowWrap: 'anywhere' }}>
+              <Link key={href} href={href} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 10, minWidth: 0, minHeight: 126, boxSizing: 'border-box', background: '#fff', border: '1px solid #e5e2dc', padding: '22px 24px', color: '#26394f', textDecoration: 'none', overflowWrap: 'anywhere' }}>
                 <strong style={{ display: 'block', fontSize: 15, lineHeight: 1.45 }}>{name}</strong>
                 <span style={{ fontSize: 12, color: '#65727e', lineHeight: 1.6 }}>{description}</span>
                 <span style={{ fontSize: 12, color: '#6885a0', fontWeight: 700, marginTop: 'auto' }}>View area guide ↗</span>
