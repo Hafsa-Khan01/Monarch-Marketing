@@ -23,8 +23,8 @@ export default function MapsPage() {
   ];
 
   return (
-    <main style={{ background: '#f5f3ee', minHeight: '80vh', overflowX: 'clip' }}>
-      <section style={{ position: 'relative', minHeight: 360, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', textAlign: 'center', backgroundImage: "linear-gradient(90deg, rgba(13,27,40,.86) 0%, rgba(20,37,53,.58) 58%, rgba(20,37,53,.18) 100%), url('https://images.unsplash.com/photo-1772536888848-c0e7f0f6cf39?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=2400')", backgroundSize: 'cover', backgroundPosition: 'center 48%', padding: '74px 0 88px' }}>
+    <main className="maps-page" style={{ background: '#f5f3ee', minHeight: '80vh', overflowX: 'clip' }}>
+      <section className="maps-hero" style={{ position: 'relative', minHeight: 'clamp(460px, 60vh, 620px)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', textAlign: 'center', backgroundImage: "linear-gradient(90deg, rgba(13,27,40,.84) 0%, rgba(20,37,53,.54) 58%, rgba(20,37,53,.22) 100%), url('/Monarch-Marketing/videos/multi-gardens-aerial-community.webp')", backgroundSize: 'cover', backgroundPosition: 'center 48%', padding: 'clamp(138px, 17vh, 176px) 0 84px' }}>
         <div className="container" style={{ width: '100%', position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
           <div className="eyebrow" style={{ color: '#d5e2eb', letterSpacing: '.18em', textAlign: 'center' }}>MONARCH MARKETING · MAP EXPERIENCE</div>
           <h1 className="serif" style={{ maxWidth: 800, fontSize: 'clamp(42px,6vw,72px)', lineHeight: 1.04, fontWeight: 500, margin: '18px auto' }}>Step into the map.</h1>
