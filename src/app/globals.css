@@ -1508,3 +1508,65 @@ main.monarch-home > .home-hero > .home-hero-video {
     line-height: 1.75;
   }
 }
+
+
+/* Phase 1 — consistent rounded cards across the public website.
+   Scoped to content cards only; hero sections and hero media are untouched. */
+:root { --monarch-card-radius: 18px; }
+:is(
+  .card,
+  .home-service-card,
+  .home-location-card,
+  .home-journal-card,
+  .monarch-blog-card,
+  .journal-card,
+  .article-related-card,
+  .listing-map-layout article,
+  .property-inventory-card,
+  .interiors-page article,
+  .construction-page article
+) {
+  border-radius: var(--monarch-card-radius);
+  overflow: hidden;
+}
+
+/* Phase 1 — keep journal articles clear of the site-wide overlay navigation.
+   The public header is absolutely positioned; reserve its space on article pages
+   only so the breadcrumb, title panel and page background never sit underneath it. */
+.monarch-article-page {
+  padding-top: 86px;
+}
+.monarch-article-page .article-topline {
+  position: relative;
+  z-index: 1;
+  padding-top: 0;
+}
+.monarch-article-page .article-header {
+  position: relative;
+  z-index: 0;
+  clear: both;
+}
+@media (max-width: 760px) {
+  .monarch-article-page {
+    padding-top: 72px;
+  }
+}
+
+
+/* Phase 1 — keep card edges clean: rounded corners without grey outlines.
+   Existing card fills and section backgrounds remain unchanged. */
+:is(
+  .card,
+  .home-service-card,
+  .home-location-card,
+  .home-journal-card,
+  .monarch-blog-card,
+  .journal-card,
+  .article-related-card,
+  .listing-map-layout article,
+  .property-inventory-card,
+  .interiors-page article,
+  .construction-page article
+) {
+  border-color: transparent;
+}

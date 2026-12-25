@@ -88,7 +88,7 @@ export default function AreaPropertyListings({ areaGroup }: { areaGroup: AreaGro
         ) : (
           <div style={{ display: "grid", gap: 14 }}>
             {properties.map((property) => (
-              <article key={property.id} style={{ display: "grid", gridTemplateColumns: "minmax(190px,38%) 1fr", background: "#fff", border: "1px solid #e5e5e1", overflow: "hidden", minHeight: 210 }}>
+              <article className="property-inventory-card" key={property.id} style={{ display: "grid", gridTemplateColumns: "minmax(190px,38%) 1fr", background: "#fff", border: "1px solid #e5e5e1", overflow: "hidden", minHeight: 210 }}>
                 <div role="img" aria-label={property.title} style={{ minHeight: 210, backgroundColor: "#e9e7e1", backgroundImage: property.cover_image ? 'url("' + property.cover_image + '")' : "url(/Monarch-Marketing/videos/properties-modern-villa.webp)", backgroundPosition: "center", backgroundSize: "cover" }} />
                 <div style={{ padding: "20px 22px", display: "flex", flexDirection: "column", justifyContent: "center" }}>
                   <div style={{ fontSize: 10, color: "#75818b", letterSpacing: ".08em" }}>{property.location || areaNames[areaGroup]} · {(property.property_type || "House").replace(/^./, (value) => value.toUpperCase())}</div>

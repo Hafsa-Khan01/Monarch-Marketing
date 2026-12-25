@@ -23,15 +23,15 @@ export const journalPosts: JournalPost[] = [
   {
     slug: 'smart-property-buying-islamabad-checklist',
     category: 'PROPERTY GUIDES',
-    title: 'Buying Property in Islamabad? 8 Checks to Make Before You Commit',
-    excerpt: 'A considered checklist for reviewing documents, development status, location, costs and long-term suitability before buying a plot or home.',
+    title: 'Buying Property in Islamabad: 8 Essential Checks Before You Commit',
+    excerpt: 'A practical due-diligence guide to ownership records, approvals, site visits, total costs and the questions every buyer should ask before purchasing a plot or home.',
     image: 'photo-1600607687920-4e2a09cf159d',
     imageAlt: 'Contemporary residence framed by a landscaped garden',
     readTime: '7 min read',
     author: 'Monarch Editorial Team',
     sections: [
       { heading: 'Start with a clear buying brief', paragraphs: [
-        'Buying property is a major financial decision. Whether you are considering a residential plot, a completed home or an investment opportunity in Islamabad, careful research before making a commitment can help you avoid costly surprises.',
+        'Buying a property in Islamabad calls for more than comparing asking prices and photographs. Ownership records, approval status, the condition of the site and the full cost of purchase all deserve careful review before you make a commitment.',
         'Before viewing options, write down your budget, intended use, preferred location and timeline. A plot for long-term investment, a home for immediate family use and a property intended for rental income each call for different priorities. A clear brief makes comparisons more meaningful and helps you recognise when a property is not right for you.'
       ]},
       { heading: '1. Verify ownership and paperwork', paragraphs: [
@@ -75,15 +75,15 @@ export const journalPosts: JournalPost[] = [
   {
     slug: 'building-trust-across-islamabad',
     category: 'PROPERTY & CLIENT GUIDANCE',
-    title: 'Building Trust Across Islamabad: A More Considered Property Experience',
-    excerpt: 'A practical look at clear communication, informed property decisions and the questions worth asking before you move forward.',
+    title: 'A More Considered Property Experience: Clarity, Communication and Trust',
+    excerpt: 'Why a clear brief, transparent communication and documented expectations matter when choosing a property adviser or planning a building project.',
     image: 'photo-1600607687939-ce8a6c25118c',
     imageAlt: 'Contemporary residential architecture with a landscaped approach',
     readTime: '5 min read',
     author: 'Monarch Editorial Team',
     sections: [
       { heading: 'A relationship-led approach to property', paragraphs: [
-        'In Islamabad’s evolving real estate landscape, trust is built through clear communication, informed guidance and consistent follow-through. Monarch Marketing works across property services and building services, supporting clients as they explore property opportunities and plan their next steps.',
+        'A property decision involves more than choosing an address. Buyers need clear information, realistic expectations and a reliable way to resolve questions as they arise. That is why a considered client experience begins with listening, explaining the process and keeping important details visible.',
         'For buyers and families, a property decision is rarely just a transaction. It involves practical questions about location, documentation, budget and the way a space will support everyday life. A considered advisory process gives those questions the attention they deserve.'
       ]},
       { heading: 'Start with the client’s priorities', paragraphs: [
@@ -104,15 +104,15 @@ export const journalPosts: JournalPost[] = [
   {
     slug: 'excellence-in-every-brick',
     category: 'CONSTRUCTION',
-    title: 'Excellence in Every Brick: Planning a Construction Project with Clarity',
-    excerpt: 'A practical look at project scope, material specifications, site coordination and realistic construction schedules.',
+    title: 'Planning a Construction Project: From Brief and Budget to Handover',
+    excerpt: 'A homeowner’s guide to defining project scope, reviewing specifications, coordinating site work and setting realistic delivery expectations.',
     image: 'photo-1600585154340-be6161a56a0c',
     imageAlt: 'Modern home with considered exterior detailing and landscaped surroundings',
     readTime: '5 min read',
     author: 'Monarch Editorial Team',
     sections: [
       { heading: 'Quality begins before construction', paragraphs: [
-        'Constructing a home or commercial space is one of life’s significant investments. The finished result depends on decisions made well before the final handover: understanding the brief, coordinating drawings, setting a realistic scope and planning the work in a practical sequence.',
+        'A successful construction project is shaped long before work begins on site. A clear brief, coordinated drawings, an agreed scope and a realistic sequence of work give the client and project team a shared basis for decisions throughout delivery.',
         'At Monarch Marketing, construction and builders services are presented around three core principles: capable teams, A-quality materials and disciplined delivery. These principles provide a framework for discussing expectations with clients before work begins.'
       ]},
       { heading: 'The people behind the plans', paragraphs: [
@@ -136,15 +136,15 @@ export const journalPosts: JournalPost[] = [
   {
     slug: 'elevating-spaces-luxury-interior-design',
     category: 'INTERIORS & FINISHING',
-    title: 'Elevating Spaces: Luxury Interior Design and Finishing for Villas and Offices',
-    excerpt: 'How thoughtful layouts, lighting, materials and finishing can bring residential villas and professional workspaces to life.',
+    title: 'Interior Design That Works: Thoughtful Finishes for Homes and Offices',
+    excerpt: 'Explore how space planning, layered lighting, durable materials and carefully specified finishes shape comfortable homes and functional workspaces.',
     image: 'photo-1600210492486-724fe5c67fb0',
     imageAlt: 'Refined contemporary living room with layered lighting and premium finishes',
     readTime: '5 min read',
     author: 'Monarch Editorial Team',
     sections: [
       { heading: 'Designing beyond the first impression', paragraphs: [
-        'A well-built structure comes to life through thoughtful interior design and refined finishing. A successful space should feel considered, but it should also support the way people live, work and move through it every day.',
+        'Good interior design balances visual character with the practical needs of the people using a space. Proportion, circulation, lighting, storage and material choices should work together so that a finished room feels cohesive and remains comfortable in everyday use.',
         'Monarch Marketing offers interior designing and finishing services across Islamabad, with a stated focus on B-17, Faisal Hills and Multi Gardens. Its work includes premium office finishing and luxury residential villas.'
       ]},
       { heading: 'A layout that works for its occupants', paragraphs: [
@@ -169,8 +169,8 @@ export const journalPosts: JournalPost[] = [
   {
     slug: 'monarch-villas-easy-installment-plan',
     category: 'NEW HOMES & VILLAS',
-    title: 'Monarch Villas: A New Home, with an Easier Way to Pay',
-    excerpt: 'Explore the Monarch Villas offer: three home categories, a 30% booking down payment and a proposed 18-month monthly instalment plan for eligible villas.',
+    title: 'Monarch Villas: Understanding the Proposed Payment Plan and Home Options',
+    excerpt: 'An overview of the villa categories and the proposed 30% booking payment with an 18-month instalment schedule. Confirm unit availability and all terms in writing before booking.',
     image: 'monarch-villas-feature',
     imageAlt: 'Contemporary family villa with a landscaped garden and welcoming entrance',
     gallery: [
@@ -183,7 +183,7 @@ export const journalPosts: JournalPost[] = [
     featured: true,
     sections: [
       { heading: 'A more considered route to owning a home', paragraphs: [
-        'A home is more than a purchase. It is where everyday routines take shape, families spend time together and new memories begin. For many buyers, however, arranging the full purchase amount at once can make the next step feel difficult.',
+        'Choosing a home is both a personal and financial decision. Alongside location, layout and construction quality, buyers need a clear understanding of the payment structure, contractual obligations and timing before deciding whether a particular property is suitable.',
         'Monarch Villas, presented by Monarch Marketing and Monarch Builders, introduces an instalment-based option for buyers considering a newly constructed home. The aim is to make the payment journey more manageable while giving families an opportunity to explore the home before making a decision.'
       ]},
       { heading: 'How the proposed payment plan works', paragraphs: [
