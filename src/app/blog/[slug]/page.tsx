@@ -12,12 +12,19 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return post ? {
     title: `${post.title} | Monarch Journal`,
     description: post.excerpt,
-    openGraph: { title: post.title, description: post.excerpt, images: [`https://images.unsplash.com/${post.image}?auto=format&fit=crop&w=1200&q=88`] },
+    openGraph: { title: post.title, description: post.excerpt, images: [imageUrl(post.image)] },
   } : {};
 }
 
-const imageUrl = (image: string) =>
-  `https://images.unsplash.com/${image}?auto=format&fit=crop&w=1800&q=90`;
+const imageUrl = (image: string) => {
+  const images: Record<string, string> = {
+    'photo-1600607687920-4e2a09cf159d': '/Monarch-Marketing/videos/properties-modern-villa-800.webp',
+    'photo-1600585154340-be6161a56a0c': '/Monarch-Marketing/videos/home-signature-villa-800.webp',
+    'photo-1600210492486-724fe5c67fb0': '/Monarch-Marketing/videos/interiors-luxury-living-room-800.webp',
+    'photo-1600607687939-ce8a6c25118c': '/Monarch-Marketing/videos/community-gateway-800.webp',
+  };
+  return images[image] || '/Monarch-Marketing/videos/properties-modern-villa-800.webp';
+};
 
 export default async function BlogArticle({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -37,13 +44,13 @@ export default async function BlogArticle({ params }: { params: Promise<{ slug: 
         </div>
       </header>
 
-      <div className="container article-hero-image"><img src={imageUrl(post.image)} alt={post.imageAlt} /></div>
+      <div className="container article-hero-image"><img src={imageUrl(post.image)} alt={post.imageAlt} width="1200" height="750" fetchPriority="high" decoding="async" /></div>
 
       {post.gallery?.length ? (
         <section className="container article-photo-gallery" aria-label="Monarch Villas photo gallery">
           {post.gallery.map((photo) => (
             <figure key={photo.image}>
-              <img src={imageUrl(photo.image)} alt={photo.alt} loading="lazy" />
+              <img src={imageUrl(photo.image)} alt={photo.alt} width="800" height="600" loading="lazy" decoding="async" />
               <figcaption>{photo.caption}</figcaption>
             </figure>
           ))}
@@ -76,7 +83,7 @@ export default async function BlogArticle({ params }: { params: Promise<{ slug: 
           <h2 className="serif">More from the journal.</h2>
           <div className="article-related-grid">
             {related.map((item) => <article className="article-related-card" key={item.slug}>
-              <Link href={`/blog/${item.slug}/`}><img src={`https://images.unsplash.com/${item.image}?auto=format&fit=crop&w=800&q=85`} alt={item.imageAlt} loading="lazy" /></Link>
+              <Link href={`/blog/${item.slug}/`}><img src={imageUrl(item.image)} alt={item.imageAlt} width="800" height="500" loading="lazy" decoding="async" /></Link>
               <div className="journal-category">{item.category}</div>
               <h3 className="serif"><Link href={`/blog/${item.slug}/`}>{item.title}</Link></h3>
               <Link className="journal-read-link" href={`/blog/${item.slug}/`}>Read article <span>↗</span></Link>

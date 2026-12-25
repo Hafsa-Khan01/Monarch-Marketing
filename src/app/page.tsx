@@ -8,7 +8,7 @@ const services = [
     description: 'Find and buy a property with clear information and guidance from our team.',
     action: 'View properties for sale',
     href: '/properties',
-    image: '/Monarch-Marketing/videos/properties-modern-villa.webp',
+    image: '/Monarch-Marketing/videos/properties-modern-villa-800.webp',
     alt: 'Contemporary residential property exterior',
   },
   {
@@ -17,7 +17,7 @@ const services = [
     description: 'Explore rental options and tell us what you need in your next home.',
     action: 'Explore rentals',
     href: '/rentals',
-    image: '/Monarch-Marketing/videos/rentals-luxury-apartment-interior.webp',
+    image: '/Monarch-Marketing/videos/rentals-luxury-apartment-interior-800.webp',
     alt: 'Bright modern rental apartment interior',
   },
   {
@@ -26,7 +26,7 @@ const services = [
     description: 'Discuss your plot, requirements and the process of planning a home.',
     action: 'Discuss construction',
     href: '/construction',
-    image: '/Monarch-Marketing/videos/construction-building-progress.webp',
+    image: '/Monarch-Marketing/videos/construction-building-progress-800.webp',
     alt: 'Residential home construction in progress',
   },
   {
@@ -35,18 +35,24 @@ const services = [
     description: 'Explore interior ideas, home concepts and a direction for your space.',
     action: 'Explore interiors',
     href: '/design',
-    image: '/Monarch-Marketing/videos/interiors-luxury-living-room.webp',
+    image: '/Monarch-Marketing/videos/interiors-luxury-living-room-800.webp',
     alt: 'Calm contemporary living room interior',
   },
 ];
 
 const locations = [
-  { number: '01', name: 'Faisal Hills', href: '/locations/faisal-hills', note: 'Explore the area', image: '/Monarch-Marketing/videos/community-gateway.webp' },
-  { number: '02', name: 'Multi Gardens', href: '/locations/multi-gardens', note: 'Including B-17', image: '/Monarch-Marketing/videos/multi-gardens-entrance-sign.webp' },
-  { number: '03', name: 'Faisal Margalla City', href: '/locations/faisal-margalla-city', note: 'Explore the area', image: '/Monarch-Marketing/videos/faisal-margalla-city.jpg' },
+  { number: '01', name: 'Faisal Hills', href: '/locations/faisal-hills', note: 'Explore the area', image: '/Monarch-Marketing/videos/community-gateway-800.webp' },
+  { number: '02', name: 'Multi Gardens', href: '/locations/multi-gardens', note: 'Including B-17', image: '/Monarch-Marketing/videos/multi-gardens-entrance-sign-800.webp' },
+  { number: '03', name: 'Faisal Margalla City', href: '/locations/faisal-margalla-city', note: 'Explore the area', image: '/Monarch-Marketing/videos/faisal-margalla-city-800.webp' },
 ];
 
-const imageUrl = (image: string) => `https://images.unsplash.com/${image}?auto=format&fit=crop&w=900&q=82`;
+const journalImages: Record<string, string> = {
+  'photo-1600607687920-4e2a09cf159d': '/Monarch-Marketing/videos/properties-modern-villa-800.webp',
+  'photo-1600585154340-be6161a56a0c': '/Monarch-Marketing/videos/home-signature-villa-800.webp',
+  'photo-1600210492486-724fe5c67fb0': '/Monarch-Marketing/videos/interiors-luxury-living-room-800.webp',
+  'photo-1600607687939-ce8a6c25118c': '/Monarch-Marketing/videos/community-gateway-800.webp',
+};
+const imageUrl = (image: string) => journalImages[image] || '/Monarch-Marketing/videos/properties-modern-villa-800.webp';
 const latestArticles = journalPosts.filter((post) => post.slug !== 'building-trust-across-islamabad').slice(0, 3);
 
 export const metadata = {
@@ -58,15 +64,13 @@ export default function Home() {
   return (
     <main className="monarch-home">
       <section className="home-hero">
-        <video className="home-hero-video" autoPlay muted loop playsInline preload="metadata" poster="/Monarch-Marketing/videos/home-signature-villa.webp" aria-hidden="true">
-          <source src="https://videos.pexels.com/video-files/40807486/40807486-hd_1920_1080_30fps.mp4" type="video/mp4" />
-        </video>
+        <img className="home-hero-image" src="/Monarch-Marketing/videos/home-signature-villa-1200.webp" srcSet="/Monarch-Marketing/videos/home-signature-villa-480.webp 480w, /Monarch-Marketing/videos/home-signature-villa-800.webp 800w, /Monarch-Marketing/videos/home-signature-villa-1200.webp 1200w" sizes="100vw" alt="" aria-hidden="true" width="1600" height="900" fetchPriority="high" decoding="async" />
         <div className="home-hero-shade" />
         <div className="container home-hero-content">
           <div className="eyebrow">MONARCH MARKETING · ISLAMABAD</div>
           <h1 className="serif">Property, rentals,<br /><em>construction and interiors.</em></h1>
           <p>Explore property opportunities, find a rental, plan construction or shape the interior of your home in Islamabad.</p>
-          <p className="home-hero-service-area">Serving B-17, Faisal Hills and Multi Gardens.</p>
+          <p className="home-hero-service-area">Serving Faisal Hills, Multi Gardens (including B-17) and Faisal Margalla City.</p>
           <div className="home-hero-actions">
             <Link href="#services" className="btn home-light-btn">Explore our services <span>↓</span></Link>
             <Link href="/contact" className="btn home-ghost-btn">Talk to Monarch <span>↗</span></Link>
@@ -86,7 +90,16 @@ export default function Home() {
             {services.map((service) => (
               <article className="home-service-card" key={service.href}>
                 <Link href={service.href} className="home-service-image" aria-label={service.action}>
-                  <img src={service.image} alt={service.alt} />
+                  <img
+                    src={service.image}
+                    srcSet={service.image.replace('-800.webp', '-480.webp') + ' 480w, ' + service.image + ' 800w, ' + service.image.replace('-800.webp', '-1200.webp') + ' 1200w'}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1050px) 50vw, 25vw"
+                    alt={service.alt}
+                    width={800}
+                    height={500}
+                    loading="lazy"
+                    decoding="async"
+                  />
                   <span className="home-service-number">{service.number}</span>
                 </Link>
                 <div className="home-service-copy">
@@ -121,7 +134,7 @@ export default function Home() {
           <div className="home-location-grid">
             {locations.map((location, index) => (
               <Link href={location.href} className={`home-location-card home-location-card-${index + 1}`} key={location.name}>
-                <div className="home-location-image" style={{ backgroundImage: `url("${location.image}")` }} />
+                <div className="home-location-image"><img src={location.image} alt="" width="800" height="500" loading="lazy" decoding="async" /></div>
                 <div className="home-location-overlay" />
                 <div className="home-location-meta"><span>0{index + 1} / AREA</span><span>↗</span></div>
                 <div className="home-location-title"><h3 className="serif">{location.name}</h3><span>{location.note}</span></div>

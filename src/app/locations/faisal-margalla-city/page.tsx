@@ -9,9 +9,9 @@ export const metadata = {
 export default function FaisalMargallaCityPage() {
   return (
     <main className="location-page">
-      <section style={{ minHeight: 480, display: 'flex', alignItems: 'center', color: '#fff', background: 'linear-gradient(90deg,rgba(20,35,50,.82),rgba(20,35,50,.18)),url(https://media.zameen.com/thumbnails/288906184-800x600.jpeg) center 48%/cover' }}>
+      <section style={{ minHeight: 480, display: 'flex', alignItems: 'center', color: '#fff', background: 'linear-gradient(90deg,rgba(20,35,50,.82),rgba(20,35,50,.18)),url(/Monarch-Marketing/videos/faisal-margalla-city-800.webp) center 48%/cover' }}>
         <div className="container" style={{ paddingTop: 100, paddingBottom: 90 }}>
-          <div className="eyebrow" style={{ color: '#d5e2eb' }}>MONARCH MARKETING / LOCATION GUIDE</div>
+          <div className="eyebrow" style={{ color: '#d5e2eb' }}>MONARCH MARKETING / LOCATION 03</div>
           <h1 className="serif" style={{ fontSize: 'clamp(42px,6vw,66px)', fontWeight: 500, margin: '16px 0', lineHeight: 1.1 }}>Faisal Margalla City</h1>
           <p style={{ maxWidth: 610, color: '#edf0f2', lineHeight: 1.85, fontSize: 15 }}>Explore Faisal Margalla City and discuss the specific property details you would like to verify.</p>
           <Link className="btn home-light-btn" href="/contact" style={{ marginTop: 18 }}>Ask about this location <span>↗</span></Link>
@@ -26,6 +26,7 @@ export default function FaisalMargallaCityPage() {
           <Link href="/contact" className="btn btn-primary">Discuss Faisal Margalla City <span>↗</span></Link>
         </div>
       </section>
+      <section className="section" style={{ background: "#fff" }}><div className="container" style={{ display: "flex", justifyContent: "space-between", gap: 20, flexWrap: "wrap" }}><Link href="/properties" style={{ color: "var(--navy)", fontSize: 13 }}>← Back to properties</Link><Link href="/locations/faisal-hills" style={{ color: "var(--navy)", fontSize: 13 }}>← Faisal Hills</Link><Link href="/locations/multi-gardens" style={{ color: "var(--navy)", fontSize: 13 }}>Multi Gardens (including B-17) →</Link></div></section>
       <AreaPropertyListings areaGroup="faisal-margalla-city" />
     </main>
   );

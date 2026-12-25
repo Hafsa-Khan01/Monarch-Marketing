@@ -1,5 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
-:root{--navy:#26394f;--blue:#3f6380;--ivory:#f5f3ee;--gold:#c2a878;--ink:#202a35;--muted:#697581}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font-family:'DM Sans',sans-serif}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.serif{font-family:'Playfair Display',serif}.container{width:min(1180px,calc(100% - 48px));margin:auto}.eyebrow{color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--navy);padding:13px 19px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:.2s}.btn-primary{background:var(--navy);color:#fff}.btn-primary:hover{background:#1b2b3e}.btn-outline{background:transparent;color:var(--navy)}.btn-outline:hover{background:var(--ivory)}.section{padding:88px 0}.muted{color:var(--muted)}.card{border:1px solid #e8e7e2;background:#fff}.field{width:100%;border:1px solid #d9dce0;background:white;padding:12px 13px;color:var(--ink);outline:none}.field:focus{border-color:var(--blue)}
+:root{--navy:#26394f;--blue:#3f6380;--ivory:#f5f3ee;--gold:#c2a878;--ink:#202a35;--muted:#697581}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font-family:Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.serif{font-family:Georgia,'Times New Roman',serif}.container{width:min(1180px,calc(100% - 48px));margin:auto}.eyebrow{color:#806333;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--navy);padding:13px 19px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:.2s}.btn-primary{background:var(--navy);color:#fff}.btn-primary:hover{background:#1b2b3e}.btn-outline{background:transparent;color:var(--navy)}.btn-outline:hover{background:var(--ivory)}.section{padding:88px 0}.muted{color:var(--muted)}.card{border:1px solid #e8e7e2;background:#fff}.field{width:100%;border:1px solid #d9dce0;background:white;padding:12px 13px;color:var(--ink);outline:none}.field:focus{border-color:var(--blue)}
 
 
 /* Imagine Your Home: responsive layout */
@@ -87,7 +86,7 @@ img{max-width:100%}
 @media(max-width:560px){.site-header-inner{min-height:70px}.brand-name{font-size:18px}.brand-mark{width:38px;height:38px}}
 /* Cinematic full-bleed homepage video hero */
 .home-hero{position:relative;isolation:isolate;min-height:760px;min-height:min(850px,100svh);display:flex;align-items:center;overflow:hidden;background:#182736;color:#fff}
-.home-hero-video{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:-2;pointer-events:none;transform:scale(1.18)}
+.home-hero-image{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:-2;pointer-events:none;object-fit:cover;transform:scale(1.12)}
 .home-hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,24,36,.78),rgba(12,24,36,.35) 58%,rgba(12,24,36,.28)),linear-gradient(0deg,rgba(12,24,36,.42),transparent 55%)}
 .home-hero-content{padding-top:150px;padding-bottom:100px;width:100%;max-width:1180px}
 .home-hero-content>div:first-child{color:#e7d9bd}
@@ -99,13 +98,13 @@ img{max-width:100%}
 .home-hero-search{max-width:760px;margin-top:38px;padding:10px;border-radius:5px;background:rgba(255,255,255,.96);box-shadow:0 18px 55px rgba(0,0,0,.22)}
 .hero-video-caption{position:absolute;right:30px;bottom:25px;color:rgba(255,255,255,.78);font-size:9px;letter-spacing:.2em}
 @media(max-width:640px){.home-hero{min-height:790px}.home-hero-content{padding-top:130px;padding-bottom:90px}.home-hero h1{font-size:clamp(42px,12vw,62px)}.home-hero-search{margin-top:28px}.hero-video-caption{left:20px;right:20px;font-size:8px}}
-@media(prefers-reduced-motion:reduce){.home-hero-video{display:none}.home-hero{background:#26394f}}
+@media(prefers-reduced-motion:reduce){.home-hero{background:#26394f}}
 
 
 /* Editorial luxury homepage: cinematic hero, generous typography and image-led discovery */
 .monarch-home{overflow:hidden}
 .home-hero{min-height:min(900px,100svh);height:850px;max-height:900px}
-.home-hero-video{transform:scale(1.12)}
+.home-hero-image{transform:scale(1.12)}
 .home-hero-shade{background:linear-gradient(90deg,rgba(13,25,37,.76),rgba(13,25,37,.28) 68%,rgba(13,25,37,.12)),linear-gradient(0deg,rgba(13,25,37,.48),transparent 58%)}
 .home-hero-content{padding-top:175px;padding-bottom:110px}
 .home-hero h1{font-size:clamp(52px,7.2vw,94px);letter-spacing:-.035em;line-height:1.02;font-weight:500;max-width:850px}
@@ -121,7 +120,7 @@ img{max-width:100%}
 .home-intro-copy p,.home-design-copy p,.home-construction-panel p{font-size:13px;line-height:2;color:var(--muted);max-width:480px;margin:0 0 25px}
 .text-link{display:inline-flex;gap:18px;align-items:center;color:var(--navy);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--gold);padding-bottom:10px}
 .text-link span{color:var(--gold);font-size:16px}
-.home-intro-image{min-height:410px;background:url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1100&q=85') center/cover}
+.home-intro-image{min-height:410px;background:url('/Monarch-Marketing/videos/properties-modern-villa-800.webp') center/cover}
 .home-locations{background:var(--ivory);padding:110px 0 100px}
 .home-section-heading{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:42px}
 .home-section-heading h2{margin:12px 0 0}
@@ -132,6 +131,7 @@ img{max-width:100%}
 .home-location-card-3{margin-top:84px;min-height:356px}
 .home-location-image,.home-location-overlay{position:absolute;inset:0}
 .home-location-image{background-position:center;background-size:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.home-location-image img{display:block;width:100%;height:100%;object-fit:cover;transition:inherit}
 .home-location-card:hover .home-location-image{transform:scale(1.055)}
 .home-location-overlay{background:linear-gradient(180deg,rgba(12,24,36,.24),transparent 38%,rgba(12,24,36,.78))}
 .home-location-meta{position:absolute;top:22px;left:22px;right:22px;display:flex;justify-content:space-between;font-size:9px;letter-spacing:.16em;color:#fff}
@@ -143,14 +143,14 @@ img{max-width:100%}
 .home-design{padding:125px 0}
 .home-design-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(45px,8vw,110px);align-items:center}
 .home-design-visual{position:relative;min-height:530px}
-.home-design-photo{position:absolute;inset:0 45px 35px 0;background:url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=85') center/cover}
+.home-design-photo{position:absolute;inset:0 45px 35px 0;background:url('/Monarch-Marketing/videos/interiors-luxury-living-room-800.webp') center/cover}
 .home-design-note{position:absolute;right:0;bottom:0;background:#fff;padding:25px 28px;min-width:210px;box-shadow:0 12px 40px rgba(31,45,58,.1);display:grid;gap:6px}
 .home-design-note span{font-size:9px;letter-spacing:.18em;color:var(--gold);font-weight:700}
 .home-design-note strong{font-size:30px;color:var(--navy);font-weight:500}
 .home-design-copy h2{margin:15px 0 22px}
 .home-design-copy .btn{margin-top:5px}
 .home-construction{display:grid;grid-template-columns:1.15fr .85fr;min-height:580px;background:var(--navy)}
-.home-construction-image{background:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=88') center/cover;min-height:580px}
+.home-construction-image{background:url('/Monarch-Marketing/videos/construction-building-progress-1200.webp') center/cover;min-height:580px}
 .home-construction-panel{padding:clamp(45px,7vw,100px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
 .home-construction-panel h2{color:#fff;margin:16px 0 22px}
 .home-construction-panel p{color:#d2d9df}
@@ -200,26 +200,9 @@ img{max-width:100%}
 .imagine-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 @media(max-width:760px){.imagine-inspiration-section{padding:65px 0}.imagine-inspiration-grid{grid-template-columns:1fr;gap:25px}}
 
-/* Hero background video: true cover sizing on wide and portrait screens */
+/* Responsive static hero image sizing */
 .home-hero{position:relative;isolation:isolate;overflow:hidden;background:#182736}
-.home-hero-video{
-  position:absolute;
-  top:50%;
-  left:50%;
-  width:100vw;
-  height:56.25vw;
-  min-width:177.78vh;
-  min-height:100%;
-  max-width:none;
-  border:0;
-  z-index:-2;
-  pointer-events:none;
-  transform:translate(-50%,-50%);
-}
-@media(max-width:640px){
-  .home-hero-video{min-width:177.78vh;min-height:100%;height:56.25vw}
-}
-
+.home-hero-image{position:absolute;inset:0;width:100%;height:100%;min-width:0;min-height:0;max-width:none;object-fit:cover;object-position:center;transform:scale(1.08);border:0;z-index:-2;pointer-events:none}
 
 /* Centered Zillow-inspired property hero and streamlined navigation */
 .site-header:has(+ main .home-hero){
@@ -391,10 +374,10 @@ img{max-width:100%}
 
 /* Full-bleed construction footage for the Imagine Your Home hero */
 .imagine-hero{background-image:linear-gradient(180deg,rgba(14,27,40,.22),rgba(14,27,40,.38)),none;background-size:cover;background-position:center 54%}
-.imagine-hero-video{position:absolute;top:50%;left:50%;width:100vw;height:56.25vw;min-width:177.78vh;min-height:100%;max-width:none;border:0;z-index:-2;pointer-events:none;transform:translate(-50%,-50%)}
+.imagine-hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;pointer-events:none}
 .imagine-hero-shade{z-index:-1;background:linear-gradient(180deg,rgba(14,27,40,.48),rgba(14,27,40,.34) 48%,rgba(14,27,40,.66))}
-@media(max-width:640px){.imagine-hero-video{min-width:177.78vh;min-height:100%;height:56.25vw}}
-@media(prefers-reduced-motion:reduce){.imagine-hero-video{display:none}}
+
+
 
 /* Site-wide transparent navigation header */
 .site-header{
@@ -708,7 +691,7 @@ main.monarch-home > .home-hero {
   max-height: none;
   border-radius: 0;
 }
-main.monarch-home > .home-hero .home-hero-video {
+main.monarch-home > .home-hero .home-hero-image {
   width: 100%;
   height: 100%;
   min-width: 0;
@@ -725,7 +708,7 @@ main.monarch-home > .home-hero .home-hero-shade {
     min-height: 100svh;
     height: auto;
   }
-  main.monarch-home > .home-hero .home-hero-video {
+  main.monarch-home > .home-hero .home-hero-image {
     width: 100%;
     height: 100%;
     min-width: 0;
@@ -747,7 +730,7 @@ main.monarch-home > .home-hero {
   margin: 0 !important;
   background: #182736 !important;
 }
-main.monarch-home > .home-hero > .home-hero-video {
+main.monarch-home > .home-hero > .home-hero-image {
   position: absolute !important;
   inset: 0 !important;
   display: block !important;
@@ -782,7 +765,7 @@ main.monarch-home > .home-hero > .hero-scroll-cue {
     height: auto !important;
     min-height: 820px !important;
   }
-  main.monarch-home > .home-hero > .home-hero-video {
+  main.monarch-home > .home-hero > .home-hero-image {
     height: 100% !important;
     object-fit: cover !important;
   }
@@ -939,7 +922,7 @@ body:has(.monarch-admin) .monarch-admin {
  --gold:#6890B0;--ink:#20252B;--muted:#687582;--line:#DCE3E9;
 }
 body{background:#fff;color:var(--ink)}
-.eyebrow{color:var(--steel)}
+.eyebrow{color:#765a30}
 .btn-primary{background:var(--navy);border-color:var(--navy)}
 .btn-primary:hover{background:#1b2938;border-color:#1b2938}
 .btn-outline:hover{background:var(--silver)}
@@ -1087,7 +1070,7 @@ main img{
 
 /* Editorial journal refresh */
 .monarch-journal{background:#fff;color:var(--navy)}
-.journal-intro{position:relative;overflow:hidden;min-height:510px;display:flex;align-items:center;color:#fff;background:linear-gradient(90deg,rgba(24,39,56,.88) 0%,rgba(38,52,72,.68) 48%,rgba(38,52,72,.22) 100%),url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2200&q=90') center 48%/cover}
+.journal-intro{position:relative;overflow:hidden;min-height:510px;display:flex;align-items:center;color:#fff;background:linear-gradient(90deg,rgba(24,39,56,.88) 0%,rgba(38,52,72,.68) 48%,rgba(38,52,72,.22) 100%),url('/Monarch-Marketing/videos/about-architect-at-work-800.webp') center 48%/cover}
 .journal-intro-inner{padding-top:88px;padding-bottom:92px}
 .journal-intro .eyebrow{color:#c5d8e7}
 .journal-intro h1{font-size:clamp(43px,6.4vw,78px);font-weight:500;line-height:1.08;max-width:850px;margin:20px 0}
