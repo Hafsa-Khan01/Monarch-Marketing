@@ -43,6 +43,8 @@ export default function DesignPage() {
         </div>
       </section>
 
+      <DesignYourRoomStudio />
+
       <section className="section" style={{ background: '#fff', padding: 'clamp(62px,8vw,100px) 0' }}>
         <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,300px),1fr))', gap: 'clamp(28px,6vw,76px)', alignItems: 'center' }}>
           <div>
@@ -77,8 +79,6 @@ export default function DesignPage() {
           </div>
         </div>
       </section>
-
-      <DesignYourRoomStudio />
 
       <section className="section" style={{ background: '#fff', padding: 'clamp(60px,8vw,96px) 0' }}>
         <div className="container">
