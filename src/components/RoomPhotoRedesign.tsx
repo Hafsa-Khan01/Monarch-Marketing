@@ -122,7 +122,7 @@ export default function RoomPhotoRedesign() {
           <select id="ai-redesign-style" value={style} onChange={(event) => setStyle(event.target.value)} style={selectStyle}>{styles.map((item) => <option key={item}>{item}</option>)}</select>
           <label htmlFor="ai-redesign-brief" style={{ display: "block", color: "var(--navy)", fontSize: 11, margin: "15px 0 7px" }}>EXTRA DETAILS (OPTIONAL)</label>
           <textarea id="ai-redesign-brief" value={brief} onChange={(event) => setBrief(event.target.value)} maxLength={400} rows={3} placeholder="e.g. Keep the existing windows, add warm lighting and more storage." style={{ ...selectStyle, resize: "vertical" }} />
-          <button type="button" disabled className="btn" style={{ marginTop: 14, background: "#26394f", color: "#fff", borderColor: "#26394f", opacity: .58, cursor: "not-allowed" }}>Coming soon — AI generation</button>
+          <button type="button" disabled onClick={redesign} className="btn" style={{ marginTop: 14, background: "#26394f", color: "#fff", borderColor: "#26394f", opacity: .58, cursor: "not-allowed" }}>{busy ? "Preparing your concept…" : "Coming soon — AI generation"}</button>
           {message && <p role="status" style={{ color: result ? "#526b58" : "#765b39", fontSize: 11, lineHeight: 1.7, marginTop: 12 }}>{message}</p>}
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(140px,1fr))", gap: 12 }}>
@@ -132,7 +132,7 @@ export default function RoomPhotoRedesign() {
           </div>
           <div>
             <div style={{ fontSize: 10, color: "#6f7a82", marginBottom: 7 }}>AI CONCEPT</div>
-            <div style={{ aspectRatio: "4 / 3", background: "#f3f1ec", display: "grid", placeItems: "center", color: "#7b858b", fontSize: 11, textAlign: "center", padding: 12 }}>Your AI concept preview will appear here after launch.</div>
+            {result ? <><img src={result} alt="AI redesigned room concept" style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", background: "#eee" }} /><div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 9 }}><a href={result} download="monarch-ai-room-concept.png" style={{ color: "#526b83", fontSize: 11, textDecoration: "underline" }}>Download concept</a><button type="button" onClick={useGeneratedConcept} style={{ border: 0, padding: 0, background: "transparent", color: "#526b83", fontSize: 11, textDecoration: "underline", cursor: "pointer" }}>Use in consultation</button></div></> : <div style={{ aspectRatio: "4 / 3", background: "#f3f1ec", display: "grid", placeItems: "center", color: "#7b858b", fontSize: 11, textAlign: "center", padding: 12 }}>Your AI concept preview will appear here after launch.</div>}
           </div>
         </div>
       </div>
