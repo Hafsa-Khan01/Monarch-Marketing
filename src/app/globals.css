@@ -1529,3 +1529,25 @@ main.monarch-home > .home-hero > .home-hero-video {
   border-radius: var(--monarch-card-radius);
   overflow: hidden;
 }
+
+/* Phase 1 — keep journal articles clear of the site-wide overlay navigation.
+   The public header is absolutely positioned; reserve its space on article pages
+   only so the breadcrumb, title panel and page background never sit underneath it. */
+.monarch-article-page {
+  padding-top: 86px;
+}
+.monarch-article-page .article-topline {
+  position: relative;
+  z-index: 1;
+  padding-top: 0;
+}
+.monarch-article-page .article-header {
+  position: relative;
+  z-index: 0;
+  clear: both;
+}
+@media (max-width: 760px) {
+  .monarch-article-page {
+    padding-top: 72px;
+  }
+}
