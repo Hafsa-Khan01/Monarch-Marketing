@@ -49,7 +49,7 @@ export default function Construction() {
 
       <section className="section" style={{ background: '#fff' }}>
         <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(270px,1fr))', gap: 42, alignItems: 'center' }}>
-          <div role="img" aria-label="Home design inspiration" style={{ minHeight: 360, background: 'linear-gradient(135deg,#dfe6eb,#aebdca)' }} />
+          <div role="img" aria-label="Contemporary home exterior inspiration" style={{ minHeight: 360, backgroundImage: 'url(/Monarch-Marketing/videos/home-signature-villa.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }} />
           <div>
             <div className="eyebrow">PLAN YOUR IDEAS</div>
             <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 38, fontWeight: 500, lineHeight: 1.2 }}>Begin with the home you imagine.</h2>
