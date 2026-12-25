@@ -24,13 +24,14 @@ export default function MapsPage() {
 
   return (
     <main className="maps-page" style={{ background: '#f5f3ee', minHeight: '80vh', overflowX: 'clip' }}>
-      <section className="maps-hero" style={{ position: 'relative', minHeight: 'clamp(460px, 60vh, 620px)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', textAlign: 'center', backgroundImage: "linear-gradient(90deg, rgba(13,27,40,.84) 0%, rgba(20,37,53,.54) 58%, rgba(20,37,53,.22) 100%), url('/Monarch-Marketing/videos/multi-gardens-aerial-community.webp')", backgroundSize: 'cover', backgroundPosition: 'center 48%', padding: 'clamp(138px, 17vh, 176px) 0 84px' }}>
-        <div className="container" style={{ width: '100%', position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+      <section className="maps-hero" style={{ position: 'relative', minHeight: 'clamp(460px, 60vh, 620px)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', textAlign: 'center', backgroundColor: '#26394f', padding: 'clamp(138px, 17vh, 176px) 0 84px' }}>
+        <img className="maps-hero-image" src="/Monarch-Marketing/videos/multi-gardens-aerial-community.webp" alt="" aria-hidden="true" />
+        <div className="container" style={{ width: '100%', position: 'relative', zIndex: 2, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
           <div className="eyebrow" style={{ color: '#d5e2eb', letterSpacing: '.18em', textAlign: 'center' }}>MONARCH MARKETING · MAP EXPERIENCE</div>
           <h1 className="serif" style={{ maxWidth: 800, fontSize: 'clamp(42px,6vw,72px)', lineHeight: 1.04, fontWeight: 500, margin: '18px auto' }}>Step into the map.</h1>
           <p style={{ maxWidth: 600, color: '#f0f3f5', fontSize: 15, lineHeight: 1.85, margin: '0 auto' }}>Explore the communities around Islamabad and move between locations in one connected map experience.</p>
         </div>
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(0deg, rgba(13,27,40,.38), transparent 48%)', pointerEvents: 'none' }} />
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(13,27,40,.52), rgba(13,27,40,.18)), linear-gradient(0deg, rgba(13,27,40,.38), transparent 48%)', zIndex: 1, pointerEvents: 'none' }} />
       </section>
 
       <section style={{ padding: '34px 0 0' }}>
