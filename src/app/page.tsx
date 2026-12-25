@@ -47,10 +47,11 @@ const locations = [
 ];
 
 const journalImages: Record<string, string> = {
-  'photo-1600607687920-4e2a09cf159d': '/Monarch-Marketing/videos/properties-modern-villa.webp',
-  'photo-1600585154340-be6161a56a0c': '/Monarch-Marketing/videos/home-signature-villa.webp',
+  'photo-1600607687920-4e2a09cf159d': '/Monarch-Marketing/videos/b17-residential-street.webp',
+  'photo-1600585154340-be6161a56a0c': '/Monarch-Marketing/videos/construction-building-progress.webp',
   'photo-1600210492486-724fe5c67fb0': '/Monarch-Marketing/videos/interiors-luxury-living-room.webp',
-  'photo-1600607687939-ce8a6c25118c': '/Monarch-Marketing/videos/community-gateway.webp',
+  'photo-1600607687939-ce8a6c25118c': '/Monarch-Marketing/videos/reviews-client-consultation.webp',
+  'monarch-villas-feature': '/Monarch-Marketing/videos/faisal-hills-residential-home.webp',
 };
 const imageUrl = (image: string) => journalImages[image] || '/Monarch-Marketing/videos/properties-modern-villa.webp';
 const latestArticles = journalPosts.filter((post) => post.slug !== 'building-trust-across-islamabad').slice(0, 3);

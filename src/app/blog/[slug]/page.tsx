@@ -18,12 +18,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 const imageUrl = (image: string) => {
   const images: Record<string, string> = {
-    'photo-1600607687920-4e2a09cf159d': '/Monarch-Marketing/videos/properties-modern-villa-800.webp',
-    'photo-1600585154340-be6161a56a0c': '/Monarch-Marketing/videos/home-signature-villa-800.webp',
-    'photo-1600210492486-724fe5c67fb0': '/Monarch-Marketing/videos/interiors-luxury-living-room-800.webp',
-    'photo-1600607687939-ce8a6c25118c': '/Monarch-Marketing/videos/community-gateway-800.webp',
+    'photo-1600607687920-4e2a09cf159d': '/Monarch-Marketing/videos/b17-residential-street.webp',
+    'photo-1600585154340-be6161a56a0c': '/Monarch-Marketing/videos/construction-building-progress.webp',
+    'photo-1600210492486-724fe5c67fb0': '/Monarch-Marketing/videos/interiors-luxury-living-room.webp',
+    'photo-1600607687939-ce8a6c25118c': '/Monarch-Marketing/videos/reviews-client-consultation.webp',
+    'monarch-villas-feature': '/Monarch-Marketing/videos/faisal-hills-residential-home.webp',
+    'villa-detail-exterior': '/Monarch-Marketing/videos/home-signature-villa.webp',
+    'villa-detail-interior': '/Monarch-Marketing/videos/rentals-luxury-apartment-interior.webp',
+    'villa-detail-community': '/Monarch-Marketing/videos/multi-gardens-aerial-community.webp',
   };
-  return images[image] || '/Monarch-Marketing/videos/properties-modern-villa-800.webp';
+  return images[image] || '/Monarch-Marketing/videos/properties-modern-villa.webp';
 };
 
 export default async function BlogArticle({ params }: { params: Promise<{ slug: string }> }) {
