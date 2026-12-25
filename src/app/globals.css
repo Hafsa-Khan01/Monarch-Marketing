@@ -1456,3 +1456,55 @@ main.monarch-home > .home-hero > .home-hero-video {
 @media(prefers-reduced-motion:reduce){
   .monarch-journal .journal-card,.monarch-journal .journal-contact-link{transition:none}
 }
+
+
+/* Imagine Your Home: balanced hero copy and non-blocking video startup. */
+.imagine-page > .imagine-hero .imagine-hero-content {
+  width: min(100% - 40px, 900px) !important;
+  max-width: 900px;
+  margin-inline: auto !important;
+  padding-block: clamp(78px, 10vh, 104px) !important;
+  padding-inline: 0 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+.imagine-page > .imagine-hero .imagine-hero-content h1 {
+  width: 100%;
+  max-width: 900px;
+  margin-inline: auto;
+  text-align: center;
+  text-wrap: balance;
+}
+.imagine-page > .imagine-hero .imagine-hero-content > p {
+  width: 100%;
+  max-width: 640px;
+  margin-inline: auto;
+  text-align: center;
+}
+.imagine-page > .imagine-hero .imagine-hero-foot {
+  left: 16px;
+  right: 16px;
+  width: auto;
+  text-align: center;
+}
+.imagine-page > .imagine-hero .imagine-hero-video {
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+@media (max-width: 640px) {
+  .imagine-page > .imagine-hero .imagine-hero-content {
+    width: calc(100% - 36px) !important;
+    padding-block: 78px !important;
+  }
+  .imagine-page > .imagine-hero .imagine-hero-content h1 {
+    font-size: clamp(38px, 9.5vw, 54px) !important;
+    line-height: 1.08;
+  }
+  .imagine-page > .imagine-hero .imagine-hero-content > p {
+    max-width: 470px;
+    font-size: 13px;
+    line-height: 1.75;
+  }
+}
