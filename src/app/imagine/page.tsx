@@ -205,11 +205,11 @@ export default function Imagine() {
             <h2 className="serif" style={{ fontSize: 27, color: 'var(--navy)', margin: '8px 0 20px' }}>Your home brief</h2>
             <label className="muted" style={{ fontSize: 12 }}>Plot size</label>
             <select className="field" value={plot} onChange={(event) => changePlot(event.target.value)} style={{ margin: '7px 0 16px' }}>
-              {['5 Marla', '7 Marla', '10 Marla', '1 Kanal', 'Custom'].map((value) => <option key={value}>{value}</option>)}
+              {['5 Marla', '10 Marla'].map((value) => <option key={value}>{value}</option>)}
             </select>
             <label className="muted" style={{ fontSize: 12 }}>Floors</label>
             <select className="field" value={floors} onChange={(event) => setFloors(event.target.value)} style={{ margin: '7px 0 16px' }}>
-              {['1', '2', '3', 'Custom'].map((value) => <option key={value}>{value}</option>)}
+              {['1', '2', '3'].map((value) => <option key={value}>{value}</option>)}
             </select>
             <label className="muted" style={{ fontSize: 12 }}>Bedrooms</label>
             <select className="field" value={bedrooms} onChange={(event) => setBedrooms(event.target.value)} style={{ margin: '7px 0 16px' }}>
