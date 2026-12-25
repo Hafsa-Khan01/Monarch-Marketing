@@ -19,7 +19,7 @@ export default function Header() {
   return <header className="site-header monarch-header">
     <div className="container site-header-inner">
       <Link href="/" className="brand-lockup" aria-label="Monarch Marketing home" onClick={()=>setOpen(false)}>
-        <span className="brand-wordmark"><span className="brand-name serif">MONARCH</span><span className="brand-sub">MARKETING</span></span>
+        <img className="monarch-brand-logo" src="/Monarch-Marketing/videos/Logo%20MM.png" alt="Monarch Marketing" />
       </Link>
       <nav className="desktop-nav" aria-label="Main navigation">{links.map(([label,href])=><Link key={href} href={href}>{label}</Link>)}</nav>
       <div className="header-actions">
