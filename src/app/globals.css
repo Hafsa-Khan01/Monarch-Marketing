@@ -1343,3 +1343,116 @@ main.monarch-home > .home-hero > .home-hero-video {
   z-index: 0 !important;
   pointer-events: none !important;
 }
+
+
+/* Monarch Journal — premium editorial system */
+.monarch-journal{background:#fff;color:#26394f}
+.monarch-journal .journal-intro{
+  min-height:min(690px,78svh);
+  background-image:linear-gradient(90deg,rgba(15,29,43,.86) 0%,rgba(24,42,59,.66) 48%,rgba(24,42,59,.18) 100%),url('/Monarch-Marketing/videos/about-architect-at-work.webp');
+  background-position:center 46%;
+}
+.monarch-journal .journal-intro-inner{width:min(1180px,calc(100% - 48px));padding-top:118px;padding-bottom:110px}
+.monarch-journal .journal-intro h1{max-width:790px;font-size:clamp(48px,6.2vw,82px);letter-spacing:-.035em;line-height:1.04}
+.monarch-journal .journal-intro p{max-width:520px;font-size:15px;line-height:1.9;color:rgba(255,255,255,.88)}
+.monarch-journal .journal-scroll-link{font-size:10px;letter-spacing:.16em}
+.monarch-journal .journal-feature-section{padding-top:88px;padding-bottom:96px}
+.monarch-journal .journal-feature{grid-template-columns:minmax(0,1.12fr) minmax(360px,.88fr);min-height:0;border-radius:20px;overflow:hidden;background:#f3f5f5;box-shadow:0 20px 55px rgba(29,48,65,.08)}
+.monarch-journal .journal-feature-image{height:auto;min-height:430px}
+.monarch-journal .journal-feature-copy{padding:clamp(32px,4.4vw,66px)}
+.monarch-journal .journal-feature-copy h2{font-size:clamp(31px,3.3vw,46px);letter-spacing:-.025em;line-height:1.13}
+.monarch-journal .journal-feature-copy p{font-size:14px;line-height:1.95;color:#657482}
+.monarch-journal .journal-meta{font-size:11px;margin:27px 0}
+.monarch-journal .journal-list-section{background:#f6f7f7;padding:88px 0 96px}
+.monarch-journal .journal-list-heading h2{font-size:clamp(36px,4.2vw,52px);letter-spacing:-.03em}
+.monarch-journal .journal-list-heading>p{font-size:13px;line-height:1.9}
+.monarch-journal .journal-category-row{gap:8px;margin:28px 0 34px}
+.monarch-journal .journal-category-row span{border:1px solid #d9e0e5;border-radius:999px;background:rgba(255,255,255,.65);padding:9px 14px;font-size:9px;letter-spacing:.12em}
+.monarch-journal .journal-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.monarch-journal .journal-card{border:0;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 10px 34px rgba(31,49,65,.055);transition:transform .25s ease,box-shadow .25s ease}
+.monarch-journal .journal-card:hover{transform:translateY(-4px);box-shadow:0 18px 42px rgba(31,49,65,.10)}
+.monarch-journal .journal-card-image{height:auto;aspect-ratio:16/9;background:#e8ecee}
+.monarch-journal .journal-card-image img{transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+.monarch-journal .journal-card-content{padding:27px 30px 29px}
+.monarch-journal .journal-card-content h3{font-size:clamp(24px,2.3vw,31px);line-height:1.16;letter-spacing:-.02em;margin:13px 0}
+.monarch-journal .journal-card-content>p{min-height:0;font-size:13px;line-height:1.9;color:#6b7884;margin:0 0 25px}
+.monarch-journal .journal-card-footer{padding-top:17px;font-size:10px;letter-spacing:.04em}
+.monarch-journal .journal-card-footer a{letter-spacing:.08em;text-transform:uppercase}
+.monarch-journal .journal-disclaimer{max-width:900px;font-size:10px;line-height:1.9}
+.monarch-journal .journal-contact{padding:70px 0;background:#26394f}
+.monarch-journal .journal-contact h2{font-size:clamp(34px,4vw,48px);letter-spacing:-.025em}
+.monarch-journal .journal-contact-link{border-radius:3px;padding:17px 22px;transition:background .2s ease,transform .2s ease}
+.monarch-journal .journal-contact-link:hover{background:#e9eef1;transform:translateY(-2px)}
+
+/* Individual journal stories */
+.monarch-article-page{background:#fff;color:#26394f}
+.monarch-article-page .article-topline{background:#fff;border-bottom:1px solid #e9edf0}
+.monarch-article-page .article-topline a{font-weight:600;letter-spacing:.04em}
+.monarch-article-page .article-header{background:#f1f4f5;color:#26394f;padding:78px 0 74px}
+.monarch-article-page .article-header .journal-category{color:#71879a}
+.monarch-article-page .article-header h1{font-size:clamp(40px,5.4vw,68px);letter-spacing:-.035em;line-height:1.07;max-width:930px}
+.monarch-article-page .article-deck{color:#647482;font-size:16px;line-height:1.9}
+.monarch-article-page .article-byline{color:#74828d;font-size:11px}
+.monarch-article-page .article-byline strong{color:#26394f}
+.monarch-article-page .article-hero-image{height:clamp(300px,48vw,590px);border-radius:18px;overflow:hidden}
+.monarch-article-page .article-hero-image img{width:100%;height:100%;object-fit:cover}
+.monarch-article-page .article-layout{max-width:1180px;grid-template-columns:220px minmax(0,760px);gap:clamp(36px,6vw,86px);padding-top:82px;padding-bottom:88px}
+.monarch-article-page .article-aside{top:32px;padding:20px 18px 16px;background:#f5f7f7;border:0;border-top:2px solid #b9a47d;border-radius:0 0 12px 12px}
+.monarch-article-page .article-aside li{font-size:11px;line-height:1.65;padding-bottom:13px}
+.monarch-article-page .article-aside-note{background:#eaf0f3;border-radius:8px;font-size:12px}
+.monarch-article-page .article-body{font-size:16px;line-height:2;color:#4f5e69}
+.monarch-article-page .article-opening{font-size:23px;line-height:1.65;color:#31495e}
+.monarch-article-page .article-content-section{margin-bottom:42px}
+.monarch-article-page .article-content-section h2{font-size:clamp(27px,3vw,34px);letter-spacing:-.02em;margin-bottom:17px}
+.monarch-article-page .article-key-points{padding:26px 28px;background:#f0f4f5;border-left:3px solid #8da4b4;border-radius:0 12px 12px 0}
+.monarch-article-page .article-disclaimer{font-size:11px;line-height:1.9}
+.monarch-article-page .article-end-links{gap:24px;margin-top:34px}
+.monarch-article-page .article-end-links a:last-child{border-radius:3px;padding:15px 19px}
+.monarch-article-page .article-related{background:#f5f7f7;padding:82px 0 90px}
+.monarch-article-page .article-related-card{border:0;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 10px 32px rgba(31,49,65,.06);padding-bottom:26px}
+.monarch-article-page .article-related-card>a:first-child{height:auto;aspect-ratio:16/9}
+.monarch-article-page .article-related-card .journal-category{margin:23px 25px 0}
+.monarch-article-page .article-related-card h3{font-size:26px;line-height:1.2;margin:12px 25px 20px}
+.monarch-article-page .article-related-card .journal-read-link{margin-left:25px}
+.monarch-article-page .article-photo-gallery{gap:18px}
+.monarch-article-page .article-photo-gallery img{border-radius:14px}
+
+/* Bring the homepage journal preview into the same editorial family */
+.home-journal-card{border:0;border-radius:16px;overflow:hidden;background:transparent}
+.home-journal-image{border-radius:14px;aspect-ratio:16/10}
+.home-journal-copy{padding:20px 2px 24px}
+.home-journal-copy h3{font-size:23px;line-height:1.2;letter-spacing:-.015em}
+.home-journal-copy p{font-size:13px;line-height:1.85}
+@media(max-width:900px){
+  .monarch-journal .journal-feature{grid-template-columns:1fr}
+  .monarch-journal .journal-feature-image{min-height:0;aspect-ratio:16/9}
+  .monarch-article-page .article-layout{grid-template-columns:190px minmax(0,1fr);gap:30px}
+}
+@media(max-width:640px){
+  .monarch-journal .journal-intro{min-height:510px;background-position:58% center}
+  .monarch-journal .journal-intro-inner{width:calc(100% - 32px);padding-top:86px;padding-bottom:72px}
+  .monarch-journal .journal-intro h1{font-size:clamp(43px,12vw,58px)}
+  .monarch-journal .journal-feature-section{padding-top:58px;padding-bottom:64px}
+  .monarch-journal .journal-feature-image{aspect-ratio:4/3}
+  .monarch-journal .journal-feature-copy{padding:26px 23px 30px}
+  .monarch-journal .journal-list-section{padding:62px 0 68px}
+  .monarch-journal .journal-card-grid{grid-template-columns:1fr;gap:20px}
+  .monarch-journal .journal-card-content{padding:23px 22px 25px}
+  .monarch-journal .journal-card-content h3{font-size:27px}
+  .monarch-journal .journal-contact{padding:56px 0}
+  .monarch-article-page .article-header{padding:52px 0 50px}
+  .monarch-article-page .article-header h1{font-size:clamp(34px,9vw,45px)}
+  .monarch-article-page .article-deck{font-size:14px}
+  .monarch-article-page .article-hero-image{width:calc(100% - 32px);height:260px;border-radius:13px}
+  .monarch-article-page .article-layout{display:flex;flex-direction:column;gap:28px;padding-top:40px;padding-bottom:58px}
+  .monarch-article-page .article-aside{position:static}
+  .monarch-article-page .article-aside ol{columns:2;column-gap:20px}
+  .monarch-article-page .article-opening{font-size:19px}
+  .monarch-article-page .article-content-section h2{font-size:26px}
+  .monarch-article-page .article-related{padding:58px 0 64px}
+  .monarch-article-page .article-related-grid{grid-template-columns:1fr}
+  .home-journal-copy{padding:17px 2px 22px}
+}
+@media(prefers-reduced-motion:reduce){
+  .monarch-journal .journal-card,.monarch-journal .journal-contact-link{transition:none}
+}
