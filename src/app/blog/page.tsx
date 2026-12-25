@@ -17,7 +17,7 @@ const imageUrl = (image: string, _width = 1200) => {
     'villa-detail-interior': '/Monarch-Marketing/videos/rentals-luxury-apartment-interior.webp',
     'villa-detail-community': '/Monarch-Marketing/videos/multi-gardens-aerial-community.webp',
   };
-  return images[image] || '/Monarch-Marketing/videos/properties-modern-villa-800.webp';
+  return images[image] || '/Monarch-Marketing/videos/properties-modern-villa.webp';
 };
 
 export default function BlogPage() {
