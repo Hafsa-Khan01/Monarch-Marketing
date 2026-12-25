@@ -7,6 +7,13 @@ import { getSupabase } from '@/lib/supabase';
 type Rental = { id: number | string; title: string; area: string; type: string; price: number | null; beds: number | null; baths: number | null; size: string; image: string; tag: string };
 
 const money = (n: number | null) => n === null ? 'Rent on request' : 'PKR ' + n.toLocaleString('en-PK') + '/mo';
+const canonicalArea = (location: string) => {
+  const value = location.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  if (value.includes('faisal margalla')) return 'Faisal Margalla City';
+  if (value.includes('faisal hills')) return 'Faisal Hills';
+  if (value.includes('multi gardens') || value.includes('b 17') || value === 'b17' || value.startsWith('b 17 ')) return 'Multi Gardens';
+  return location;
+};
 
 export default function RentalsPage() {
   const [rentalData, setRentalData] = useState<Rental[]>([]);
@@ -32,7 +39,7 @@ export default function RentalsPage() {
           setRentalData(data.map((p: any) => ({
             id: p.id,
             title: p.title,
-            area: p.location,
+            area: canonicalArea(p.location || ''),
             type: (p.property_type || 'House').replace(/^./, (v: string) => v.toUpperCase()),
             price: p.price === null ? null : Number(p.price),
             beds: p.bedrooms === null ? null : Number(p.bedrooms),
@@ -70,7 +77,7 @@ export default function RentalsPage() {
 
     <section className="container" style={{ paddingTop: 32, paddingBottom: 80 }}>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: 12, background: '#fff', padding: 18, border: '1px solid #e7e7e3', boxShadow: '0 8px 28px rgba(25,40,55,.04)' }}>
-        <label style={{ fontSize: 11, color: '#536170', fontWeight: 700 }}>LOCATION<select value={area} onChange={e => setArea(e.target.value)} className="field" style={{ display: 'block', marginTop: 7 }}><option>All areas</option><option>Faisal Hills</option><option>B-17 Islamabad</option><option>Multi Gardens</option></select></label>
+        <label style={{ fontSize: 11, color: '#536170', fontWeight: 700 }}>LOCATION<select value={area} onChange={e => setArea(e.target.value)} className="field" style={{ display: 'block', marginTop: 7 }}><option>All areas</option><option>Faisal Hills</option><option value="Multi Gardens">Multi Gardens (including B-17)</option><option>Faisal Margalla City</option></select></label>
         <label style={{ fontSize: 11, color: '#536170', fontWeight: 700 }}>PROPERTY TYPE<select value={type} onChange={e => setType(e.target.value)} className="field" style={{ display: 'block', marginTop: 7 }}><option>Any property type</option><option>House</option><option>Apartment</option></select></label>
         <label style={{ fontSize: 11, color: '#536170', fontWeight: 700 }}>BEDROOMS<select value={beds} onChange={e => setBeds(e.target.value)} className="field" style={{ display: 'block', marginTop: 7 }}><option value="Any">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option></select></label>
         <label style={{ fontSize: 11, color: '#536170', fontWeight: 700 }}>MAX MONTHLY RENT<select value={maxPrice} onChange={e => setMaxPrice(e.target.value)} className="field" style={{ display: 'block', marginTop: 7 }}><option value="Any">Any budget</option><option value="60000">PKR 60,000</option><option value="90000">PKR 90,000</option><option value="120000">PKR 120,000</option><option value="150000">PKR 150,000</option></select></label>
