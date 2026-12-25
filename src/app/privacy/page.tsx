@@ -23,14 +23,13 @@ export default function PrivacyPage() {
         </section>
         <section style={{ marginTop: 26 }}>
           <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 25 }}>Third-party services and local storage</h2>
-          <p style={{ lineHeight: 1.85, color: '#536170' }}>WhatsApp is an external service and its own privacy terms apply when you open or use it. Unsigned home-design concepts may be saved in your browser's local storage on that device. Signed-in design records may be stored in the configured Supabase project.</p>
+          <p style={{ lineHeight: 1.85, color: '#536170' }}>WhatsApp is an external service and its own privacy terms apply when you open or use it. Unsigned home-design concepts may be saved in your browser's local storage on that device. Signed-in design records may be stored in the configured Supabase project. If AI Photo Redesign is enabled, your selected room photo is sent to the configured external AI provider only after you give consent. The provider's own privacy terms govern its processing and retention; do not upload photos containing sensitive personal information.</p>
         </section>
         <section style={{ marginTop: 26 }}>
           <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 25 }}>Your choices and questions</h2>
           <p style={{ lineHeight: 1.85, color: '#536170' }}>Do not submit sensitive personal or financial information through the website. For questions about an enquiry or a request concerning your information, contact Monarch Marketing through the official WhatsApp link below.</p>
           <a className="btn btn-primary" href="https://wa.me/923336656665" target="_blank" rel="noreferrer" style={{ marginTop: 12 }}>Contact Monarch Marketing ↗</a>
         </section>
-        <p style={{ marginTop: 38, paddingTop: 18, borderTop: '1px solid #deded8', color: '#7a858d', fontSize: 11, lineHeight: 1.8 }}>This privacy notice is a working draft and should be reviewed and approved by Monarch Marketing before unrestricted public customer intake. The business should confirm its data-retention practices, contact route for privacy requests and applicable legal requirements.</p>
         <Link href="/" style={{ display: 'inline-block', marginTop: 22, color: 'var(--navy)', fontSize: 13 }}>← Back to home</Link>
       </div>
     </main>
