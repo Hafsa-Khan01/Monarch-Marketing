@@ -40,16 +40,17 @@ export default function RoomPhotoRedesign() {
       if (inputRef.current) inputRef.current.value = "";
       return;
     }
-    setFile(next);
     const reader = new FileReader();
     reader.onload = () => {
       const value = typeof reader.result === "string" ? reader.result : "";
-      if (!value) {
+      const base64 = value.includes(",") ? value.slice(value.indexOf(",") + 1) : "";
+      if (!base64) {
         setFile(null);
         setMessage("The selected photo could not be read. Please choose it again.");
         return;
       }
-      setPreview(value.replace(/^data:image\/jpg;/, "data:image/jpeg;"));
+      setFile(next);
+      setPreview("data:" + acceptedType + ";base64," + base64);
     };
     reader.onerror = () => {
       setFile(null);
@@ -91,7 +92,9 @@ export default function RoomPhotoRedesign() {
       }
       if (!data?.image) throw new Error(data?.error || "The AI service did not return an image.");
       setResult(data.image);
-      setMessage("Your redesigned concept is ready. This is an AI visual suggestion, not a construction plan.");
+      setMessage(data.testMode
+        ? "Connection verified. RenderThink test mode returns a watermarked sample, not a real room redesign. A live key and prepaid balance are needed for real AI concepts."
+        : "Your redesigned concept is ready. This is an AI visual suggestion, not a construction plan.");
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Could not generate the redesign. Please try again.");
     } finally {
