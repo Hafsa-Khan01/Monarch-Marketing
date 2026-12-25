@@ -1320,3 +1320,21 @@ main img{
   .article-deck{font-size:14px;line-height:1.75}
   .article-byline{margin-top:20px;gap:9px}
 }
+
+
+/* Homepage hero video: keep the original cinematic background behind the content. */
+main.monarch-home > .home-hero > .home-hero-video {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  transform: none !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+}
