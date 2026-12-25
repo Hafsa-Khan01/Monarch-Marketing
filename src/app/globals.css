@@ -1301,3 +1301,22 @@ main img{
 .monarch-header .brand-lockup{gap:8px}
 .monarch-header .monarch-brand-logo{width:58px;max-height:58px}
 @media(max-width:560px){.monarch-header .monarch-brand-logo{width:50px;max-height:50px}}
+
+
+/* Blog article header spacing and responsive title layout */
+.monarch-article-page{position:relative;isolation:isolate}
+.article-topline{position:relative;z-index:1;padding-top:8px}
+.article-topline>.container{min-height:54px;height:auto;gap:18px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.article-header{position:relative;z-index:0;padding:76px 0 82px;clear:both}
+.article-header-inner{max-width:1120px}
+.article-header h1{max-width:900px;text-wrap:balance;overflow-wrap:break-word}
+.article-deck{max-width:740px}
+.article-byline{row-gap:10px}
+.article-hero-image{position:relative;z-index:0;margin-top:0}
+@media(max-width:640px){
+  .article-topline>.container{min-height:48px;padding-top:10px;padding-bottom:10px}
+  .article-header{padding:48px 0 52px}
+  .article-header h1{font-size:clamp(32px,9vw,43px);line-height:1.12}
+  .article-deck{font-size:14px;line-height:1.75}
+  .article-byline{margin-top:20px;gap:9px}
+}
