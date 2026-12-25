@@ -27,6 +27,9 @@ function makeBox(parent: THREE.Group, material: THREE.Material, x: number, y: nu
 
 export default function DesignYourRoomStudio() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
+  const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
+  const controlsRef = useRef<OrbitControls | null>(null);
   const [space, setSpace] = useState<Space>("Living room");
   const [style, setStyle] = useState("Warm minimal");
   const [wall, setWall] = useState("#e8dfd0");
@@ -80,7 +83,8 @@ export default function DesignYourRoomStudio() {
     if (!canvas) return;
     let renderer: THREE.WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+      rendererRef.current = renderer;
     } catch {
       setNotice("Your browser could not start the 3D preview. Try a modern browser with WebGL enabled.");
       return;
@@ -96,7 +100,9 @@ export default function DesignYourRoomStudio() {
     scene.background = new THREE.Color(space === "Garden" || space === "Porch" || space === "Terrace" ? "#dce5df" : "#eeeae3");
     const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
     camera.position.set(7.4, 5.8, 8.8);
+    cameraRef.current = camera;
     const controls = new OrbitControls(camera, renderer.domElement);
+    controlsRef.current = controls;
     controls.enableDamping = true;
     controls.target.set(0, 1.1, 0);
     controls.maxPolarAngle = Math.PI * 0.48;
@@ -245,6 +251,9 @@ export default function DesignYourRoomStudio() {
       cancelAnimationFrame(frame);
       observer.disconnect();
       controls.dispose();
+      if (rendererRef.current === renderer) rendererRef.current = null;
+      if (cameraRef.current === camera) cameraRef.current = null;
+      if (controlsRef.current === controls) controlsRef.current = null;
       scene.traverse((object) => {
         if (object instanceof THREE.Mesh) {
           object.geometry.dispose();
@@ -255,6 +264,32 @@ export default function DesignYourRoomStudio() {
       renderer.dispose();
     };
   }, [space, wall, floor, style, furniture, lighting, accent, material, roomWidth, roomDepth, showPlants, showRug, showCeiling]);
+
+  function resetCamera() {
+    const camera = cameraRef.current;
+    const controls = controlsRef.current;
+    if (!camera || !controls) return;
+    camera.position.set(7.4, 5.8, 8.8);
+    controls.target.set(0, 1.1, 0);
+    controls.update();
+  }
+
+  function downloadPreview() {
+    const renderer = rendererRef.current;
+    if (!renderer) {
+      setNotice("The 3D preview is not ready to export yet.");
+      return;
+    }
+    try {
+      const link = document.createElement("a");
+      link.download = `${(designName.trim() || "monarch-room-design").replace(/[^a-z0-9-_]+/gi, "-").toLowerCase()}.png`;
+      link.href = renderer.domElement.toDataURL("image/png");
+      link.click();
+      setNotice("Your 3D preview image has been downloaded.");
+    } catch {
+      setNotice("Could not export the preview in this browser. Please try again.");
+    }
+  }
 
   async function saveDesign() {
     setSaving(true);
@@ -328,6 +363,11 @@ export default function DesignYourRoomStudio() {
                 <span style={{ fontSize: 10, opacity: .8 }}>Drag to rotate · Scroll to zoom</span>
               </div>
               <canvas ref={canvasRef} aria-label={`Interactive 3D concept preview of a ${space.toLowerCase()}`} style={{ display: "block", width: "100%", height: 440, touchAction: "pan-y" }} />
+              <div style={{ display: "flex", gap: 8, flexWrap: "wrap", padding: "11px 14px", background: "#f8f7f3", borderTop: "1px solid #ded9d0" }}>
+                <button type="button" onClick={resetCamera} className="btn btn-outline" style={{ fontSize: 11, padding: "8px 12px" }}>Reset camera</button>
+                <button type="button" onClick={downloadPreview} className="btn btn-outline" style={{ fontSize: 11, padding: "8px 12px" }}>Download 3D preview</button>
+                <span className="muted" style={{ alignSelf: "center", fontSize: 10, marginLeft: "auto" }}>PNG · Current view</span>
+              </div>
             </div>
             <div style={{ background: "#fff", border: "1px solid #e4dfd6", borderTop: 0, padding: 18 }}>
               <label htmlFor="monarch-design-name" style={{ display: "block", color: "var(--navy)", fontSize: 11, marginBottom: 7 }}>Name your design</label>
