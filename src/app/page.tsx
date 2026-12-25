@@ -142,7 +142,6 @@ export default function Home() {
             ))}
           </div>
           <p className="home-disclaimer">Images are illustrative. Property inventory, prices, availability, development details and approvals must be confirmed directly with the relevant parties.</p>
-          <div className="home-area-more"><Link href="/locations" className="text-link">View all area guides <span>↗</span></Link></div>
         </div>
       </section>
 
