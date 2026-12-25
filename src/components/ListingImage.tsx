@@ -19,7 +19,7 @@ export default function ListingImage({ src, fallback, alt }: ListingImageProps) 
         image.onerror = null;
         image.src = fallback;
       }}
-      style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
+      style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "contain", background: "#e8e7e2" }}
     />
   );
 }
