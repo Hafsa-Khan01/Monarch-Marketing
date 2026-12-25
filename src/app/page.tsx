@@ -86,7 +86,6 @@ export default function Home() {
                 <Link href={service.href} className="home-service-image" aria-label={service.action}>
                   <img
                     src={service.image}
-                    srcSet={service.image.replace('.webp', '.webp') + ' 480w, ' + service.image + ' 800w, ' + service.image.replace('.webp', '.webp') + ' 1200w'}
                     sizes="(max-width: 640px) 100vw, (max-width: 1050px) 50vw, 25vw"
                     alt={service.alt}
                     width={800}
