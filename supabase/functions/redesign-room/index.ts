@@ -1,5 +1,4 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { InferenceClient } from "npm:@huggingface/inference@4.14.3";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -28,9 +27,9 @@ Deno.serve(async (request) => {
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const supabaseAnonKey = Deno.env.get("SUPABASE_ANON_KEY");
-  const hfToken = Deno.env.get("HF_TOKEN");
+  const renderThinkKey = Deno.env.get("RENDERTHINK_API_KEY");
   if (!supabaseUrl || !supabaseAnonKey) return json({ error: "The secure account service is not configured." }, 503);
-  if (!hfToken) return json({ error: "AI photo redesign is added, but its secure Hugging Face token has not been connected in Supabase yet." }, 503);
+  if (!renderThinkKey) return json({ error: "AI photo redesign is not connected yet. Add the RenderThink test key as the RENDERTHINK_API_KEY Supabase Edge Function secret." }, 503);
 
   const supabase = createClient(supabaseUrl, supabaseAnonKey, {
     global: { headers: { Authorization: authorization } },
@@ -39,11 +38,6 @@ Deno.serve(async (request) => {
   const accessToken = authorization.slice("Bearer ".length);
   const { data: auth, error: authError } = await supabase.auth.getUser(accessToken);
   if (authError || !auth.user) return json({ error: "Your session could not be verified. Please sign in again." }, 401);
-
-  const now = Date.now();
-  const lastRequest = recentRequests.get(auth.user.id) ?? 0;
-  if (now - lastRequest < MIN_REQUEST_INTERVAL_MS) return json({ error: "Please wait 30 seconds before generating another concept." }, 429);
-  recentRequests.set(auth.user.id, now);
 
   let payload: { image?: string; room?: string; style?: string; brief?: string };
   try {
@@ -63,34 +57,63 @@ Deno.serve(async (request) => {
   if (!match) return json({ error: "The uploaded photo must be JPG, PNG or WebP." }, 400);
 
   const bytes = Uint8Array.from(atob(match[2]), (character) => character.charCodeAt(0));
-  if (bytes.byteLength > 4 * 1024 * 1024) return json({ error: "Please upload an image smaller than 4 MB." }, 413);
+  if (bytes.byteLength === 0 || bytes.byteLength > 4 * 1024 * 1024) {
+    return json({ error: "Please upload a non-empty image smaller than 4 MB." }, 413);
+  }
+
+  const now = Date.now();
+  const lastRequest = recentRequests.get(auth.user.id) ?? 0;
+  if (now - lastRequest < MIN_REQUEST_INTERVAL_MS) {
+    return json({ error: "Please wait 30 seconds before generating another concept." }, 429);
+  }
 
   const roomBrief = typeof payload.brief === "string" ? payload.brief.trim().slice(0, 400) : "";
+  const isOutdoor = ["Garden", "Porch", "Terrace"].includes(payload.room);
   const prompt = [
-    "Edit the provided real interior or outdoor-space photograph into a polished, realistic interior-design concept.",
-    "Preserve the original room geometry, camera angle, windows, doors, structural openings and perspective.",
-    "Do not invent extra rooms, change the building structure, add text, logos, people or watermarks.",
-    "Space: " + payload.room + ". Design direction: " + payload.style + ".",
-    roomBrief ? "Client preferences: " + roomBrief : "",
-    "Show a cohesive, tasteful, high-quality residential design with believable materials, furniture, lighting and proportions.",
+    "Redesign this real " + payload.room.toLowerCase() + " photograph into a polished, realistic residential design concept.",
+    "Design style: " + payload.style + ".",
+    "Preserve the original camera framing, perspective, room geometry, walls, ceiling, floor, windows, doors and structural openings.",
+    "Make a coherent visual redesign through furniture, finishes, materials, colour, lighting and decor while keeping the existing architecture recognisable.",
+    "Do not add text, logos, people, watermarks or extra rooms.",
+    roomBrief ? "Additional client preferences: " + roomBrief : "",
   ].filter(Boolean).join(" ");
 
+  const form = new FormData();
+  const extension = match[1] === "image/jpeg" ? "jpg" : match[1].slice("image/".length);
+  form.append("image", new Blob([bytes], { type: match[1] }), "room-photo." + extension);
+  form.append("mode", "prompt");
+  form.append("quality", "1k");
+  form.append("prompt", prompt);
+
   try {
-    const client = new InferenceClient(hfToken);
-    const output = await client.imageTextToImage({
-      model: "black-forest-labs/FLUX.2-dev",
-      provider: "fal-ai",
-      inputs: new Blob([bytes], { type: match[1] }),
-      prompt,
+    const response = await fetch("https://api.renderthink.com/v1/edits", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + renderThinkKey },
+      body: form,
+      signal: AbortSignal.timeout(180_000),
     });
-    const outputBytes = new Uint8Array(await output.arrayBuffer());
-    let binary = "";
-    for (let offset = 0; offset < outputBytes.length; offset += 0x8000) {
-      binary += String.fromCharCode(...outputBytes.subarray(offset, offset + 0x8000));
+    const result = await response.json().catch(() => null);
+    if (!response.ok) {
+      const providerMessage = result?.error?.message || result?.message || result?.error || "The RenderThink provider rejected the request.";
+      const status = response.status === 401 || response.status === 403 ? 502 : response.status === 429 ? 429 : 502;
+      return json({ error: typeof providerMessage === "string" ? providerMessage : "The RenderThink provider could not process this image." }, status);
     }
-    return json({ image: "data:" + (output.type || "image/png") + ";base64," + btoa(binary), room: payload.room, style: payload.style });
+
+    const outputUrl = result?.output?.[0]?.url;
+    if (!outputUrl || typeof outputUrl !== "string" || !outputUrl.startsWith("https://")) {
+      return json({ error: "RenderThink completed the request but did not return a usable image. Please try again." }, 502);
+    }
+
+    recentRequests.set(auth.user.id, now);
+    return json({
+      image: outputUrl,
+      room: payload.room,
+      style: payload.style,
+      testMode: result?.livemode === false,
+      expiresAt: result?.output?.[0]?.url_expires_at ?? null,
+    });
   } catch (error) {
-    console.error("Room photo redesign failed", error);
-    return json({ error: "The AI provider could not generate this image. Check the connected model access and available credits, then try again." }, 502);
+    console.error("RenderThink room photo redesign failed", error);
+    return json({ error: "The RenderThink service could not complete the image edit. Please try again shortly." }, 502);
   }
 });
