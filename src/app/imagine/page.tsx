@@ -186,7 +186,7 @@ export default function Imagine() {
   return (
     <main className="imagine-page">
       <section className="imagine-hero">
-        <video className="imagine-hero-video" autoPlay muted loop playsInline preload="auto" poster="/Monarch-Marketing/videos/home-signature-villa-1200.webp" aria-hidden="true"><source src="https://videos.pexels.com/video-files/5348778/5348778-hd_1920_1080_30fps.mp4" type="video/mp4" /></video><img className="imagine-hero-image" src="/Monarch-Marketing/videos/home-signature-villa-1200.webp" srcSet="/Monarch-Marketing/videos/home-signature-villa-480.webp 480w, /Monarch-Marketing/videos/home-signature-villa-800.webp 800w, /Monarch-Marketing/videos/home-signature-villa-1200.webp 1200w" sizes="100vw" alt="" aria-hidden="true" width="1600" height="900" decoding="async" />
+        <video className="imagine-hero-video" autoPlay muted loop playsInline preload="auto" poster="/Monarch-Marketing/videos/home-signature-villa.webp" aria-hidden="true"><source src="https://videos.pexels.com/video-files/5348778/5348778-hd_1920_1080_30fps.mp4" type="video/mp4" /></video><img className="imagine-hero-image" src="/Monarch-Marketing/videos/home-signature-villa.webp" srcSet="/Monarch-Marketing/videos/home-signature-villa-480.webp 480w, /Monarch-Marketing/videos/home-signature-villa.webp 800w, /Monarch-Marketing/videos/home-signature-villa.webp 1200w" sizes="100vw" alt="" aria-hidden="true" width="1600" height="900" decoding="async" />
         <div className="imagine-hero-shade" />
         <div className="container imagine-hero-content">
           <div className="eyebrow">MONARCH DESIGN STUDIO</div>
