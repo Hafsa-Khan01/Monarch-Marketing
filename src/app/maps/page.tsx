@@ -18,7 +18,7 @@ export default function MapsPage() {
 
   return (
     <main style={{ background: '#f5f3ee', minHeight: '80vh', overflowX: 'clip' }}>
-      <section style={{ position: 'relative', minHeight: 360, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', textAlign: 'center', backgroundImage: "linear-gradient(90deg, rgba(13,27,40,.86) 0%, rgba(20,37,53,.58) 58%, rgba(20,37,53,.18) 100%), url('https://encrypted-tbn0.gstatic.com/images?q=ANd9GcSWImxKEQI2bB8ZXWoE-P-apNd7zOFXyxtJg_tCav8fTA&s=10')", backgroundSize: 'cover', backgroundPosition: 'center 48%', padding: '74px 0 88px' }}>
+      <section style={{ position: 'relative', minHeight: 360, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', textAlign: 'center', backgroundImage: "linear-gradient(90deg, rgba(13,27,40,.86) 0%, rgba(20,37,53,.58) 58%, rgba(20,37,53,.18) 100%), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWImxKEQI2bB8ZXWoE-P-apNd7zOFXyxtJg_tCav8fTA&s=10')", backgroundSize: 'cover', backgroundPosition: 'center 48%', padding: '74px 0 88px' }}>
         <div className="container" style={{ width: '100%', position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
           <div className="eyebrow" style={{ color: '#d5e2eb', letterSpacing: '.18em', textAlign: 'center' }}>MONARCH MARKETING · MAP EXPERIENCE</div>
           <h1 className="serif" style={{ maxWidth: 800, fontSize: 'clamp(42px,6vw,72px)', lineHeight: 1.04, fontWeight: 500, margin: '18px auto' }}>Step into the map.</h1>
