@@ -6,8 +6,15 @@ export const metadata = {
   description: 'Explore thoughtful property guides, Islamabad real estate stories, construction insights and interior design ideas from Monarch Marketing and Builders.',
 };
 
-const imageUrl = (image: string, width = 1200) =>
-  `https://images.unsplash.com/${image}?auto=format&fit=crop&w=${width}&q=88`;
+const imageUrl = (image: string, _width = 1200) => {
+  const images: Record<string, string> = {
+    'photo-1600607687920-4e2a09cf159d': '/Monarch-Marketing/videos/properties-modern-villa-800.webp',
+    'photo-1600585154340-be6161a56a0c': '/Monarch-Marketing/videos/home-signature-villa-800.webp',
+    'photo-1600210492486-724fe5c67fb0': '/Monarch-Marketing/videos/interiors-luxury-living-room-800.webp',
+    'photo-1600607687939-ce8a6c25118c': '/Monarch-Marketing/videos/community-gateway-800.webp',
+  };
+  return images[image] || '/Monarch-Marketing/videos/properties-modern-villa-800.webp';
+};
 
 export default function BlogPage() {
   const featured = journalPosts.find((post) => post.featured) ?? journalPosts[0];
@@ -29,7 +36,7 @@ export default function BlogPage() {
         <div className="journal-section-kicker"><span>01</span> EDITOR'S FEATURE</div>
         <article className="journal-feature">
           <Link href={`/blog/${featured.slug}/`} className="journal-feature-image" aria-label={`Read ${featured.title}`}>
-            <img src={imageUrl(featured.image, 1600)} alt={featured.imageAlt} />
+            <img src={imageUrl(featured.image, 1600)} alt={featured.imageAlt} width="1200" height="750" fetchPriority="high" decoding="async" />
           </Link>
           <div className="journal-feature-copy">
             <div className="journal-category">{featured.category}</div>
@@ -54,7 +61,7 @@ export default function BlogPage() {
             {stories.map((post, index) => (
               <article className="journal-card" key={post.slug}>
                 <Link href={`/blog/${post.slug}/`} className="journal-card-image" aria-label={`Read ${post.title}`}>
-                  <img src={imageUrl(post.image, 1000)} alt={post.imageAlt} loading="lazy" />
+                  <img src={imageUrl(post.image, 1000)} alt={post.imageAlt} width="800" height="500" loading="lazy" decoding="async" />
                   <span className="journal-card-number">0{index + 2}</span>
                 </Link>
                 <div className="journal-card-content">
