@@ -174,9 +174,9 @@ export const journalPosts: JournalPost[] = [
     image: 'photo-1600607687920-4e2a09cf159d',
     imageAlt: 'Contemporary family villa with a landscaped garden and welcoming entrance',
     gallery: [
-      { image: 'photo-1600585154340-be6161a56a0c', alt: 'Modern villa exterior with a warm, contemporary architectural finish', caption: 'A considered exterior and welcoming sense of arrival.' },
-      { image: 'photo-1600210492486-724fe5c67fb0', alt: 'Bright contemporary living room with comfortable family seating', caption: 'Spaces designed around everyday family living.' },
-      { image: 'photo-1600607687939-ce8a6c25118c', alt: 'Elegant residential home with landscaped approach and large windows', caption: 'Explore the look, layout and finish in person.' }
+      { image: 'villa-detail-exterior', alt: 'Modern villa exterior with a warm, contemporary architectural finish', caption: 'A considered exterior and welcoming sense of arrival.' },
+      { image: 'villa-detail-interior', alt: 'Bright contemporary living room with comfortable family seating', caption: 'Spaces designed around everyday family living.' },
+      { image: 'villa-detail-community', alt: 'Elegant residential home with landscaped approach and large windows', caption: 'Explore the look, layout and finish in person.' }
     ],
     readTime: '5 min read',
     author: 'Monarch Editorial Team',
