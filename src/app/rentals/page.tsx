@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { getSupabase } from '@/lib/supabase';
+import ListingImage from '@/components/ListingImage';
 
 type Rental = { id: number | string; title: string; area: string; rawArea: string; type: string; price: number | null; beds: number | null; baths: number | null; size: string; image: string; tag: string };
 
@@ -91,7 +92,7 @@ export default function RentalsPage() {
       <div className="listing-map-layout" style={{ display:'block' }}>
         <div>{filtered.length ? <div style={{ display:'grid',gap:14 }}>
           {filtered.map(r => <article key={r.id} style={{ display:'grid',gridTemplateColumns:'minmax(190px,42%) 1fr',background:'#fff',border:'1px solid #e6e6e2',overflow:'hidden',minHeight:220 }}>
-            <div style={{ minHeight:220,position:'relative',background:`url("${r.image}") center/cover` }}>
+            <div style={{ minHeight:220,position:'relative',overflow:'hidden',background:'#e8e7e2' }}><ListingImage src={r.image} fallback="/Monarch-Marketing/videos/rentals-luxury-apartment-interior.webp" alt={r.title} />
               <span style={{ position:'absolute',left:14,top:14,background:'#fff',color:'var(--navy)',padding:'7px 10px',fontSize:10,fontWeight:700 }}>{r.tag}</span>
               <button onClick={() => setSaved(s => s.includes(r.id) ? s.filter(id => id !== r.id) : [...s,r.id])} aria-label={saved.includes(r.id) ? 'Remove saved rental' : 'Save rental'} style={{ position:'absolute',right:14,top:12,width:36,height:36,border:0,borderRadius:'50%',background:'#fff',color:saved.includes(r.id)?'#b24d55':'var(--navy)',fontSize:19,cursor:'pointer' }}>{saved.includes(r.id)?'♥':'♡'}</button>
             </div>
