@@ -16,7 +16,7 @@ for (const file of files) {
     if (!info.width) continue;
     const base = path.basename(file, path.extname(file));
     for (const width of widths) {
-      if (info.width < width) continue;
+      if (info.width < width && width !== 800) continue;
       const output = path.join(directory, `${base}-${width}.webp`);
       await sharp(input)
         .rotate()
