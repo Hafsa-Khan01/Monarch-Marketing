@@ -68,7 +68,6 @@ Deno.serve(async (request) => {
   }
 
   const roomBrief = typeof payload.brief === "string" ? payload.brief.trim().slice(0, 400) : "";
-  const isOutdoor = ["Garden", "Porch", "Terrace"].includes(payload.room);
   const prompt = [
     "Redesign this real " + payload.room.toLowerCase() + " photograph into a polished, realistic residential design concept.",
     "Design style: " + payload.style + ".",
