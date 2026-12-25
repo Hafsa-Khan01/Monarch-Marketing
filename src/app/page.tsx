@@ -8,7 +8,7 @@ const services = [
     description: 'Find and buy a property with clear information and guidance from our team.',
     action: 'View properties for sale',
     href: '/properties',
-    image: '/Monarch-Marketing/videos/properties-modern-villa.webp',
+    image: '/Monarch-Marketing/videos/properties-modern-villa-800.webp',
     alt: 'Contemporary residential property exterior',
   },
   {
@@ -17,7 +17,7 @@ const services = [
     description: 'Explore rental options and tell us what you need in your next home.',
     action: 'Explore rentals',
     href: '/rentals',
-    image: '/Monarch-Marketing/videos/rentals-luxury-apartment-interior.webp',
+    image: '/Monarch-Marketing/videos/rentals-luxury-apartment-interior-800.webp',
     alt: 'Bright modern rental apartment interior',
   },
   {
@@ -26,7 +26,7 @@ const services = [
     description: 'Discuss your plot, requirements and the process of planning a home.',
     action: 'Discuss construction',
     href: '/construction',
-    image: '/Monarch-Marketing/videos/construction-building-progress.webp',
+    image: '/Monarch-Marketing/videos/construction-building-progress-800.webp',
     alt: 'Residential home construction in progress',
   },
   {
@@ -35,7 +35,7 @@ const services = [
     description: 'Explore interior ideas, home concepts and a direction for your space.',
     action: 'Explore interiors',
     href: '/design',
-    image: '/Monarch-Marketing/videos/interiors-luxury-living-room.webp',
+    image: '/Monarch-Marketing/videos/interiors-luxury-living-room-800.webp',
     alt: 'Calm contemporary living room interior',
   },
 ];
