@@ -1570,3 +1570,158 @@ main.monarch-home > .home-hero > .home-hero-video {
 ) {
   border-color: transparent;
 }
+
+
+/* Phase 2 — focused hero polish. Existing media sources and page content stay intact. */
+.imagine-page > .imagine-hero {
+  min-height: clamp(620px, 82vh, 800px);
+  padding: 108px 0 76px;
+}
+.imagine-page > .imagine-hero .imagine-hero-content {
+  width: min(calc(100% - 40px), 860px) !important;
+  max-width: 860px;
+  padding: 0 !important;
+  margin: 0 auto !important;
+  gap: 0;
+}
+.imagine-page > .imagine-hero .imagine-hero-content > .eyebrow {
+  margin: 0 0 22px;
+  line-height: 1.5;
+}
+.imagine-page > .imagine-hero .imagine-hero-content h1 {
+  max-width: 820px;
+  margin: 0 auto 22px;
+  font-size: clamp(44px, 6.4vw, 78px);
+  line-height: 1.08;
+  letter-spacing: -.03em;
+}
+.imagine-page > .imagine-hero .imagine-hero-content > p {
+  max-width: 650px;
+  margin: 0 auto;
+  font-size: 15px;
+  line-height: 1.8;
+}
+.imagine-page > .imagine-hero .imagine-hero-foot {
+  bottom: 25px;
+  left: 20px;
+  right: 20px;
+  line-height: 1.6;
+}
+.imagine-page > .imagine-hero .imagine-hero-video {
+  object-position: center center;
+}
+.maps-page > .maps-hero .container {
+  width: min(calc(100% - 40px), 920px);
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.maps-page > .maps-hero h1 {
+  margin: 20px auto 18px;
+  text-wrap: balance;
+}
+.maps-page > .maps-hero p {
+  text-wrap: pretty;
+}
+.multi-gardens-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: clamp(420px, 54vh, 540px);
+  overflow: hidden;
+  color: #fff;
+  background: #24394b url('/Monarch-Marketing/videos/multi-gardens-aerial-community.webp') center 48% / cover no-repeat;
+}
+.multi-gardens-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(90deg, rgba(15, 29, 43, .86) 0%, rgba(15, 29, 43, .58) 56%, rgba(15, 29, 43, .22) 100%);
+}
+.multi-gardens-hero .container {
+  position: relative;
+  z-index: 1;
+  width: min(calc(100% - 40px), 1120px);
+  padding-top: 112px;
+  padding-bottom: 72px;
+}
+.multi-gardens-hero h1 {
+  max-width: 780px;
+  margin: 18px 0 12px;
+  font-size: clamp(42px, 6vw, 68px);
+  font-weight: 500;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.multi-gardens-hero p {
+  max-width: 620px;
+  margin: 0;
+  color: rgba(255,255,255,.92);
+  font-size: 15px;
+  line-height: 1.8;
+}
+@media (max-width: 640px) {
+  .imagine-page > .imagine-hero {
+    min-height: 660px;
+    padding: 128px 0 82px;
+  }
+  .imagine-page > .imagine-hero .imagine-hero-content {
+    width: calc(100% - 36px) !important;
+  }
+  .imagine-page > .imagine-hero .imagine-hero-content > .eyebrow {
+    margin-bottom: 17px;
+    font-size: 9px;
+    letter-spacing: .18em;
+  }
+  .imagine-page > .imagine-hero .imagine-hero-content h1 {
+    max-width: 520px;
+    margin-bottom: 18px;
+    font-size: clamp(37px, 9.8vw, 52px) !important;
+    line-height: 1.1;
+  }
+  .imagine-page > .imagine-hero .imagine-hero-content > p {
+    max-width: 470px;
+    font-size: 13px;
+    line-height: 1.75;
+  }
+  .imagine-page > .imagine-hero .imagine-hero-foot {
+    bottom: 16px;
+    left: 16px;
+    right: 16px;
+    font-size: 7px;
+    letter-spacing: .12em;
+  }
+  .maps-page > .maps-hero {
+    min-height: 440px !important;
+    padding: 136px 0 72px !important;
+    background-position: 54% center !important;
+  }
+  .maps-page > .maps-hero .container {
+    width: calc(100% - 36px);
+  }
+  .maps-page > .maps-hero h1 {
+    font-size: clamp(38px, 10vw, 52px) !important;
+    line-height: 1.08;
+  }
+  .maps-page > .maps-hero p {
+    font-size: 13px !important;
+    line-height: 1.75 !important;
+  }
+  .multi-gardens-hero {
+    min-height: 430px;
+    background-position: 55% center;
+  }
+  .multi-gardens-hero .container {
+    width: calc(100% - 36px);
+    padding-top: 126px;
+    padding-bottom: 66px;
+  }
+  .multi-gardens-hero h1 {
+    font-size: clamp(40px, 10vw, 54px);
+  }
+  .multi-gardens-hero p {
+    font-size: 13px;
+    line-height: 1.75;
+  }
+}

@@ -186,7 +186,7 @@ export default function Imagine() {
   return (
     <main className="imagine-page">
       <section className="imagine-hero">
-        <video className="imagine-hero-video" autoPlay muted loop playsInline preload="metadata" poster="/Monarch-Marketing/videos/home-signature-villa.webp" aria-hidden="true"><source src="https://videos.pexels.com/video-files/5348778/5348778-hd_1920_1080_30fps.mp4" type="video/mp4" /></video><img className="imagine-hero-image" src="/Monarch-Marketing/videos/home-signature-villa.webp" sizes="100vw" alt="" aria-hidden="true" width="1600" height="900" loading="eager" fetchPriority="high" decoding="async" />
+        <video className="imagine-hero-video" autoPlay muted loop playsInline preload="metadata" poster="/Monarch-Marketing/videos/home-signature-villa.webp" aria-hidden="true"><source src="https://videos.pexels.com/video-files/5348778/5348778-hd_1920_1080_30fps.mp4" type="video/mp4" /></video>
         <div className="imagine-hero-shade" />
         <div className="container imagine-hero-content">
           <div className="eyebrow">MONARCH DESIGN STUDIO</div>
