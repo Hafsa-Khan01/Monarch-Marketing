@@ -106,7 +106,7 @@ export default function RoomPhotoRedesign() {
     <section aria-labelledby="ai-room-redesign-title" style={{ marginTop: 26, background: "#fff", border: "1px solid #e4dfd6", padding: "clamp(22px,3vw,32px)" }}>
       <div style={{ maxWidth: 760, marginBottom: 20 }}>
         <div className="eyebrow">AI PHOTO REDESIGN</div>
-        <div style={{ display: "inline-flex", alignItems: "center", marginTop: 12, padding: "6px 11px", border: "1px solid #d9c6a8", color: "#826a48", fontSize: 10, letterSpacing: ".16em", fontWeight: 600 }}>COMING SOON</div>
+        <div className="eyebrow" style={{ color: "#9a7658", marginBottom: 12 }}>COMING SOON</div>
         <h3 id="ai-room-redesign-title" className="serif" style={{ color: "var(--navy)", fontSize: "clamp(26px,3vw,34px)", fontWeight: 500, margin: "12px 0 9px" }}>See a fresh direction for your own space.</h3>
         <p className="muted" style={{ fontSize: 12, lineHeight: 1.8, margin: 0 }}>Explore the photo upload, room and style choices, and preview layout below. AI generation will be enabled once the secure service is deployed and verified.</p>
       </div>
