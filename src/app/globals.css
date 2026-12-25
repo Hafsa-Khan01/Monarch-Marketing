@@ -1296,3 +1296,8 @@ main img{
 .monarch-header .monarch-header-wordmark .brand-sub{color:#fff!important;font-size:9px;letter-spacing:.32em;margin-top:5px}
 .monarch-header .desktop-nav a[href='/about'],.monarch-header .desktop-nav a[href='/contact'],.monarch-header .mobile-nav a[href='/about'],.monarch-header .mobile-nav a[href='/contact']{color:#fff!important}
 @media(max-width:560px){.monarch-header .monarch-header-wordmark .brand-name{font-size:16px}.monarch-header .monarch-header-wordmark .brand-sub{font-size:8px}}
+
+/* Keep the emblem and Monarch wordmark visually grouped in the header. */
+.monarch-header .brand-lockup{gap:8px}
+.monarch-header .monarch-brand-logo{width:58px;max-height:58px}
+@media(max-width:560px){.monarch-header .monarch-brand-logo{width:50px;max-height:50px}}
