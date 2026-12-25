@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { getSupabase } from '@/lib/supabase';
 
-type Rental = { id: number | string; title: string; area: string; type: string; price: number | null; beds: number | null; baths: number | null; size: string; image: string; tag: string };
+type Rental = { id: number | string; title: string; area: string; rawArea: string; type: string; price: number | null; beds: number | null; baths: number | null; size: string; image: string; tag: string };
 
 const money = (n: number | null) => n === null ? 'Rent on request' : 'PKR ' + n.toLocaleString('en-PK') + '/mo';
 const canonicalArea = (location: string) => {
@@ -40,6 +40,7 @@ export default function RentalsPage() {
             id: p.id,
             title: p.title,
             area: canonicalArea(p.location || ''),
+            rawArea: p.location || '',
             type: (p.property_type || 'House').replace(/^./, (v: string) => v.toUpperCase()),
             price: p.price === null ? null : Number(p.price),
             beds: p.bedrooms === null ? null : Number(p.bedrooms),
@@ -59,7 +60,7 @@ export default function RentalsPage() {
     (type === 'Any property type' || r.type === type) &&
     (beds === 'Any' || (r.beds !== null && r.beds >= Number(beds))) &&
     (maxPrice === 'Any' || r.price === null || r.price <= Number(maxPrice)) &&
-    (query.trim() === '' || (r.title + ' ' + r.area).toLowerCase().includes(query.toLowerCase()))
+    (query.trim() === '' || (r.title + ' ' + r.area + ' ' + r.rawArea).toLowerCase().includes(query.toLowerCase()))
   ), [rentalData, area, type, beds, maxPrice, query]);
 
   return <main className="rentals-page" style={{ background: '#f7f7f5', minHeight: '80vh' }}>
