@@ -30,7 +30,7 @@ Deno.serve(async (request) => {
   const supabaseAnonKey = Deno.env.get("SUPABASE_ANON_KEY");
   const hfToken = Deno.env.get("HF_TOKEN");
   if (!supabaseUrl || !supabaseAnonKey) return json({ error: "The secure account service is not configured." }, 503);
-  if (!hfToken) return json({ error: "AI photo redesign is added, but its secure Hugging Face token has not been connected in Supabase yet." }, 503);
+  if (!hfToken) return json({ error: "AI photo redesign is not connected yet. The existing Hugging Face token (HF_TOKEN) must be added to Supabase Edge Function secrets." }, 503);
 
   const supabase = createClient(supabaseUrl, supabaseAnonKey, {
     global: { headers: { Authorization: authorization } },
@@ -39,11 +39,6 @@ Deno.serve(async (request) => {
   const accessToken = authorization.slice("Bearer ".length);
   const { data: auth, error: authError } = await supabase.auth.getUser(accessToken);
   if (authError || !auth.user) return json({ error: "Your session could not be verified. Please sign in again." }, 401);
-
-  const now = Date.now();
-  const lastRequest = recentRequests.get(auth.user.id) ?? 0;
-  if (now - lastRequest < MIN_REQUEST_INTERVAL_MS) return json({ error: "Please wait 30 seconds before generating another concept." }, 429);
-  recentRequests.set(auth.user.id, now);
 
   let payload: { image?: string; room?: string; style?: string; brief?: string };
   try {
@@ -75,14 +70,26 @@ Deno.serve(async (request) => {
     "Show a cohesive, tasteful, high-quality residential design with believable materials, furniture, lighting and proportions.",
   ].filter(Boolean).join(" ");
 
+  const now = Date.now();
+  const lastRequest = recentRequests.get(auth.user.id) ?? 0;
+  if (now - lastRequest < MIN_REQUEST_INTERVAL_MS) return json({ error: "Please wait 30 seconds before generating another concept." }, 429);
+
   try {
+    // Hugging Face's image-text-to-image task expects the prompt inside parameters.
+    // Keep the provider call server-side so the HF token is never exposed to visitors.
     const client = new InferenceClient(hfToken);
     const output = await client.imageTextToImage({
       model: "black-forest-labs/FLUX.2-dev",
       provider: "fal-ai",
       inputs: new Blob([bytes], { type: match[1] }),
-      prompt,
+      parameters: { prompt },
     });
+
+    if (!output || output.size === 0) {
+      return json({ error: "The AI provider returned an empty image. Please try another photo." }, 502);
+    }
+
+    recentRequests.set(auth.user.id, now);
     const outputBytes = new Uint8Array(await output.arrayBuffer());
     let binary = "";
     for (let offset = 0; offset < outputBytes.length; offset += 0x8000) {
@@ -91,6 +98,6 @@ Deno.serve(async (request) => {
     return json({ image: "data:" + (output.type || "image/png") + ";base64," + btoa(binary), room: payload.room, style: payload.style });
   } catch (error) {
     console.error("Room photo redesign failed", error);
-    return json({ error: "The AI provider could not generate this image. Check the connected model access and available credits, then try again." }, 502);
+    return json({ error: "The existing Hugging Face image provider could not complete this render. Check the HF_TOKEN, model/provider access and Hugging Face inference credits, then try again." }, 502);
   }
 });
