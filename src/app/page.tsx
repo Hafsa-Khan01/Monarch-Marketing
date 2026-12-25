@@ -64,7 +64,7 @@ export default function Home() {
   return (
     <main className="monarch-home">
       <section className="home-hero">
-        <img className="home-hero-image" src="/Monarch-Marketing/videos/home-signature-villa.webp" alt="" aria-hidden="true" width="1600" height="900" fetchPriority="high" decoding="async" />
+        <video className="home-hero-video" autoPlay muted loop playsInline preload="metadata" poster="/Monarch-Marketing/videos/home-signature-villa.webp" aria-hidden="true"><source src="https://videos.pexels.com/video-files/40807486/40807486-hd_1920_1080_30fps.mp4" type="video/mp4" /></video>
         <div className="home-hero-shade" />
         <div className="container home-hero-content">
           <div className="eyebrow">MONARCH MARKETING · ISLAMABAD</div>
