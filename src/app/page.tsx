@@ -40,6 +40,12 @@ const services = [
   },
 ];
 
+const locations = [
+  { number: '01', name: 'Faisal Hills', href: '/locations/faisal-hills', note: 'Explore the area', image: '/Monarch-Marketing/videos/community-gateway.webp' },
+  { number: '02', name: 'Multi Gardens', href: '/locations/multi-gardens', note: 'Including B-17', image: '/Monarch-Marketing/videos/multi-gardens-entrance-sign.webp' },
+  { number: '03', name: 'Faisal Margalla City', href: '/locations/faisal-margalla-city', note: 'Explore the area', image: '/Monarch-Marketing/videos/faisal-margalla-city.jpg' },
+];
+
 const journalImages: Record<string, string> = {
   'photo-1600607687920-4e2a09cf159d': '/Monarch-Marketing/videos/properties-modern-villa.webp',
   'photo-1600585154340-be6161a56a0c': '/Monarch-Marketing/videos/home-signature-villa.webp',
@@ -115,6 +121,27 @@ export default function Home() {
             <Link href="/about" className="text-link">Get to know Monarch <span>↗</span></Link>
           </div>
           <div className="home-intro-image" role="img" aria-label="Contemporary home surrounded by landscaped greenery" />
+        </div>
+      </section>
+
+      <section className="home-locations section">
+        <div className="container">
+          <div className="home-section-heading">
+            <div><div className="eyebrow">WHERE WE FOCUS</div><h2 className="serif">Explore the areas.</h2></div>
+            <p>Start with the communities you are considering. Ask Monarch about current inventory and confirm property details independently.</p>
+          </div>
+          <div className="home-location-grid">
+            {locations.map((location, index) => (
+              <Link href={location.href} className={`home-location-card home-location-card-${index + 1}`} key={location.name}>
+                <div className="home-location-image"><img src={location.image} alt="" width="800" height="500" loading="lazy" decoding="async" /></div>
+                <div className="home-location-overlay" />
+                <div className="home-location-meta"><span>0{index + 1} / AREA</span><span>↗</span></div>
+                <div className="home-location-title"><h3 className="serif">{location.name}</h3><span>{location.note}</span></div>
+              </Link>
+            ))}
+          </div>
+          <p className="home-disclaimer">Images are illustrative. Property inventory, prices, availability, development details and approvals must be confirmed directly with the relevant parties.</p>
+          <div className="home-area-more"><Link href="/locations" className="text-link">View all area guides <span>↗</span></Link></div>
         </div>
       </section>
 
