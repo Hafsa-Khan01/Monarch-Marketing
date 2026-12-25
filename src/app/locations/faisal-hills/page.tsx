@@ -26,7 +26,7 @@ export default function LocationPage() {
             <p className="muted" style={{ lineHeight: 1.9, fontSize: 14 }}>A search in Faisal Hills should begin with the exact block and plot—not just the name of the community. Consider the route you would use each day, the position of the property, the surrounding streets and the documents that describe the specific plot. Ask for current details and have them independently checked before making a commitment.</p>
             <Link href="/contact" className="btn btn-primary">Request location details <span>↗</span></Link>
           </div>
-          <div style={{ minHeight: 340, background: 'linear-gradient(135deg,#dfe6eb,#aebdca)' }} />
+          <div role="img" aria-label="Faisal Hills residential community" style={{ minHeight: 340, backgroundImage: 'url(/Monarch-Marketing/videos/faisal-hills-residential-home.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }} />
         </div>
       </section>
 
@@ -51,9 +51,8 @@ export default function LocationPage() {
           <p className="muted" style={{ fontSize: 11, lineHeight: 1.7, marginTop: 20 }}>Images are illustrative and do not represent specific plots or listings. Prices, inventory, approvals, amenities, development status and documentation must be verified with the relevant parties.</p>
           <div style={{ display: 'flex', justifyContent: 'space-between', gap: 20, flexWrap: 'wrap', marginTop: 30 }}>
             <Link href="/properties" style={{ color: 'var(--navy)', fontSize: 13, fontWeight: 700 }}>← Back to properties</Link>
-            <Link href="/locations/faisal-hills" style={{ color: 'var(--navy)', fontSize: 13 }}>Faisal Hills</Link>
-            <Link href="/locations/b-17" style={{ color: 'var(--navy)', fontSize: 13 }}>B-17 Islamabad</Link>
-            <Link href="/locations/multi-gardens" style={{ color: 'var(--navy)', fontSize: 13 }}>Multi Gardens</Link>
+            <Link href="/locations/multi-gardens" style={{ color: 'var(--navy)', fontSize: 13 }}>Multi Gardens (including B-17) →</Link>
+            <Link href="/locations/faisal-margalla-city" style={{ color: 'var(--navy)', fontSize: 13 }}>Faisal Margalla City →</Link>
           </div>
         </div>
       </section>
