@@ -171,7 +171,7 @@ export const journalPosts: JournalPost[] = [
     category: 'NEW HOMES & VILLAS',
     title: 'Monarch Villas: A New Home, with an Easier Way to Pay',
     excerpt: 'Explore the Monarch Villas offer: three home categories, a 30% booking down payment and a proposed 18-month monthly instalment plan for eligible villas.',
-    image: 'photo-1600607687920-4e2a09cf159d',
+    image: 'monarch-villas-feature',
     imageAlt: 'Contemporary family villa with a landscaped garden and welcoming entrance',
     gallery: [
       { image: 'villa-detail-exterior', alt: 'Modern villa exterior with a warm, contemporary architectural finish', caption: 'A considered exterior and welcoming sense of arrival.' },
