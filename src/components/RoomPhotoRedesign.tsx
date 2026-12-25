@@ -23,17 +23,39 @@ export default function RoomPhotoRedesign() {
     setResult("");
     setConsent(false);
     if (!next) return;
-    if (!["image/jpeg", "image/png", "image/webp"].includes(next.type)) {
-      setMessage("Please choose a JPG, PNG or WebP photo.");
+    setFile(null);
+    setPreview("");
+    const extension = next.name.split(".").pop()?.toLowerCase();
+    const mimeByExtension: Record<string, string> = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp" };
+    const acceptedType = ["image/jpeg", "image/jpg", "image/png", "image/webp"].includes(next.type)
+      ? (next.type === "image/jpg" ? "image/jpeg" : next.type)
+      : mimeByExtension[extension || ""];
+    if (!acceptedType) {
+      setMessage("This file is not a supported image. Please choose a JPG, PNG or WebP photo.");
+      if (inputRef.current) inputRef.current.value = "";
       return;
     }
-    if (next.size > 4 * 1024 * 1024) {
-      setMessage("Please use a photo smaller than 4 MB.");
+    if (next.size === 0 || next.size > 4 * 1024 * 1024) {
+      setMessage("Please use a photo larger than 0 bytes and smaller than 4 MB.");
+      if (inputRef.current) inputRef.current.value = "";
       return;
     }
     setFile(next);
     const reader = new FileReader();
-    reader.onload = () => setPreview(typeof reader.result === "string" ? reader.result : "");
+    reader.onload = () => {
+      const value = typeof reader.result === "string" ? reader.result : "";
+      if (!value) {
+        setFile(null);
+        setMessage("The selected photo could not be read. Please choose it again.");
+        return;
+      }
+      setPreview(value.replace(/^data:image\/jpg;/, "data:image/jpeg;"));
+    };
+    reader.onerror = () => {
+      setFile(null);
+      setPreview("");
+      setMessage("The selected photo could not be read. Please try another image.");
+    };
     reader.readAsDataURL(next);
   }
 
@@ -56,7 +78,17 @@ export default function RoomPhotoRedesign() {
       const { data, error } = await supabase.functions.invoke("redesign-room", {
         body: { image: preview, room: space, style, brief: brief.trim().slice(0, 400) },
       });
-      if (error) throw error;
+      if (error) {
+        let detail = error.message;
+        try {
+          const response = (error as { context?: Response }).context;
+          if (response) {
+            const body = await response.clone().json();
+            if (typeof body?.error === "string") detail = body.error;
+          }
+        } catch { /* use the SDK error message when no JSON body is available */ }
+        throw new Error(detail || "The AI service could not complete the request.");
+      }
       if (!data?.image) throw new Error(data?.error || "The AI service did not return an image.");
       setResult(data.image);
       setMessage("Your redesigned concept is ready. This is an AI visual suggestion, not a construction plan.");
@@ -76,9 +108,9 @@ export default function RoomPhotoRedesign() {
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,230px),1fr))", gap: 18, alignItems: "start" }}>
         <div>
-          <input ref={inputRef} type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => choosePhoto(event.target.files?.[0])} style={{ display: "none" }} />
+          <input ref={inputRef} type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" onChange={(event) => choosePhoto(event.target.files?.[0])} style={{ display: "none" }} />
           <button type="button" onClick={() => inputRef.current?.click()} className="btn btn-outline">Choose room photo</button>
-          <p className="muted" style={{ fontSize: 10, lineHeight: 1.6 }}>JPG, PNG or WebP · max 4 MB. Upload only photos you have permission to use. You must be signed in. Your photo is sent to the configured Hugging Face AI provider for processing and is not saved by this function.</p>
+          <p className="muted" style={{ fontSize: 10, lineHeight: 1.6 }}>JPG, PNG or WebP · max 4 MB. Upload only photos you have permission to use. You must be signed in. Your photo is sent securely to RenderThink for processing. RenderThink deletes uploaded and generated images 24 hours after the generation ends; images are not used to train AI models.</p>
           <label style={{ display: "flex", gap: 8, alignItems: "flex-start", marginTop: 10, color: "#536170", fontSize: 11, lineHeight: 1.6 }}><input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} style={{ marginTop: 3 }} /> I agree to send this photo to the external AI provider to create my design concept.</label>
           <label htmlFor="ai-redesign-space" style={{ display: "block", color: "var(--navy)", fontSize: 11, margin: "15px 0 7px" }}>SPACE TYPE</label>
           <select id="ai-redesign-space" value={space} onChange={(event) => setSpace(event.target.value)} style={selectStyle}>{spaces.map((item) => <option key={item}>{item}</option>)}</select>
