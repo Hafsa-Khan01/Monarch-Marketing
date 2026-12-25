@@ -34,6 +34,7 @@ const money = (price: number | null, currency: string, listingType: string) => {
 export default function PropertyDetailPage() {
   const [property, setProperty] = useState<PropertyRecord | null>(null);
   const [selectedImage, setSelectedImage] = useState("");
+  const [lightboxOpen, setLightboxOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
 
@@ -73,12 +74,17 @@ export default function PropertyDetailPage() {
         <nav aria-label="Breadcrumb" style={{ fontSize: 12, color: "#75818b", marginBottom: 20 }}><Link href="/">Home</Link> <span aria-hidden="true"> / </span><Link href={property.listing_type === "rent" ? "/rentals/" : "/properties/"}>{property.listing_type === "rent" ? "Rentals" : "Properties"}</Link> <span aria-hidden="true"> / </span><span>{property.title}</span></nav>
         <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1.55fr) minmax(280px,.8fr)", gap: 26, alignItems: "start" }}>
           <section>
-            <div style={{ position: "relative", background: "#e8e7e2", overflow: "hidden", borderRadius: 4, aspectRatio: "16 / 10" }}>
-              <img src={selectedImage || fallbackImage} alt={property.title} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} onError={(event) => { event.currentTarget.src = fallbackImage; }} />
-              <span style={{ position: "absolute", top: 16, left: 16, background: "#fff", padding: "9px 12px", fontSize: 10, fontWeight: 800, letterSpacing: ".1em" }}>{property.listing_type === "rent" ? "FOR RENT" : "FOR SALE"}</span>
-              {property.featured && <span style={{ position: "absolute", top: 16, right: 16, background: "#d9c49c", color: "#182b3d", padding: "9px 12px", fontSize: 10, fontWeight: 800, letterSpacing: ".08em" }}>FEATURED</span>}
+            <div className="property-photo-gallery" style={{ display: "grid", gridTemplateColumns: photos.length > 1 ? "minmax(0,1.65fr) minmax(0,1fr)" : "minmax(0,1fr)", gridTemplateRows: photos.length > 2 ? "repeat(2,minmax(150px,1fr))" : "minmax(280px,auto)", gap: 9 }}>
+              <button type="button" onClick={() => setLightboxOpen(true)} aria-label="Open full-size property photo" style={{ position: "relative", gridRow: photos.length > 1 ? "span 2" : "auto", minHeight: 300, padding: 0, border: 0, background: "#e8e7e2", overflow: "hidden", cursor: "zoom-in" }}>
+                <img src={selectedImage || fallbackImage} alt={property.title} style={{ width: "100%", height: "100%", minHeight: 300, maxHeight: 620, objectFit: "contain", display: "block" }} onError={(event) => { event.currentTarget.src = fallbackImage; }} />
+                <span style={{ position: "absolute", top: 16, left: 16, background: "#fff", padding: "9px 12px", fontSize: 10, fontWeight: 800, letterSpacing: ".1em" }}>{property.listing_type === "rent" ? "FOR RENT" : "FOR SALE"}</span>
+                {property.featured && <span style={{ position: "absolute", top: 16, right: 16, background: "#d9c49c", color: "#182b3d", padding: "9px 12px", fontSize: 10, fontWeight: 800, letterSpacing: ".08em" }}>FEATURED</span>}
+                <span style={{ position: "absolute", right: 12, bottom: 12, background: "rgba(18,34,49,.82)", color: "#fff", padding: "8px 11px", fontSize: 11 }}>View full image ↗</span>
+              </button>
+              {photos.slice(0, 4).filter((photo) => photo !== selectedImage).slice(0, 3).map((photo, index) => <button type="button" key={photo} onClick={() => setSelectedImage(photo)} aria-label={"Show property photo " + (index + 2)} style={{ position: "relative", minHeight: 145, padding: 0, border: selectedImage === photo ? "2px solid var(--navy)" : "1px solid #deded8", background: "#e8e7e2", overflow: "hidden", cursor: "pointer" }}><img src={photo} alt={property.title + " photo " + (index + 2)} style={{ width: "100%", height: "100%", minHeight: 145, objectFit: "contain", display: "block" }} /></button>)}
+              {photos.length > 4 && <button type="button" onClick={() => setLightboxOpen(true)} style={{ border: 0, background: "var(--navy)", color: "#fff", minHeight: 80, cursor: "pointer", fontSize: 13 }}>View all {photos.length} photos ↗</button>}
             </div>
-            {photos.length > 1 && <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(90px,1fr))", gap: 9, marginTop: 10 }}>{photos.map((photo, index) => <button type="button" key={photo} onClick={() => setSelectedImage(photo)} aria-label={"View property photo " + (index + 1)} style={{ padding: 0, border: selectedImage === photo ? "2px solid var(--navy)" : "1px solid #deded8", background: "#fff", aspectRatio: "1", overflow: "hidden", cursor: "pointer" }}><img src={photo} alt={property.title + " photo " + (index + 1)} style={{ width: "100%", height: "100%", objectFit: "cover" }} /></button>)}</div>}
+            {lightboxOpen && <div role="dialog" aria-modal="true" aria-label="Full-size property photos" onClick={() => setLightboxOpen(false)} style={{ position: "fixed", inset: 0, zIndex: 9999, background: "rgba(8,15,23,.94)", display: "grid", placeItems: "center", padding: 24, cursor: "zoom-out" }}><button type="button" onClick={() => setLightboxOpen(false)} aria-label="Close full-size photo" style={{ position: "absolute", top: 18, right: 22, color: "#fff", background: "transparent", border: 0, fontSize: 32, cursor: "pointer" }}>×</button><img src={selectedImage || fallbackImage} alt={property.title + " full-size"} onClick={(event) => event.stopPropagation()} style={{ maxWidth: "96vw", maxHeight: "88vh", width: "auto", height: "auto", objectFit: "contain", display: "block" }} /></div>}
             <section style={{ background: "#fff", padding: "26px 28px", marginTop: 22, border: "1px solid #e8e7e2" }}>
               <p className="eyebrow">PROPERTY OVERVIEW</p><h2 className="serif" style={{ fontSize: 30, fontWeight: 500, margin: "8px 0 14px" }}>About this property</h2>
               <p style={{ color: "#596775", fontSize: 14, lineHeight: 1.9, whiteSpace: "pre-line", margin: 0 }}>{property.description?.trim() || "A detailed description has not yet been provided for this listing. Contact Monarch Marketing for further information and to arrange a property discussion."}</p>
@@ -104,7 +110,7 @@ export default function PropertyDetailPage() {
           </aside>
         </div>
       </div>
-      <style jsx>{`@media(max-width:760px){.container{width:calc(100% - 30px)}main>div>div{grid-template-columns:1fr!important}aside{position:static!important}section{min-width:0}}`}</style>
+      <style jsx>{`@media(max-width:760px){.container{width:calc(100% - 30px)}main>div>div{grid-template-columns:1fr!important}aside{position:static!important}section{min-width:0}.property-photo-gallery{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto!important}.property-photo-gallery>button{grid-row:auto!important;min-height:220px!important}.property-photo-gallery>button img{max-height:420px!important;min-height:220px!important}}`}</style>
     </main>
   );
 }
