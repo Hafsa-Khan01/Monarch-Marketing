@@ -328,6 +328,7 @@ export default function DesignYourRoomStudio() {
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,300px),1fr))", gap: 22, alignItems: "start" }}>
           <div style={{ background: "#fff", border: "1px solid #e4dfd6", padding: "clamp(18px,3vw,28px)" }}>
+            <div className="eyebrow" style={{ color: "#9a7658", marginBottom: 12 }}>COMING SOON</div>
             <label style={{ display: "block", color: "var(--navy)", fontSize: 12, marginBottom: 8 }}>01 · Choose your space</label>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: 8, marginBottom: 22 }}>
               {spaces.map((item) => <button key={item} type="button" onClick={() => setSpace(item)} aria-pressed={space === item} style={{ padding: "11px 9px", border: space === item ? "1px solid #26394f" : "1px solid #e4dfd6", background: space === item ? "#26394f" : "#faf9f6", color: space === item ? "#fff" : "#344354", cursor: "pointer", textAlign: "left", fontSize: 12 }}>{item}</button>)}
