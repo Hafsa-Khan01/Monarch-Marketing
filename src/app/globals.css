@@ -1508,3 +1508,24 @@ main.monarch-home > .home-hero > .home-hero-video {
     line-height: 1.75;
   }
 }
+
+
+/* Phase 1 — consistent rounded cards across the public website.
+   Scoped to content cards only; hero sections and hero media are untouched. */
+:root { --monarch-card-radius: 18px; }
+:is(
+  .card,
+  .home-service-card,
+  .home-location-card,
+  .home-journal-card,
+  .monarch-blog-card,
+  .journal-card,
+  .article-related-card,
+  .listing-map-layout article,
+  .property-inventory-card,
+  .interiors-page article,
+  .construction-page article
+) {
+  border-radius: var(--monarch-card-radius);
+  overflow: hidden;
+}
