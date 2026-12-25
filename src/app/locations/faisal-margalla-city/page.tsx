@@ -26,7 +26,7 @@ export default function FaisalMargallaCityPage() {
           <Link href="/contact" className="btn btn-primary">Discuss Faisal Margalla City <span>↗</span></Link>
         </div>
       </section>
-      <section className="section" style={{ background: "#fff" }}><div className="container" style={{ display: "flex", justifyContent: "space-between", gap: 20, flexWrap: "wrap" }}><Link href="/locations/faisal-hills" style={{ color: "var(--navy)", fontSize: 13 }}>← Faisal Hills</Link><Link href="/locations/multi-gardens" style={{ color: "var(--navy)", fontSize: 13 }}>Multi Gardens (including B-17) →</Link></div></section>
+      <section className="section" style={{ background: "#fff" }}><div className="container" style={{ display: "flex", justifyContent: "space-between", gap: 20, flexWrap: "wrap" }}><Link href="/properties" style={{ color: "var(--navy)", fontSize: 13 }}>← Back to properties</Link><Link href="/locations/faisal-hills" style={{ color: "var(--navy)", fontSize: 13 }}>← Faisal Hills</Link><Link href="/locations/multi-gardens" style={{ color: "var(--navy)", fontSize: 13 }}>Multi Gardens (including B-17) →</Link></div></section>
       <AreaPropertyListings areaGroup="faisal-margalla-city" />
     </main>
   );
