@@ -16,9 +16,15 @@ export default function MapsPage() {
   const mapUrl = 'https://www.openstreetmap.org/export/embed.html?bbox=' + view.bounds + '&layer=mapnik';
   const largerMapUrl = 'https://www.openstreetmap.org/?#map=12/' + (selected === 1 ? '33.74/72.89' : selected === 2 ? '33.675/72.935' : selected === 3 ? '33.70/72.995' : '33.65/72.99');
 
+  const areas = [
+    ['Faisal Hills', '/locations/faisal-hills', 'Explore the Faisal Hills area guide.'],
+    ['Multi Gardens (including B-17)', '/locations/multi-gardens', 'Explore Multi Gardens and B-17.'],
+    ['Faisal Margalla City', '/locations/faisal-margalla-city', 'Explore the Faisal Margalla City area guide.'],
+  ];
+
   return (
     <main style={{ background: '#f5f3ee', minHeight: '80vh', overflowX: 'clip' }}>
-      <section style={{ position: 'relative', minHeight: 360, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', textAlign: 'center', backgroundImage: "linear-gradient(90deg, rgba(13,27,40,.86) 0%, rgba(20,37,53,.58) 58%, rgba(20,37,53,.18) 100%), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWImxKEQI2bB8ZXWoE-P-apNd7zOFXyxtJg_tCav8fTA&s=10')", backgroundSize: 'cover', backgroundPosition: 'center 48%', padding: '74px 0 88px' }}>
+      <section style={{ position: 'relative', minHeight: 360, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', textAlign: 'center', backgroundImage: "linear-gradient(90deg, rgba(13,27,40,.86) 0%, rgba(20,37,53,.58) 58%, rgba(20,37,53,.18) 100%), url('https://images.unsplash.com/photo-1772536888848-c0e7f0f6cf39?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=2400')", backgroundSize: 'cover', backgroundPosition: 'center 48%', padding: '74px 0 88px' }}>
         <div className="container" style={{ width: '100%', position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
           <div className="eyebrow" style={{ color: '#d5e2eb', letterSpacing: '.18em', textAlign: 'center' }}>MONARCH MARKETING · MAP EXPERIENCE</div>
           <h1 className="serif" style={{ maxWidth: 800, fontSize: 'clamp(42px,6vw,72px)', lineHeight: 1.04, fontWeight: 500, margin: '18px auto' }}>Step into the map.</h1>
@@ -59,6 +65,18 @@ export default function MapsPage() {
           </div>
         </div>
 
+        <div className="container" style={{ paddingTop: 42, paddingBottom: 76 }}>
+          <div className="eyebrow" style={{ textAlign: 'center' }}>EXPLORE AREA GUIDES</div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 16, marginTop: 16 }}>
+            {areas.map(([name, href, description]) => (
+              <Link key={href} href={href} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 10, minWidth: 0, minHeight: 126, boxSizing: 'border-box', background: '#fff', border: '1px solid #e5e2dc', padding: '22px 24px', color: '#26394f', textDecoration: 'none', overflowWrap: 'anywhere' }}>
+                <strong style={{ display: 'block', fontSize: 15, lineHeight: 1.45 }}>{name}</strong>
+                <span style={{ fontSize: 12, color: '#65727e', lineHeight: 1.6 }}>{description}</span>
+                <span style={{ fontSize: 12, color: '#6885a0', fontWeight: 700, marginTop: 'auto' }}>View area guide ↗</span>
+              </Link>
+            ))}
+          </div>
+        </div>
       </section>
     </main>
   );
