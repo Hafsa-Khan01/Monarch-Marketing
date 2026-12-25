@@ -8,7 +8,7 @@ export const metadata = {
 export default function VillasPage() {
   return (
     <main className="location-page">
-      <section style={{ minHeight: 480, display: 'flex', alignItems: 'center', color: '#fff', background: 'linear-gradient(90deg,rgba(20,35,50,.84),rgba(20,35,50,.28)),url(/Monarch-Marketing/videos/home-signature-villa.webp) center/cover' }}>
+      <section style={{ minHeight: 480, display: 'flex', alignItems: 'center', color: '#fff', background: 'linear-gradient(90deg,rgba(20,35,50,.84),rgba(20,35,50,.28)),url(/Monarch-Marketing/videos/home-signature-villa-800.webp) center/cover' }}>
         <div className="container" style={{ paddingTop: 100, paddingBottom: 90 }}>
           <div className="eyebrow" style={{ color: '#d5e2eb' }}>MONARCH MARKETING / VILLAS</div>
           <h1 className="serif" style={{ fontSize: 'clamp(42px,6vw,66px)', fontWeight: 500, margin: '16px 0', lineHeight: 1.1 }}>Villas</h1>
@@ -27,7 +27,7 @@ export default function VillasPage() {
               <Link href="/blog/monarch-villas-easy-installment-plan/" className="btn btn-outline">Read the installment-plan article <span>↗</span></Link>
             </div>
           </div>
-          <div role="img" aria-label="Contemporary villa exterior" style={{ minHeight: 330, background: 'linear-gradient(135deg,#dfe6eb,#aebdca),url(/Monarch-Marketing/videos/home-signature-villa.webp) center/cover' }} />
+          <div role="img" aria-label="Contemporary villa exterior" style={{ minHeight: 330, background: 'linear-gradient(135deg,#dfe6eb,#aebdca),url(/Monarch-Marketing/videos/home-signature-villa-800.webp) center/cover' }} />
         </div>
       </section>
     </main>
