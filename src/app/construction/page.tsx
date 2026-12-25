@@ -34,9 +34,9 @@ export default function Construction() {
           <div className="eyebrow">THE PLANNING JOURNEY</div>
           <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 'clamp(32px,4vw,46px)', fontWeight: 500, maxWidth: 700, lineHeight: 1.2 }}>A clear brief comes before the build.</h2>
           <p className="muted" style={{ maxWidth: 660, lineHeight: 1.85, fontSize: 14 }}>Every project is different. These stages outline the conversations and decisions that may form part of a construction project; the actual scope and responsibilities must be agreed for each project.</p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))', gap: 1, background: '#ded9cf', marginTop: 36, border: '1px solid #ded9cf' }}>
+          <div className="construction-stage-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))', gap: 18, background: 'transparent', marginTop: 36, border: 0 }}>
             {stages.map(([number, title, description]) => (
-              <article key={number} style={{ background: '#fff', padding: '28px 26px', minHeight: 190 }}>
+              <article key={number} style={{ background: '#fff', padding: '28px 26px', minHeight: 190, border: 0, borderRadius: 18, boxShadow: '0 10px 30px rgba(38,57,79,.07)' }}>
                 <div style={{ color: '#a58b5d', fontSize: 11, letterSpacing: '.16em', fontWeight: 700 }}>{number} / PROJECT STAGE</div>
                 <h3 className="serif" style={{ color: 'var(--navy)', fontSize: 24, fontWeight: 500, margin: '15px 0 9px' }}>{title}</h3>
                 <p className="muted" style={{ fontSize: 13, lineHeight: 1.8, margin: 0 }}>{description}</p>
