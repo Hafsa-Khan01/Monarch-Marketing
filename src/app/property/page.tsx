@@ -1,0 +1,110 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { getSupabase } from "@/lib/supabase";
+
+type PropertyRecord = {
+  id: string;
+  title: string;
+  slug: string | null;
+  description: string;
+  property_type: string;
+  listing_type: "sale" | "rent";
+  price: number | null;
+  currency: string;
+  bedrooms: number | null;
+  bathrooms: number | null;
+  area_value: number | null;
+  area_unit: string | null;
+  location: string;
+  address: string | null;
+  cover_image: string | null;
+  gallery: string[] | null;
+  featured: boolean;
+  created_at: string;
+};
+
+const fallbackImage = "/Monarch-Marketing/videos/properties-modern-villa.webp";
+const money = (price: number | null, currency: string, listingType: string) => {
+  if (price === null) return listingType === "rent" ? "Rent on request" : "Price on request";
+  return new Intl.NumberFormat("en-PK", { style: "currency", currency: currency || "PKR", maximumFractionDigits: 0 }).format(price) + (listingType === "rent" ? " / month" : "");
+};
+
+export default function PropertyDetailPage() {
+  const [property, setProperty] = useState<PropertyRecord | null>(null);
+  const [selectedImage, setSelectedImage] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [notFound, setNotFound] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    const id = new URLSearchParams(window.location.search).get("id");
+    const supabase = getSupabase();
+    if (!id || !supabase) {
+      setNotFound(true);
+      setLoading(false);
+      return () => { active = false; };
+    }
+    void supabase.from("properties").select("id,title,slug,description,property_type,listing_type,price,currency,bedrooms,bathrooms,area_value,area_unit,location,address,cover_image,gallery,featured,created_at").eq("id", id).eq("status", "published").maybeSingle().then(({ data, error }) => {
+      if (!active) return;
+      if (error || !data) {
+        setNotFound(true);
+      } else {
+        const record = data as PropertyRecord;
+        setProperty(record);
+        setSelectedImage(record.cover_image || record.gallery?.[0] || fallbackImage);
+      }
+      setLoading(false);
+    });
+    return () => { active = false; };
+  }, []);
+
+  if (loading) return <main style={{ minHeight: "65vh", display: "grid", placeItems: "center", background: "#f7f7f5", color: "var(--navy)" }}>Loading property details…</main>;
+  if (notFound || !property) return <main style={{ minHeight: "65vh", display: "grid", placeItems: "center", padding: 30, background: "#f7f7f5", textAlign: "center" }}><div><p className="eyebrow">PROPERTY NOT AVAILABLE</p><h1 className="serif" style={{ color: "var(--navy)", fontSize: 38 }}>This listing could not be found.</h1><p className="muted">It may have been unpublished or the link may be incomplete.</p><Link href="/properties/" className="btn btn-primary" style={{ display: "inline-flex", marginTop: 14 }}>Browse properties ↗</Link></div></main>;
+
+  const photos = Array.from(new Set([property.cover_image, ...(property.gallery || [])].filter((photo): photo is string => Boolean(photo))));
+  const type = (property.property_type || "Property").replace(/^./, (letter) => letter.toUpperCase());
+  const contactHref = "/contact/?propertyId=" + encodeURIComponent(property.id);
+
+  return (
+    <main style={{ background: "#f7f7f5", minHeight: "80vh", color: "var(--navy)" }}>
+      <div className="container" style={{ paddingTop: 24, paddingBottom: 76 }}>
+        <nav aria-label="Breadcrumb" style={{ fontSize: 12, color: "#75818b", marginBottom: 20 }}><Link href="/">Home</Link> <span aria-hidden="true"> / </span><Link href={property.listing_type === "rent" ? "/rentals/" : "/properties/"}>{property.listing_type === "rent" ? "Rentals" : "Properties"}</Link> <span aria-hidden="true"> / </span><span>{property.title}</span></nav>
+        <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1.55fr) minmax(280px,.8fr)", gap: 26, alignItems: "start" }}>
+          <section>
+            <div style={{ position: "relative", background: "#e8e7e2", overflow: "hidden", borderRadius: 4, aspectRatio: "16 / 10" }}>
+              <img src={selectedImage || fallbackImage} alt={property.title} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} onError={(event) => { event.currentTarget.src = fallbackImage; }} />
+              <span style={{ position: "absolute", top: 16, left: 16, background: "#fff", padding: "9px 12px", fontSize: 10, fontWeight: 800, letterSpacing: ".1em" }}>{property.listing_type === "rent" ? "FOR RENT" : "FOR SALE"}</span>
+              {property.featured && <span style={{ position: "absolute", top: 16, right: 16, background: "#d9c49c", color: "#182b3d", padding: "9px 12px", fontSize: 10, fontWeight: 800, letterSpacing: ".08em" }}>FEATURED</span>}
+            </div>
+            {photos.length > 1 && <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(90px,1fr))", gap: 9, marginTop: 10 }}>{photos.map((photo, index) => <button type="button" key={photo} onClick={() => setSelectedImage(photo)} aria-label={"View property photo " + (index + 1)} style={{ padding: 0, border: selectedImage === photo ? "2px solid var(--navy)" : "1px solid #deded8", background: "#fff", aspectRatio: "1", overflow: "hidden", cursor: "pointer" }}><img src={photo} alt={property.title + " photo " + (index + 1)} style={{ width: "100%", height: "100%", objectFit: "cover" }} /></button>)}</div>}
+            <section style={{ background: "#fff", padding: "26px 28px", marginTop: 22, border: "1px solid #e8e7e2" }}>
+              <p className="eyebrow">PROPERTY OVERVIEW</p><h2 className="serif" style={{ fontSize: 30, fontWeight: 500, margin: "8px 0 14px" }}>About this property</h2>
+              <p style={{ color: "#596775", fontSize: 14, lineHeight: 1.9, whiteSpace: "pre-line", margin: 0 }}>{property.description?.trim() || "A detailed description has not yet been provided for this listing. Contact Monarch Marketing for further information and to arrange a property discussion."}</p>
+            </section>
+            <section style={{ background: "#fff", padding: "26px 28px", marginTop: 18, border: "1px solid #e8e7e2" }}>
+              <p className="eyebrow">LOCATION</p><h2 className="serif" style={{ fontSize: 27, fontWeight: 500, margin: "8px 0 10px" }}>{property.location}</h2>
+              {property.address && <p style={{ color: "#65727e", fontSize: 13, lineHeight: 1.7 }}>{property.address}</p>}
+              <a href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent([property.address, property.location].filter(Boolean).join(", "))} target="_blank" rel="noopener noreferrer" className="btn btn-outline" style={{ display: "inline-flex", marginTop: 8 }}>View location on map ↗</a>
+            </section>
+          </section>
+          <aside style={{ background: "#fff", border: "1px solid #e5e5e1", padding: 25, position: "sticky", top: 24 }}>
+            <p className="eyebrow">{property.listing_type === "rent" ? "RENTAL LISTING" : "PROPERTY FOR SALE"}</p>
+            <h1 className="serif" style={{ fontSize: "clamp(28px,3vw,38px)", lineHeight: 1.15, fontWeight: 500, margin: "10px 0" }}>{property.title}</h1>
+            <p style={{ color: "#71808c", fontSize: 13, margin: "0 0 18px" }}>{property.location} · {type}</p>
+            <div style={{ fontSize: 25, fontWeight: 750, color: "var(--navy)", paddingBottom: 20, borderBottom: "1px solid #ecece8" }}>{money(property.price, property.currency, property.listing_type)}</div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: 12, padding: "20px 0", borderBottom: "1px solid #ecece8" }}>
+              {[["Bedrooms", property.bedrooms === null ? "On request" : String(property.bedrooms)], ["Bathrooms", property.bathrooms === null ? "On request" : String(property.bathrooms)], ["Area", property.area_value === null ? "On request" : String(property.area_value) + " " + (property.area_unit || "")], ["Property type", type]].map(([label, value]) => <div key={label} style={{ background: "#f7f7f5", padding: 12 }}><div style={{ fontSize: 10, color: "#78838b", textTransform: "uppercase", letterSpacing: ".07em" }}>{label}</div><strong style={{ display: "block", marginTop: 6, fontSize: 14 }}>{value}</strong></div>)}
+            </div>
+            <p style={{ color: "#65727e", fontSize: 12, lineHeight: 1.7 }}>Ask our team for verified availability, further property details and a viewing appointment.</p>
+            <Link href={contactHref} className="btn btn-primary" style={{ display: "flex", justifyContent: "center", marginTop: 16 }}>Enquire about this property ↗</Link>
+            <a href={"https://wa.me/923336656665?text=" + encodeURIComponent("Assalam-o-Alaikum, I would like to enquire about " + property.title + " (" + property.location + "). Please share further details.")} target="_blank" rel="noopener noreferrer" className="btn btn-outline" style={{ display: "flex", justifyContent: "center", marginTop: 10 }}>Ask on WhatsApp ↗</a>
+            <p style={{ fontSize: 10, color: "#87919a", lineHeight: 1.7, marginTop: 16 }}>Property information is supplied by Monarch Marketing. Availability and details should be confirmed directly before making a decision.</p>
+          </aside>
+        </div>
+      </div>
+      <style jsx>{`@media(max-width:760px){.container{width:calc(100% - 30px)}main>div>div{grid-template-columns:1fr!important}aside{position:static!important}section{min-width:0}}`}</style>
+    </main>
+  );
+}
