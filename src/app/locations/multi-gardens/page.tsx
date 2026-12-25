@@ -26,7 +26,7 @@ export default function LocationPage() {
             <p className="muted" style={{ lineHeight: 1.9, fontSize: 14 }}>When exploring Multi Gardens, including B-17, compare the exact sector or block, plot setting and access rather than relying on a broad location label. Think about the way you plan to use the property, visit the surrounding streets and request current documents and development information for the specific option you are considering.</p>
             <Link href="/contact" className="btn btn-primary">Request location details <span>↗</span></Link>
           </div>
-          <div role="img" aria-label="Multi Gardens residential community" style={{ minHeight: 340, backgroundImage: 'url(/Monarch-Marketing/videos/multi-gardens-aerial-community.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }} />
+          <div role="img" aria-label="Multi Gardens residential community" style={{ minHeight: 340, backgroundImage: 'url(/Monarch-Marketing/videos/multi-gardens-entrance-sign.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }} />
         </div>
       </section>
 
