@@ -1551,3 +1551,22 @@ main.monarch-home > .home-hero > .home-hero-video {
     padding-top: 72px;
   }
 }
+
+
+/* Phase 1 — keep card edges clean: rounded corners without grey outlines.
+   Existing card fills and section backgrounds remain unchanged. */
+:is(
+  .card,
+  .home-service-card,
+  .home-location-card,
+  .home-journal-card,
+  .monarch-blog-card,
+  .journal-card,
+  .article-related-card,
+  .listing-map-layout article,
+  .property-inventory-card,
+  .interiors-page article,
+  .construction-page article
+) {
+  border-color: transparent;
+}
