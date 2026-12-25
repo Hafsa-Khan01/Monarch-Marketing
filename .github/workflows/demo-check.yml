@@ -26,8 +26,6 @@ jobs:
           node-version: 20
       - name: Install dependencies
         run: npm install
-      - name: Generate responsive WebP images
-        run: npm run optimize:images
       - name: Type-check
         run: npx tsc --noEmit
       - name: Setup Deno
