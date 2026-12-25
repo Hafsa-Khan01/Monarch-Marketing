@@ -1636,10 +1636,12 @@ main.monarch-home > .home-hero > .home-hero-video {
   content: '';
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   background: linear-gradient(90deg, rgba(15, 29, 43, .86) 0%, rgba(15, 29, 43, .58) 56%, rgba(15, 29, 43, .22) 100%);
 }
 .multi-gardens-hero .container {
+  position: relative;
+  z-index: 1;
   width: min(calc(100% - 40px), 1120px);
   padding-top: 112px;
   padding-bottom: 72px;
