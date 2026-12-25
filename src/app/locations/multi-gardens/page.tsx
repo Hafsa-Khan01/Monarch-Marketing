@@ -11,7 +11,7 @@ export default function LocationPage() {
     <main className="location-page">
       <section style={{ minHeight: 430, display: 'flex', alignItems: 'center', color: '#fff', background: 'linear-gradient(90deg,rgba(20,35,50,.88),rgba(20,35,50,.28)),url(/Monarch-Marketing/videos/multi-gardens-aerial-community.webp) center/cover' }}>
         <div className="container" style={{ paddingTop: 86, paddingBottom: 86 }}>
-          <div className="eyebrow" style={{ color: '#c5d9e8' }}>MONARCH MARKETING / LOCATION 03</div>
+          <div className="eyebrow" style={{ color: '#c5d9e8' }}>MONARCH MARKETING / LOCATION 02</div>
           <h1 className="serif" style={{ fontSize: 'clamp(42px,6vw,66px)', fontWeight: 500, margin: '16px 0', lineHeight: 1.1 }}>Multi Gardens</h1>
           <p style={{ maxWidth: 610, color: '#edf0f2', lineHeight: 1.85, fontSize: 15 }}>Tell us what you are looking for in Multi Gardens, including B-17, and request details about specific opportunities.</p>
           <Link className="btn home-light-btn" href="/contact" style={{ marginTop: 18 }}>Ask about this location <span>↗</span></Link>
@@ -26,7 +26,7 @@ export default function LocationPage() {
             <p className="muted" style={{ lineHeight: 1.9, fontSize: 14 }}>When exploring Multi Gardens, including B-17, compare the exact sector or block, plot setting and access rather than relying on a broad location label. Think about the way you plan to use the property, visit the surrounding streets and request current documents and development information for the specific option you are considering.</p>
             <Link href="/contact" className="btn btn-primary">Request location details <span>↗</span></Link>
           </div>
-          <div style={{ minHeight: 340, background: 'linear-gradient(135deg,#dfe6eb,#aebdca)' }} />
+          <div role="img" aria-label="Multi Gardens residential community" style={{ minHeight: 340, backgroundImage: 'url(/Monarch-Marketing/videos/multi-gardens-aerial-community.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }} />
         </div>
       </section>
 
@@ -51,9 +51,8 @@ export default function LocationPage() {
           <p className="muted" style={{ fontSize: 11, lineHeight: 1.7, marginTop: 20 }}>Images are illustrative and do not represent specific plots or listings. Prices, inventory, approvals, amenities, development status and documentation must be verified with the relevant parties.</p>
           <div style={{ display: 'flex', justifyContent: 'space-between', gap: 20, flexWrap: 'wrap', marginTop: 30 }}>
             <Link href="/properties" style={{ color: 'var(--navy)', fontSize: 13, fontWeight: 700 }}>← Back to properties</Link>
-            <Link href="/locations/faisal-hills" style={{ color: 'var(--navy)', fontSize: 13 }}>Faisal Hills</Link>
-            <Link href="/locations/b-17" style={{ color: 'var(--navy)', fontSize: 13 }}>B-17 Islamabad</Link>
-            <Link href="/locations/multi-gardens" style={{ color: 'var(--navy)', fontSize: 13 }}>Multi Gardens</Link>
+            <Link href="/locations/faisal-hills" style={{ color: 'var(--navy)', fontSize: 13 }}>← Faisal Hills</Link>
+            <Link href="/locations/faisal-margalla-city" style={{ color: 'var(--navy)', fontSize: 13 }}>Faisal Margalla City →</Link>
           </div>
         </div>
       </section>
