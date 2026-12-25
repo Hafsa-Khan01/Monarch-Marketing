@@ -1581,32 +1581,32 @@ main.monarch-home > .home-hero > .home-hero-video {
 .site-header:has(+ main:is(.monarch-home,.properties-page,.rentals-page,.location-page,.construction-page,.imagine-page,.about-page,.contact-page,.interiors-page,.monarch-journal,.monarch-article-page,.reviews-page,.maps-page)){
   position:absolute!important;top:0!important;left:0!important;right:0!important;width:100%!important;
 }
-.site-header:has(+ main:is(.monarch-home,.properties-page,.rentals-page,.location-page,.construction-page,.imagine-page,.about-page,.contact-page,.interiors-page,.monarch-journal,.reviews-page,.maps-page))
+.site-header:has(+ main:is(.monarch-home,.properties-page,.rentals-page,.location-page,.construction-page,.imagine-page,.about-page,.contact-page,.interiors-page,.monarch-journal,.locations-index-page,.reviews-page,.maps-page))
   :is(.brand-name,.desktop-nav a,.header-actions a,.mobile-menu-toggle){color:#fff!important}
-.site-header:has(+ main:is(.monarch-home,.properties-page,.rentals-page,.location-page,.construction-page,.imagine-page,.about-page,.contact-page,.interiors-page,.monarch-journal,.reviews-page,.maps-page))
+.site-header:has(+ main:is(.monarch-home,.properties-page,.rentals-page,.location-page,.construction-page,.imagine-page,.about-page,.contact-page,.interiors-page,.monarch-journal,.locations-index-page,.reviews-page,.maps-page))
   .brand-mark{color:#fff!important;border-color:rgba(255,255,255,.72)!important}
-.site-header:has(+ main:is(.monarch-home,.properties-page,.rentals-page,.location-page,.construction-page,.imagine-page,.about-page,.contact-page,.interiors-page,.monarch-journal,.reviews-page,.maps-page))
+.site-header:has(+ main:is(.monarch-home,.properties-page,.rentals-page,.location-page,.construction-page,.imagine-page,.about-page,.contact-page,.interiors-page,.monarch-journal,.locations-index-page,.reviews-page,.maps-page))
   .brand-sub{color:#e4c995!important}
-.site-header:has(+ main:is(.monarch-home,.properties-page,.rentals-page,.location-page,.construction-page,.imagine-page,.about-page,.contact-page,.interiors-page,.monarch-journal,.reviews-page,.maps-page))
+.site-header:has(+ main:is(.monarch-home,.properties-page,.rentals-page,.location-page,.construction-page,.imagine-page,.about-page,.contact-page,.interiors-page,.monarch-journal,.locations-index-page,.reviews-page,.maps-page))
   :is(.header-actions a,.mobile-menu-toggle){background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.72)!important}
-.site-header:has(+ main:is(.monarch-home,.properties-page,.rentals-page,.location-page,.construction-page,.imagine-page,.about-page,.contact-page,.interiors-page,.monarch-journal,.reviews-page,.maps-page)) .mobile-nav{background:rgba(255,255,255,.97)!important}
-.site-header:has(+ main:is(.monarch-home,.properties-page,.rentals-page,.location-page,.construction-page,.imagine-page,.about-page,.contact-page,.interiors-page,.monarch-journal,.reviews-page,.maps-page)) .mobile-nav a{color:var(--navy)!important}
+.site-header:has(+ main:is(.monarch-home,.properties-page,.rentals-page,.location-page,.construction-page,.imagine-page,.about-page,.contact-page,.interiors-page,.monarch-journal,.locations-index-page,.reviews-page,.maps-page)) .mobile-nav{background:rgba(255,255,255,.97)!important}
+.site-header:has(+ main:is(.monarch-home,.properties-page,.rentals-page,.location-page,.construction-page,.imagine-page,.about-page,.contact-page,.interiors-page,.monarch-journal,.locations-index-page,.reviews-page,.maps-page)) .mobile-nav a{color:var(--navy)!important}
 
 /* Utility and editorial pages without a photographic hero keep the header in flow. */
-.site-header:not(:has(+ main:is(.monarch-home,.properties-page,.rentals-page,.location-page,.construction-page,.imagine-page,.about-page,.contact-page,.interiors-page,.monarch-journal,.reviews-page,.maps-page))){
+.site-header:not(:has(+ main:is(.monarch-home,.properties-page,.rentals-page,.location-page,.construction-page,.imagine-page,.about-page,.contact-page,.interiors-page,.monarch-journal,.locations-index-page,.reviews-page,.maps-page))){
   background:#fff!important;border-bottom:1px solid #ecebe7!important;
   backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
 }
-.site-header:not(:has(+ main:is(.monarch-home,.properties-page,.rentals-page,.location-page,.construction-page,.imagine-page,.about-page,.contact-page,.interiors-page,.monarch-journal,.reviews-page,.maps-page)))
+.site-header:not(:has(+ main:is(.monarch-home,.properties-page,.rentals-page,.location-page,.construction-page,.imagine-page,.about-page,.contact-page,.interiors-page,.monarch-journal,.locations-index-page,.reviews-page,.maps-page)))
   :is(.brand-name,.desktop-nav a,.header-actions a,.mobile-menu-toggle){color:var(--navy)!important}
-.site-header:not(:has(+ main:is(.monarch-home,.properties-page,.rentals-page,.location-page,.construction-page,.imagine-page,.about-page,.contact-page,.interiors-page,.monarch-journal,.reviews-page,.maps-page)))
+.site-header:not(:has(+ main:is(.monarch-home,.properties-page,.rentals-page,.location-page,.construction-page,.imagine-page,.about-page,.contact-page,.interiors-page,.monarch-journal,.locations-index-page,.reviews-page,.maps-page)))
   .brand-sub{color:var(--gold)!important}
-.site-header:not(:has(+ main:is(.monarch-home,.properties-page,.rentals-page,.location-page,.construction-page,.imagine-page,.about-page,.contact-page,.interiors-page,.monarch-journal,.reviews-page,.maps-page)))
+.site-header:not(:has(+ main:is(.monarch-home,.properties-page,.rentals-page,.location-page,.construction-page,.imagine-page,.about-page,.contact-page,.interiors-page,.monarch-journal,.locations-index-page,.reviews-page,.maps-page)))
   .brand-mark{color:var(--navy)!important;border-color:var(--gold)!important}
-.site-header:not(:has(+ main:is(.monarch-home,.properties-page,.rentals-page,.location-page,.construction-page,.imagine-page,.about-page,.contact-page,.interiors-page,.monarch-journal,.reviews-page,.maps-page)))
+.site-header:not(:has(+ main:is(.monarch-home,.properties-page,.rentals-page,.location-page,.construction-page,.imagine-page,.about-page,.contact-page,.interiors-page,.monarch-journal,.locations-index-page,.reviews-page,.maps-page)))
   :is(.header-actions a,.mobile-menu-toggle){background:#fff!important;border-color:rgba(38,57,79,.35)!important}
-.site-header:not(:has(+ main:is(.monarch-home,.properties-page,.rentals-page,.location-page,.construction-page,.imagine-page,.about-page,.contact-page,.interiors-page,.monarch-journal,.reviews-page,.maps-page))) .mobile-nav{background:#fff!important}
-.site-header:not(:has(+ main:is(.monarch-home,.properties-page,.rentals-page,.location-page,.construction-page,.imagine-page,.about-page,.contact-page,.interiors-page,.monarch-journal,.reviews-page,.maps-page))) .mobile-nav a{color:var(--navy)!important}
+.site-header:not(:has(+ main:is(.monarch-home,.properties-page,.rentals-page,.location-page,.construction-page,.imagine-page,.about-page,.contact-page,.interiors-page,.monarch-journal,.locations-index-page,.reviews-page,.maps-page))) .mobile-nav{background:#fff!important}
+.site-header:not(:has(+ main:is(.monarch-home,.properties-page,.rentals-page,.location-page,.construction-page,.imagine-page,.about-page,.contact-page,.interiors-page,.monarch-journal,.locations-index-page,.reviews-page,.maps-page))) .mobile-nav a{color:var(--navy)!important}
 
 .maps-page>section:first-child{padding-top:150px!important}
 @media(max-width:640px){.maps-page>section:first-child{padding-top:130px!important}}
