@@ -98,7 +98,7 @@ img{max-width:100%}
 .home-hero-search{max-width:760px;margin-top:38px;padding:10px;border-radius:5px;background:rgba(255,255,255,.96);box-shadow:0 18px 55px rgba(0,0,0,.22)}
 .hero-video-caption{position:absolute;right:30px;bottom:25px;color:rgba(255,255,255,.78);font-size:9px;letter-spacing:.2em}
 @media(max-width:640px){.home-hero{min-height:790px}.home-hero-content{padding-top:130px;padding-bottom:90px}.home-hero h1{font-size:clamp(42px,12vw,62px)}.home-hero-search{margin-top:28px}.hero-video-caption{left:20px;right:20px;font-size:8px}}
-@media(prefers-reduced-motion:reduce){.home-hero-image{display:none}.home-hero{background:#26394f}}
+@media(prefers-reduced-motion:reduce){.home-hero{background:#26394f}}
 
 
 /* Editorial luxury homepage: cinematic hero, generous typography and image-led discovery */
@@ -200,26 +200,9 @@ img{max-width:100%}
 .imagine-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 @media(max-width:760px){.imagine-inspiration-section{padding:65px 0}.imagine-inspiration-grid{grid-template-columns:1fr;gap:25px}}
 
-/* Hero background video: true cover sizing on wide and portrait screens */
+/* Responsive static hero image sizing */
 .home-hero{position:relative;isolation:isolate;overflow:hidden;background:#182736}
-.home-hero-image{
-  position:absolute;
-  top:50%;
-  left:50%;
-  width:100vw;
-  height:56.25vw;
-  min-width:177.78vh;
-  min-height:100%;
-  max-width:none;
-  border:0;
-  z-index:-2;
-  pointer-events:none;
-  transform:translate(-50%,-50%);
-}
-@media(max-width:640px){
-  .home-hero-image{min-width:177.78vh;min-height:100%;height:56.25vw}
-}
-
+.home-hero-image{position:absolute;inset:0;width:100%;height:100%;min-width:0;min-height:0;max-width:none;object-fit:cover;object-position:center;transform:scale(1.08);border:0;z-index:-2;pointer-events:none}
 
 /* Centered Zillow-inspired property hero and streamlined navigation */
 .site-header:has(+ main .home-hero){
