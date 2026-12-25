@@ -1275,3 +1275,14 @@ main img{
 .monarch-brand-logo{display:block;width:174px;max-height:58px;object-fit:contain;object-position:left center}
 .monarch-footer-logo{display:block;width:min(210px,100%);max-height:76px;object-fit:contain;object-position:left center;margin-bottom:18px}
 @media(max-width:560px){.monarch-brand-logo{width:145px;max-height:50px}}
+
+
+/* Keep all written header navigation and account text white on every page */
+.monarch-header .desktop-nav a,
+.monarch-header .mobile-nav a,
+.monarch-header .header-account,
+.monarch-header .mobile-menu-toggle,
+.monarch-header .header-actions a{color:#fff!important}
+.monarch-header .desktop-nav a:hover,
+.monarch-header .mobile-nav a:hover,
+.monarch-header .header-account:hover{color:#fff!important;opacity:.78}
