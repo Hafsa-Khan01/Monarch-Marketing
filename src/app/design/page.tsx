@@ -8,16 +8,16 @@ export const metadata = {
 };
 
 const rooms = [
-  { number: '01', name: 'Living rooms', detail: 'Comfortable layouts, considered lighting, layered textures and welcoming spaces.', image: '/Monarch-Marketing/videos/interiors-luxury-living-room-800.webp' },
-  { number: '02', name: 'Bedrooms', detail: 'Calm colour palettes, practical storage, soft finishes and restful lighting.', image: '/Monarch-Marketing/videos/rentals-luxury-apartment-interior-800.webp' },
-  { number: '03', name: 'Kitchens', detail: 'Thoughtful work zones, cabinetry ideas, durable surfaces and useful details.', image: '/Monarch-Marketing/videos/design-architecture-studio-800.webp' },
-  { number: '04', name: 'Bathrooms', detail: 'Clean finishes, practical fittings, storage and a balanced lighting scheme.', image: '/Monarch-Marketing/videos/interiors-luxury-living-room-800.webp' },
+  { number: '01', name: 'Living rooms', detail: 'Comfortable layouts, considered lighting, layered textures and welcoming spaces.', image: '/Monarch-Marketing/videos/interiors-luxury-living-room.webp' },
+  { number: '02', name: 'Bedrooms', detail: 'Calm colour palettes, practical storage, soft finishes and restful lighting.', image: '/Monarch-Marketing/videos/rentals-luxury-apartment-interior.webp' },
+  { number: '03', name: 'Kitchens', detail: 'Thoughtful work zones, cabinetry ideas, durable surfaces and useful details.', image: '/Monarch-Marketing/videos/design-architecture-studio.webp' },
+  { number: '04', name: 'Bathrooms', detail: 'Clean finishes, practical fittings, storage and a balanced lighting scheme.', image: '/Monarch-Marketing/videos/interiors-luxury-living-room.webp' },
 ];
 
 const styles = [
-  { name: 'Modern', note: 'Clean lines, balanced contrast and uncluttered forms.', image: '/Monarch-Marketing/videos/design-architecture-studio-800.webp' },
-  { name: 'Warm minimal', note: 'Soft neutrals, natural textures and purposeful simplicity.', image: '/Monarch-Marketing/videos/interiors-luxury-living-room-800.webp' },
-  { name: 'Contemporary', note: 'Current materials, sculptural details and layered lighting.', image: '/Monarch-Marketing/videos/properties-modern-villa-800.webp' },
+  { name: 'Modern', note: 'Clean lines, balanced contrast and uncluttered forms.', image: '/Monarch-Marketing/videos/design-architecture-studio.webp' },
+  { name: 'Warm minimal', note: 'Soft neutrals, natural textures and purposeful simplicity.', image: '/Monarch-Marketing/videos/interiors-luxury-living-room.webp' },
+  { name: 'Contemporary', note: 'Current materials, sculptural details and layered lighting.', image: '/Monarch-Marketing/videos/properties-modern-villa.webp' },
 ];
 
 const packages = [
@@ -54,7 +54,7 @@ export default function DesignPage() {
             <p className="muted" style={{ fontSize: 13, lineHeight: 1.9 }}>Whether you are updating an existing home or finishing a newly built one, the conversation starts with what matters to you.</p>
             <Link href="/contact" className="btn btn-outline" style={{ marginTop: 12 }}>Meet the Monarch team ↗</Link>
           </div>
-          <div style={{ minHeight: 430, backgroundImage: 'url(/Monarch-Marketing/videos/interiors-luxury-living-room-800.webp)', backgroundSize: 'cover', backgroundPosition: 'center', boxShadow: '18px 18px 0 #eae7df' }} role="img" aria-label="Warm contemporary home interior" />
+          <div style={{ minHeight: 430, backgroundImage: 'url(/Monarch-Marketing/videos/interiors-luxury-living-room.webp)', backgroundSize: 'cover', backgroundPosition: 'center', boxShadow: '18px 18px 0 #eae7df' }} role="img" aria-label="Warm contemporary home interior" />
         </div>
       </section>
 

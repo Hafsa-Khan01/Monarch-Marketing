@@ -9,7 +9,7 @@ export const metadata = {
 export default function Contact() {
   return (
     <main className="contact-page" style={{ background: '#f5f3ee' }}>
-      <section style={{ minHeight: 'min(760px, 76vh)', position: 'relative', display: 'flex', alignItems: 'center', color: '#fff', backgroundImage: 'linear-gradient(90deg,rgba(15,29,43,.88),rgba(15,29,43,.58) 55%,rgba(15,29,43,.16)),url(/Monarch-Marketing/videos/contact-welcoming-villa-800.webp)', backgroundPosition: 'center', backgroundSize: 'cover' }}>
+      <section style={{ minHeight: 'min(760px, 76vh)', position: 'relative', display: 'flex', alignItems: 'center', color: '#fff', backgroundImage: 'linear-gradient(90deg,rgba(15,29,43,.88),rgba(15,29,43,.58) 55%,rgba(15,29,43,.16)),url(/Monarch-Marketing/videos/contact-welcoming-villa.webp)', backgroundPosition: 'center', backgroundSize: 'cover' }}>
         <div className="container" style={{ width: '100%', paddingTop: 130, paddingBottom: 100, position: 'relative', zIndex: 1, textAlign: 'center' }}>
           <div style={{ maxWidth: 690, margin: '0 auto' }}>
             <div className="eyebrow" style={{ color: '#d5e2eb' }}>CONTACT MONARCH · YOUR NEXT CHAPTER</div>
