@@ -1856,3 +1856,106 @@ main.monarch-home > .home-hero > .home-hero-video {
     object-position: 56% center;
   }
 }
+
+
+/* Site-wide overlap correction: keep the shared navigation in normal document
+   flow on every public route so page headings and content never sit underneath it.
+   Preserve the existing transparent overlay treatment on the homepage hero only. */
+.site-header.monarch-header {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  z-index: 50 !important;
+  background: #fff !important;
+  border: 0 !important;
+  border-bottom: 1px solid #ecebe7 !important;
+  box-shadow: 0 2px 12px rgba(24, 39, 55, .045) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.site-header.monarch-header .brand-name,
+.site-header.monarch-header .brand-sub,
+.site-header.monarch-header .desktop-nav,
+.site-header.monarch-header .desktop-nav a,
+.site-header.monarch-header .header-actions,
+.site-header.monarch-header .account-trigger,
+.site-header.monarch-header .header-account,
+.site-header.monarch-header .mobile-menu-toggle {
+  color: var(--navy) !important;
+}
+.site-header.monarch-header .brand-mark,
+.site-header.monarch-header .account-trigger,
+.site-header.monarch-header .header-account,
+.site-header.monarch-header .mobile-menu-toggle {
+  background: #fff !important;
+  border-color: #d9dce0 !important;
+}
+.site-header.monarch-header .mobile-nav {
+  background: #fff !important;
+  box-shadow: 0 14px 24px rgba(20, 35, 50, .12);
+}
+.site-header.monarch-header .mobile-nav a {
+  color: var(--navy) !important;
+}
+
+/* The homepage keeps its original over-hero navigation composition. */
+.site-header.monarch-header:has(+ main.monarch-home) {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  background: rgba(18, 30, 42, .18) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, .24) !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(5px) !important;
+  -webkit-backdrop-filter: blur(5px) !important;
+}
+.site-header.monarch-header:has(+ main.monarch-home) .brand-name,
+.site-header.monarch-header:has(+ main.monarch-home) .brand-sub,
+.site-header.monarch-header:has(+ main.monarch-home) .desktop-nav a,
+.site-header.monarch-header:has(+ main.monarch-home) .header-account,
+.site-header.monarch-header:has(+ main.monarch-home) .mobile-menu-toggle {
+  color: #fff !important;
+}
+.site-header.monarch-header:has(+ main.monarch-home) .mobile-menu-toggle {
+  background: transparent !important;
+  border-color: rgba(255,255,255,.7) !important;
+}
+
+
+/* Consistent white navigation typography across every page. */
+.site-header.monarch-header {
+  color: #fff !important;
+  background: #26394f !important;
+  border-bottom: 1px solid rgba(255,255,255,.16) !important;
+}
+.site-header.monarch-header .brand-name,
+.site-header.monarch-header .brand-sub,
+.site-header.monarch-header .desktop-nav,
+.site-header.monarch-header .desktop-nav a,
+.site-header.monarch-header .header-actions,
+.site-header.monarch-header .header-account,
+.site-header.monarch-header .account-trigger,
+.site-header.monarch-header .mobile-menu-toggle {
+  color: #fff !important;
+}
+.site-header.monarch-header .header-account,
+.site-header.monarch-header .account-trigger,
+.site-header.monarch-header .mobile-menu-toggle {
+  background: transparent !important;
+  border-color: rgba(255,255,255,.62) !important;
+}
+.site-header.monarch-header .mobile-nav {
+  background: #26394f !important;
+  border-top: 1px solid rgba(255,255,255,.16);
+}
+.site-header.monarch-header .mobile-nav a {
+  color: #fff !important;
+  border-color: rgba(255,255,255,.16) !important;
+}
+/* Keep the homepage's existing transparent-over-hero header treatment. */
+.site-header.monarch-header:has(+ main.monarch-home) {
+  background: rgba(18,30,42,.18) !important;
+  border-bottom: 1px solid rgba(255,255,255,.24) !important;
+}
