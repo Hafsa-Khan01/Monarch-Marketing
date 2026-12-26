@@ -89,17 +89,17 @@ export default function AreaPropertyListings({ areaGroup }: { areaGroup: AreaGro
           <div style={{ display: "grid", gap: 14 }}>
             {properties.map((property) => (
               <article className="property-inventory-card" key={property.id} style={{ display: "grid", gridTemplateColumns: "minmax(190px,38%) 1fr", background: "#fff", border: "1px solid #e5e5e1", overflow: "hidden", minHeight: 210 }}>
-                <div role="img" aria-label={property.title} style={{ minHeight: 210, backgroundColor: "#e9e7e1", backgroundImage: property.cover_image ? 'url("' + property.cover_image + '")' : "url(/Monarch-Marketing/videos/properties-modern-villa.webp)", backgroundPosition: "center", backgroundSize: "cover" }} />
+                <Link href={"/property/?id=" + encodeURIComponent(String(property.id))} aria-label={"View details for " + property.title} style={{ display: "grid", placeItems: "center", minHeight: 210, aspectRatio: "4 / 3", backgroundColor: "#e9e7e1", overflow: "hidden" }}><img src={property.cover_image || "/Monarch-Marketing/videos/properties-modern-villa.webp"} alt={property.title} loading="lazy" decoding="async" style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }} /></Link>
                 <div style={{ padding: "20px 22px", display: "flex", flexDirection: "column", justifyContent: "center" }}>
                   <div style={{ fontSize: 10, color: "#75818b", letterSpacing: ".08em" }}>{property.location || areaNames[areaGroup]} · {(property.property_type || "House").replace(/^./, (value) => value.toUpperCase())}</div>
-                  <h3 className="serif" style={{ fontSize: 23, fontWeight: 500, color: "var(--navy)", margin: "8px 0" }}>{property.title}</h3>
+                  <h3 className="serif" style={{ fontSize: 23, fontWeight: 500, color: "var(--navy)", margin: "8px 0" }}><Link href={"/property/?id=" + encodeURIComponent(String(property.id))}>{property.title}</Link></h3>
                   <div style={{ fontSize: 19, fontWeight: 700, color: "var(--navy)" }}>{money(property.price === null ? null : Number(property.price))}</div>
                   <div style={{ display: "flex", gap: 16, flexWrap: "wrap", borderTop: "1px solid #ecece8", paddingTop: 13, marginTop: 13, fontSize: 11, color: "#65727e" }}>
                     <span>▣ {property.bedrooms === null ? "Beds on request" : property.bedrooms + " beds"}</span>
                     <span>▤ {property.bathrooms === null ? "Baths on request" : property.bathrooms + " baths"}</span>
                     <span>⌂ {property.area_value ? String(property.area_value) + " " + (property.area_unit || "") : "Area on request"}</span>
                   </div>
-                  <Link href="/contact" className="btn btn-outline" style={{ alignSelf: "flex-start", marginTop: 16 }}>Enquire about home ↗</Link>
+                  <Link href={"/property/?id=" + encodeURIComponent(String(property.id))} className="btn btn-outline" style={{ alignSelf: "flex-start", marginTop: 16 }}>View full property details ↗</Link>
                 </div>
               </article>
             ))}

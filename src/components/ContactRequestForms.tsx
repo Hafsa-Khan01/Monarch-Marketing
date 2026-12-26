@@ -24,6 +24,8 @@ export default function ContactRequestForms({ initialCategory = categories[0] }:
   const [status, setStatus] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [whatsappUrl, setWhatsappUrl] = useState("");
+  const [propertyId, setPropertyId] = useState<string | null>(null);
+  const [propertyTitle, setPropertyTitle] = useState("");
 
   useEffect(() => {
     const loadSelectedDesign = () => {
@@ -38,6 +40,22 @@ export default function ContactRequestForms({ initialCategory = categories[0] }:
     loadSelectedDesign();
     window.addEventListener("monarch-design-selected", loadSelectedDesign);
     return () => window.removeEventListener("monarch-design-selected", loadSelectedDesign);
+  }, []);
+
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get("propertyId");
+    const supabase = getSupabase();
+    if (!id || !supabase) return;
+    let active = true;
+    void supabase.from("properties").select("id,title,location,listing_type").eq("id", id).eq("status", "published").maybeSingle().then(({ data }) => {
+      if (!active || !data) return;
+      setPropertyId(data.id);
+      setPropertyTitle(data.title);
+      setCategory(data.listing_type === "rent" ? "Rent Property" : "Buy Property");
+      setLocation(data.location || "");
+      setMessage((current) => current || "I am enquiring about " + data.title + ". Please share the complete property details and availability.");
+    });
+    return () => { active = false; };
   }, []);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -64,6 +82,7 @@ export default function ContactRequestForms({ initialCategory = categories[0] }:
           "Email: " + email,
           "WhatsApp: " + number,
           "Interested in: " + category,
+          propertyTitle ? "Property: " + propertyTitle : "",
           location ? "Preferred location: " + location : "",
           budget ? "Budget: " + budget : "",
           message ? "Message: " + message : ""
@@ -77,7 +96,7 @@ export default function ContactRequestForms({ initialCategory = categories[0] }:
       return;
     }
 
-    const subject = mode === "meeting" ? "Meeting request — " + meetingType : category;
+    const subject = mode === "meeting" ? "Meeting request — " + meetingType : propertyTitle ? "Property enquiry — " + propertyTitle : category;
     const recordMessage = [
       mode === "meeting" ? "Meeting request" : "",
       mode === "meeting" ? "Meeting type: " + meetingType : "",
@@ -92,6 +111,7 @@ export default function ContactRequestForms({ initialCategory = categories[0] }:
       customer_name: name.trim(),
       email: email.trim(),
       phone: number.trim(),
+      property_id: propertyId,
       subject,
       message: recordMessage,
     });

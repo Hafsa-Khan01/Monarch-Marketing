@@ -92,16 +92,16 @@ export default function RentalsPage() {
       <div className="listing-map-layout" style={{ display:'block' }}>
         <div>{filtered.length ? <div style={{ display:'grid',gap:14 }}>
           {filtered.map(r => <article key={r.id} style={{ display:'grid',gridTemplateColumns:'minmax(190px,42%) 1fr',background:'#fff',border:'1px solid #e6e6e2',overflow:'hidden',minHeight:220 }}>
-            <div style={{ minHeight:220,position:'relative',overflow:'hidden',background:'#e8e7e2' }}><ListingImage src={r.image} fallback="/Monarch-Marketing/videos/rentals-luxury-apartment-interior.webp" alt={r.title} />
-              <span style={{ position:'absolute',left:14,top:14,background:'#fff',color:'var(--navy)',padding:'7px 10px',fontSize:10,fontWeight:700 }}>{r.tag}</span>
-              <button onClick={() => setSaved(s => s.includes(r.id) ? s.filter(id => id !== r.id) : [...s,r.id])} aria-label={saved.includes(r.id) ? 'Remove saved rental' : 'Save rental'} style={{ position:'absolute',right:14,top:12,width:36,height:36,border:0,borderRadius:'50%',background:'#fff',color:saved.includes(r.id)?'#b24d55':'var(--navy)',fontSize:19,cursor:'pointer' }}>{saved.includes(r.id)?'♥':'♡'}</button>
+            <div style={{ minHeight:220,position:'relative',overflow:'hidden',background:'#e8e7e2' }}><ListingImage src={r.image} fallback="/Monarch-Marketing/videos/rentals-luxury-apartment-interior.webp" alt={r.title} /><Link href={"/property/?id="+encodeURIComponent(String(r.id))} aria-label={"View details for "+r.title} style={{position:"absolute",inset:0,zIndex:1}} />
+              <span style={{ position:'absolute',left:14,top:14,zIndex:2,background:'#fff',color:'var(--navy)',padding:'7px 10px',fontSize:10,fontWeight:700 }}>{r.tag}</span>
+              <button onClick={() => setSaved(s => s.includes(r.id) ? s.filter(id => id !== r.id) : [...s,r.id])} aria-label={saved.includes(r.id) ? 'Remove saved rental' : 'Save rental'} style={{ position:'absolute',right:14,top:12,zIndex:2,width:36,height:36,border:0,borderRadius:'50%',background:'#fff',color:saved.includes(r.id)?'#b24d55':'var(--navy)',fontSize:19,cursor:'pointer' }}>{saved.includes(r.id)?'♥':'♡'}</button>
             </div>
             <div style={{ padding:'20px 22px',display:'flex',flexDirection:'column',justifyContent:'center' }}>
               <div style={{ color:'#71808c',fontSize:11 }}>{r.area} · FOR RENT</div>
-              <h3 className="serif" style={{ color:'var(--navy)',fontSize:23,fontWeight:500,margin:'8px 0' }}>{r.title}</h3>
+              <h3 className="serif" style={{ color:'var(--navy)',fontSize:23,fontWeight:500,margin:'8px 0' }}><Link href={"/property/?id="+encodeURIComponent(String(r.id))}>{r.title}</Link></h3>
               <div style={{ color:'var(--navy)',fontSize:20,fontWeight:700 }}>{money(r.price)}</div>
               <div style={{ display:'flex',gap:16,flexWrap:'wrap',borderTop:'1px solid #ecece8',paddingTop:14,marginTop:15,color:'#65727e',fontSize:11 }}><span>▣ {r.beds === null ? 'Beds on request' : r.beds + ' beds'}</span><span>▤ {r.baths === null ? 'Baths on request' : r.baths + ' baths'}</span><span>⌂ {r.size}</span></div>
-              <Link href="/contact" className="btn btn-outline" style={{ alignSelf:'flex-start',marginTop:16 }}>Ask about this property ↗</Link>
+              <Link href={"/property/?id="+encodeURIComponent(String(r.id))} className="btn btn-outline" style={{ alignSelf:'flex-start',marginTop:16 }}>View full property details ↗</Link>
             </div>
           </article>)}
         </div> : <div style={{ background:'#fff',padding:45,textAlign:'center',border:'1px solid #e6e6e2' }}><h3 className="serif" style={{ color:'var(--navy)',fontSize:25 }}>No verified rentals are currently published.</h3><p className="muted" style={{ fontSize:13 }}>Try a wider budget or choose another area.</p></div>}</div>
