@@ -62,6 +62,9 @@ export default function Admin(){
   if(loadError){setError(loadError.message||"Unable to load one or more workspace modules. Check the Supabase schema and Row Level Security policies.");}
   setProperties(p.data||[]);setEnquiries(e.data||[]);setEnquiryTotal(e.count??(e.data?.length||0));setCustomers(c.data||[]);setBookings(b.data||[]);setPayments(pay.data||[]);setDesigns(d.data||[]);
   setCounts({customers:c.count||0,bookings:b.count||0,payments:pay.count||0,designs:d.count||0});
+  const {data:locations,error:locationsError}=await supabase.from("map_locations").select("id,title,details,area,latitude,longitude").order("created_at",{ascending:false});
+  if(locationsError){setMapError("Map pins database is not ready. Run the Maps SQL setup script in Supabase SQL Editor.");}
+  else {setMapPins((locations||[]) as MapPinRecord[]);setMapError("");}
   setLoading(false);
  }
  useEffect(()=>{void loadWorkspace();},[]);
