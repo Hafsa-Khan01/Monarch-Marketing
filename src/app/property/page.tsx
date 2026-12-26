@@ -69,10 +69,10 @@ export default function PropertyDetailPage() {
   const contactHref = "/contact/?propertyId=" + encodeURIComponent(property.id);
 
   return (
-    <main style={{ background: "#f7f7f5", minHeight: "80vh", color: "var(--navy)" }}>
+    <main className="property-detail-page" style={{ background: "#f7f7f5", minHeight: "80vh", color: "var(--navy)" }}>
       <div className="container" style={{ paddingTop: 24, paddingBottom: 76 }}>
         <nav aria-label="Breadcrumb" style={{ fontSize: 12, color: "#75818b", marginBottom: 20 }}><Link href="/">Home</Link> <span aria-hidden="true"> / </span><Link href={property.listing_type === "rent" ? "/rentals/" : "/properties/"}>{property.listing_type === "rent" ? "Rentals" : "Properties"}</Link> <span aria-hidden="true"> / </span><span>{property.title}</span></nav>
-        <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1.55fr) minmax(280px,.8fr)", gap: 26, alignItems: "start" }}>
+        <div className="property-detail-layout" style={{ display: "grid", gridTemplateColumns: "minmax(0,1.55fr) minmax(280px,.8fr)", gap: 26, alignItems: "start" }}>
           <section>
             <div className="property-photo-gallery" style={{ display: "grid", gridTemplateColumns: photos.length > 1 ? "minmax(0,1.65fr) minmax(0,1fr)" : "minmax(0,1fr)", gridTemplateRows: photos.length > 2 ? "repeat(2,minmax(150px,1fr))" : "minmax(280px,auto)", gap: 9 }}>
               <button type="button" onClick={() => setLightboxOpen(true)} aria-label="Open full-size property photo" style={{ position: "relative", gridRow: photos.length > 1 ? "span 2" : "auto", minHeight: 300, padding: 0, border: 0, background: "#e8e7e2", overflow: "hidden", cursor: "zoom-in" }}>
@@ -95,7 +95,7 @@ export default function PropertyDetailPage() {
               <a href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent([property.address, property.location].filter(Boolean).join(", "))} target="_blank" rel="noopener noreferrer" className="btn btn-outline" style={{ display: "inline-flex", marginTop: 8 }}>View location on map ↗</a>
             </section>
           </section>
-          <aside style={{ background: "#fff", border: "1px solid #e5e5e1", padding: 25, position: "sticky", top: 24 }}>
+          <aside className="property-detail-summary" style={{ background: "#fff", border: "1px solid #e5e5e1", padding: 25, position: "sticky", top: 24 }}>
             <p className="eyebrow">{property.listing_type === "rent" ? "RENTAL LISTING" : "PROPERTY FOR SALE"}</p>
             <h1 className="serif" style={{ fontSize: "clamp(28px,3vw,38px)", lineHeight: 1.15, fontWeight: 500, margin: "10px 0" }}>{property.title}</h1>
             <p style={{ color: "#71808c", fontSize: 13, margin: "0 0 18px" }}>{property.location} · {type}</p>
@@ -110,7 +110,97 @@ export default function PropertyDetailPage() {
           </aside>
         </div>
       </div>
-      <style jsx>{`@media(max-width:760px){.container{width:calc(100% - 30px)}main>div>div{grid-template-columns:1fr!important}aside{position:static!important}section{min-width:0}.property-photo-gallery{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto!important}.property-photo-gallery>button{grid-row:auto!important;min-height:220px!important}.property-photo-gallery>button img{max-height:420px!important;min-height:220px!important}}`}</style>
+      <style jsx global>{`
+/* Property detail page: keep the global transparent header out of the content flow. */
+.site-header:has(+ main.property-detail-page) {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  z-index: 50 !important;
+  background: rgba(255,255,255,.98) !important;
+  border-bottom: 1px solid #e6e8e9 !important;
+  box-shadow: 0 4px 18px rgba(25,40,55,.045) !important;
+  backdrop-filter: blur(14px) !important;
+}
+.site-header:has(+ main.property-detail-page) .brand-name,
+.site-header:has(+ main.property-detail-page) .desktop-nav a,
+.site-header:has(+ main.property-detail-page) .mobile-menu-toggle {
+  color: #26394f !important;
+}
+.site-header:has(+ main.property-detail-page) .mobile-menu-toggle {
+  border-color: #d9dce0 !important;
+}
+.property-detail-page { position: relative; isolation: isolate; }
+.property-detail-page > .container {
+  width: min(1180px, calc(100% - 48px));
+  padding-top: 30px !important;
+}
+.property-detail-page .property-detail-layout {
+  grid-template-columns: minmax(0, 1.55fr) minmax(280px, .8fr);
+  gap: clamp(18px, 2.2vw, 28px);
+}
+.property-detail-page .property-detail-layout > section,
+.property-detail-page .property-detail-layout > aside,
+.property-detail-page .property-detail-layout section {
+  min-width: 0;
+}
+.property-detail-page .property-detail-summary {
+  align-self: start;
+  overflow-wrap: anywhere;
+}
+.property-detail-page h1,
+.property-detail-page h2,
+.property-detail-page p {
+  overflow-wrap: break-word;
+}
+.property-detail-page .property-photo-gallery {
+  min-width: 0;
+}
+.property-detail-page .property-photo-gallery > button {
+  min-width: 0;
+}
+@media (max-width: 920px) {
+  .property-detail-page .property-detail-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .property-detail-page .property-detail-summary {
+    position: static !important;
+  }
+}
+@media (max-width: 760px) {
+  .property-detail-page > .container {
+    width: calc(100% - 30px);
+    padding-top: 22px !important;
+    padding-bottom: 48px !important;
+  }
+  .property-detail-page .property-detail-layout > section {
+    min-width: 0;
+  }
+  .property-detail-page .property-detail-layout > section > section {
+    padding: 22px 20px !important;
+  }
+  .property-detail-page .property-photo-gallery {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto !important;
+  }
+  .property-detail-page .property-photo-gallery > button {
+    grid-row: auto !important;
+    min-height: 220px !important;
+  }
+  .property-detail-page .property-photo-gallery > button img {
+    max-height: 420px !important;
+    min-height: 220px !important;
+  }
+  .property-detail-page .property-detail-summary {
+    padding: 22px !important;
+  }
+}
+@media (max-width: 420px) {
+  .property-detail-page > .container { width: calc(100% - 24px); }
+  .property-detail-page .property-detail-summary { padding: 18px !important; }
+  .property-detail-page .property-detail-summary .btn { font-size: 10px; padding-inline: 10px; }
+}
+`}</style>
     </main>
   );
 }
