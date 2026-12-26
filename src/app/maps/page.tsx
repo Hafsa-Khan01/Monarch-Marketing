@@ -25,7 +25,7 @@ export default function MapsPage() {
   return (
     <main className="maps-page" style={{ background: '#f5f3ee', minHeight: '80vh', overflowX: 'clip' }}>
       <section className="maps-hero" style={{ position: 'relative', minHeight: 'clamp(460px, 60vh, 620px)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', textAlign: 'center', backgroundColor: '#26394f', padding: 'clamp(138px, 17vh, 176px) 0 84px' }}>
-        <img className="maps-hero-image" src="/Monarch-Marketing/videos/multi-gardens-aerial-community.webp" alt="" aria-hidden="true" />
+        <img className="maps-hero-image" src="/Monarch-Marketing/world-map-paper-political-map-world-grey-background-countries-vector-illustration_594089-3207.avif" alt="" aria-hidden="true" />
         <div className="container" style={{ width: '100%', position: 'relative', zIndex: 2, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
           <div className="eyebrow" style={{ color: '#d5e2eb', letterSpacing: '.18em', textAlign: 'center' }}>MONARCH MARKETING · MAP EXPERIENCE</div>
           <h1 className="serif" style={{ maxWidth: 800, fontSize: 'clamp(42px,6vw,72px)', lineHeight: 1.04, fontWeight: 500, margin: '18px auto' }}>Step into the map.</h1>
