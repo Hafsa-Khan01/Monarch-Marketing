@@ -2013,3 +2013,75 @@ main.monarch-home > .home-hero > .home-hero-video {
   color: #fff !important;
   border-color: rgba(255, 255, 255, .16) !important;
 }
+
+
+/* Match the homepage glass header styling across every public page.
+   Keep non-homepage headers in document flow to prevent hero/title overlap. */
+.site-header.monarch-header {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  z-index: 50 !important;
+  color: #fff !important;
+  background: rgba(18, 30, 42, .94) !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, .24) !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+.site-header.monarch-header .brand-name,
+.site-header.monarch-header .brand-sub,
+.site-header.monarch-header .desktop-nav,
+.site-header.monarch-header .desktop-nav a,
+.site-header.monarch-header .header-actions,
+.site-header.monarch-header .header-account,
+.site-header.monarch-header .account-trigger,
+.site-header.monarch-header .mobile-menu-toggle {
+  color: #fff !important;
+}
+.site-header.monarch-header .header-account,
+.site-header.monarch-header .account-trigger,
+.site-header.monarch-header .mobile-menu-toggle {
+  background: rgba(255, 255, 255, .08) !important;
+  border-color: rgba(255, 255, 255, .62) !important;
+}
+.site-header.monarch-header .desktop-nav a,
+.site-header.monarch-header .mobile-nav a {
+  transition: opacity .2s ease !important;
+}
+.site-header.monarch-header .desktop-nav a:hover,
+.site-header.monarch-header .mobile-nav a:hover {
+  color: #fff !important;
+  opacity: .76 !important;
+}
+.site-header.monarch-header .mobile-nav {
+  background: rgba(18, 30, 42, .96) !important;
+  border-top: 1px solid rgba(255, 255, 255, .16) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+.site-header.monarch-header .mobile-nav a {
+  color: #fff !important;
+  border-color: rgba(255, 255, 255, .16) !important;
+}
+/* Preserve the homepage's exact over-hero glass treatment and placement. */
+.site-header.monarch-header:has(+ main.monarch-home) {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  inset-inline: 0 !important;
+  width: 100% !important;
+  background: rgba(18, 30, 42, .18) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, .24) !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(5px) !important;
+  -webkit-backdrop-filter: blur(5px) !important;
+}
+.site-header.monarch-header:has(+ main.monarch-home) .header-account,
+.site-header.monarch-header:has(+ main.monarch-home) .account-trigger,
+.site-header.monarch-header:has(+ main.monarch-home) .mobile-menu-toggle {
+  background: rgba(255, 255, 255, .08) !important;
+  border-color: rgba(255, 255, 255, .62) !important;
+}
