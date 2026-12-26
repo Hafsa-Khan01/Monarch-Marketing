@@ -1922,3 +1922,40 @@ main.monarch-home > .home-hero > .home-hero-video {
   background: transparent !important;
   border-color: rgba(255,255,255,.7) !important;
 }
+
+
+/* Consistent white navigation typography across every page. */
+.site-header.monarch-header {
+  color: #fff !important;
+  background: #26394f !important;
+  border-bottom: 1px solid rgba(255,255,255,.16) !important;
+}
+.site-header.monarch-header .brand-name,
+.site-header.monarch-header .brand-sub,
+.site-header.monarch-header .desktop-nav,
+.site-header.monarch-header .desktop-nav a,
+.site-header.monarch-header .header-actions,
+.site-header.monarch-header .header-account,
+.site-header.monarch-header .account-trigger,
+.site-header.monarch-header .mobile-menu-toggle {
+  color: #fff !important;
+}
+.site-header.monarch-header .header-account,
+.site-header.monarch-header .account-trigger,
+.site-header.monarch-header .mobile-menu-toggle {
+  background: transparent !important;
+  border-color: rgba(255,255,255,.62) !important;
+}
+.site-header.monarch-header .mobile-nav {
+  background: #26394f !important;
+  border-top: 1px solid rgba(255,255,255,.16);
+}
+.site-header.monarch-header .mobile-nav a {
+  color: #fff !important;
+  border-color: rgba(255,255,255,.16) !important;
+}
+/* Keep the homepage's existing transparent-over-hero header treatment. */
+.site-header.monarch-header:has(+ main.monarch-home) {
+  background: rgba(18,30,42,.18) !important;
+  border-bottom: 1px solid rgba(255,255,255,.24) !important;
+}
