@@ -2085,3 +2085,27 @@ main.monarch-home > .home-hero > .home-hero-video {
   background: rgba(255, 255, 255, .08) !important;
   border-color: rgba(255, 255, 255, .62) !important;
 }
+
+
+/* Social brand icons in the Follow Monarch footer links */
+.monarch-footer-social-link{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  min-height:22px;
+}
+.monarch-footer-social-link svg{
+  display:block;
+  flex:0 0 17px;
+  color:#d7e4ee;
+  transition:color .2s,transform .2s;
+}
+.monarch-footer-social-arrow{
+  margin-left:1px;
+  font-size:11px;
+  opacity:.72;
+}
+.monarch-footer-social-link:hover svg{
+  color:#fff;
+  transform:translateY(-1px);
+}
