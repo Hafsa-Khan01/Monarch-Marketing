@@ -2,16 +2,17 @@
 
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { getSupabase } from "@/lib/supabase";
+import MapCanvas, { type MapPinRecord } from "@/components/MapCanvas";
 import { LayoutDashboard, Building2, KeyRound, MessageSquareText, Users, CalendarDays, CreditCard, WandSparkles, Settings, Search, Bell, Plus, ArrowUpRight, MapPin, Menu, X, Home, LogOut, Loader2, ShieldCheck, AlertCircle } from "lucide-react";
 
-type Section = "Overview"|"Properties"|"Rentals"|"Enquiries"|"Customers"|"Bookings"|"Payments"|"Home Designs"|"Settings";
+type Section = "Overview"|"Properties"|"Rentals"|"Enquiries"|"Customers"|"Bookings"|"Payments"|"Home Designs"|"Maps"|"Settings";
 type Property = {id:string;title:string;location:string;listing_type:string;price:number|null;currency:string;status:string;created_at:string;cover_image:string|null;gallery:string[]};
 type Enquiry = {id:string;customer_name:string;email:string;phone:string|null;message:string|null;subject:string|null;status:string;created_at:string};
 type Customer = {id:string;full_name:string|null;email:string|null;created_at:string};
 type Booking = {id:string;customer_name:string;email:string;booking_type:string;scheduled_at:string|null;status:string;created_at:string};
 type Payment = {id:string;amount:number;currency:string;status:string;provider:string|null;created_at:string};
 type Design = {id:string;name:string;user_id:string;updated_at:string;design:{space?:string;style?:string}};
-const nav = [["Overview",LayoutDashboard],["Properties",Building2],["Rentals",KeyRound],["Enquiries",MessageSquareText],["Customers",Users],["Bookings",CalendarDays],["Payments",CreditCard],["Home Designs",WandSparkles],["Settings",Settings]] as const;
+const nav = [["Overview",LayoutDashboard],["Properties",Building2],["Rentals",KeyRound],["Enquiries",MessageSquareText],["Customers",Users],["Bookings",CalendarDays],["Payments",CreditCard],["Home Designs",WandSparkles],["Maps",MapPin],["Settings",Settings]] as const;
 
 export default function Admin(){
   const [active,setActive]=useState<Section>("Overview");
@@ -34,6 +35,11 @@ export default function Admin(){
  const [propertyImages,setPropertyImages]=useState<File[]>([]);
  const [photoDragActive,setPhotoDragActive]=useState(false);
  const [draft,setDraft]=useState({title:"",location:"",listing_type:"sale",price:"",status:"draft"});
+ const [mapPins,setMapPins]=useState<MapPinRecord[]>([]);
+ const [mapArea,setMapArea]=useState("Faisal Hills");
+ const [editingPin,setEditingPin]=useState<string|null>(null);
+ const [pinDraft,setPinDraft]=useState({title:"",details:"",area:"Faisal Hills",latitude:"",longitude:""});
+ const [mapError,setMapError]=useState("");
  const supabase=getSupabase();
 
  async function loadWorkspace(){
@@ -83,6 +89,27 @@ export default function Admin(){
    if(updateError){setError("Property and photos uploaded, but image links could not be saved: "+updateError.message);setBusy(false);await loadWorkspace();return;}
   }
   setShowCreate(false);setPropertyImages([]);setDraft({title:"",location:"",listing_type:"sale",price:"",status:"draft"});await loadWorkspace();setBusy(false);
+ }
+ async function saveMapPin(ev:FormEvent){
+  ev.preventDefault();if(!supabase)return;
+  const latitude=Number(pinDraft.latitude),longitude=Number(pinDraft.longitude);
+  if(!pinDraft.title.trim()||!pinDraft.area||!Number.isFinite(latitude)||!Number.isFinite(longitude)||latitude< -90||latitude>90||longitude< -180||longitude>180){setMapError("Please add a title, choose an area and drop a valid pin on the map.");return;}
+  setBusy(true);setMapError("");
+  const payload={title:pinDraft.title.trim(),details:pinDraft.details.trim()||null,area:pinDraft.area,latitude,longitude};
+  const result=editingPin?await supabase.from("map_locations").update(payload).eq("id",editingPin):await supabase.from("map_locations").insert(payload);
+  if(result.error){setMapError(result.error.message);setBusy(false);return;}
+  setEditingPin(null);setPinDraft({title:"",details:"",area:"Faisal Hills",latitude:"",longitude:""});await loadWorkspace();setBusy(false);
+ }
+ function editMapPin(pin:MapPinRecord){
+  setEditingPin(pin.id);setMapArea(pin.area);
+  setPinDraft({title:pin.title,details:pin.details||"",area:pin.area,latitude:String(pin.latitude),longitude:String(pin.longitude)});
+ }
+ async function deleteMapPin(id:string){
+  if(!supabase||!window.confirm("Delete this map pin from the live website?"))return;
+  const {error}=await supabase.from("map_locations").delete().eq("id",id);
+  if(error){setMapError(error.message);return;}
+  if(editingPin===id){setEditingPin(null);setPinDraft({title:"",details:"",area:"Faisal Hills",latitude:"",longitude:""});}
+  await loadWorkspace();
  }
  async function loadMoreEnquiries(){if(!supabase||enquiryLoading||enquiries.length>=enquiryTotal)return;setEnquiryLoading(true);const {data,error}=await supabase.from("enquiries").select("id,customer_name,email,phone,message,subject,status,created_at").order("created_at",{ascending:false}).range(enquiries.length,enquiries.length+49);if(error)setError(error.message);else setEnquiries(current=>[...current,...(data||[])]);setEnquiryLoading(false);}
  async function updateEnquiry(id:string,status:string){if(!supabase)return;const {error}=await supabase.from("enquiries").update({status}).eq("id",id);if(error)setError(error.message);else await loadWorkspace();}
@@ -156,6 +183,26 @@ export default function Admin(){
   {active==="Bookings"&&<div className="admin-panel"><div className="admin-panel-heading"><div><h2>Bookings</h2><p>Customer consultation and property requests · latest 50</p></div><b>{counts.bookings} total</b></div><div className="admin-table-wrap"><table><thead><tr><th>CUSTOMER</th><th>TYPE</th><th>SCHEDULED</th><th>STATUS</th></tr></thead><tbody>{bookings.map(x=><tr key={x.id}><td><b>{x.customer_name}</b><small className="admin-cell-sub">{x.email}</small></td><td>{x.booking_type}</td><td>{x.scheduled_at?new Date(x.scheduled_at).toLocaleString():"Not scheduled"}</td><td><select value={x.status} onChange={e=>updateBooking(x.id,e.target.value)}><option value="requested">Requested</option><option value="confirmed">Confirmed</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></td></tr>)}</tbody></table>{!bookings.length&&<p className="admin-no-results">No bookings have been received.</p>}</div></div>}
   {active==="Payments"&&<div className="admin-panel"><div className="admin-panel-heading"><div><h2>Payment records</h2><p>Read-only ledger · no payment gateway is connected</p></div><b>{counts.payments} total</b></div><div className="admin-table-wrap"><table><thead><tr><th>REFERENCE</th><th>PROVIDER</th><th>AMOUNT</th><th>STATUS</th><th>DATE</th></tr></thead><tbody>{payments.map(x=><tr key={x.id}><td>{x.id.slice(0,8).toUpperCase()}</td><td>{x.provider||"Not specified"}</td><td>{money(x.amount,x.currency)}</td><td><span className={"admin-status "+(x.status==="paid"?"published":"draft")}>{x.status}</span></td><td>{new Date(x.created_at).toLocaleDateString()}</td></tr>)}</tbody></table>{!payments.length&&<p className="admin-no-results">No payment records exist. Online payments are not enabled.</p>}</div></div>}
   {active==="Home Designs"&&<div className="admin-panel"><div className="admin-panel-heading"><div><h2>Customer design studio</h2><p>Saved room, bathroom and outdoor concepts · latest 50</p></div><b>{counts.designs} total</b></div><div className="admin-table-wrap"><table><thead><tr><th>DESIGN</th><th>SPACE</th><th>STYLE</th><th>OWNER ID</th><th>LAST UPDATED</th></tr></thead><tbody>{designs.map(x=><tr key={x.id}><td><b>{x.name}</b></td><td>{x.design?.space||"Home concept"}</td><td>{x.design?.style||"—"}</td><td>{x.user_id.slice(0,8).toUpperCase()}</td><td>{new Date(x.updated_at).toLocaleDateString()}</td></tr>)}</tbody></table>{!designs.length&&<p className="admin-no-results">No saved home designs yet.</p>}</div></div>}
+  {active==="Maps"&&<div className="admin-map-layout">
+   <div className="admin-panel">
+    <div className="admin-panel-heading"><div><h2>{editingPin?"Edit map pin":"Add a location pin"}</h2><p>Click anywhere on the map to drop or move the pin. Add a title and optional details, then save it to the live website.</p></div></div>
+    <div className="admin-map-area-select"><label htmlFor="map-pin-area">Area</label><select id="map-pin-area" value={pinDraft.area} onChange={e=>{setPinDraft({...pinDraft,area:e.target.value});setMapArea(e.target.value);}}><option>Faisal Hills</option><option>B-17 / Multi Gardens</option><option>Faisal Margalla City</option></select></div>
+    <MapCanvas pins={mapPins} selectedArea={mapArea} height={460} onMapClick={(latitude,longitude)=>setPinDraft(current=>({...current,area:mapArea,latitude:latitude.toFixed(6),longitude:longitude.toFixed(6)}))}/>
+    <form className="admin-map-pin-form" onSubmit={saveMapPin}>
+     <label>Pin title</label><input required maxLength={120} value={pinDraft.title} onChange={e=>setPinDraft({...pinDraft,title:e.target.value})} placeholder="e.g. Main entrance, Sector location"/>
+     <label>Details (optional)</label><textarea rows={3} maxLength={600} value={pinDraft.details} onChange={e=>setPinDraft({...pinDraft,details:e.target.value})} placeholder="Add helpful information for website visitors"/>
+     <div className="admin-map-coordinates"><div><label>Latitude</label><input required type="number" step="any" value={pinDraft.latitude} onChange={e=>setPinDraft({...pinDraft,latitude:e.target.value})}/></div><div><label>Longitude</label><input required type="number" step="any" value={pinDraft.longitude} onChange={e=>setPinDraft({...pinDraft,longitude:e.target.value})}/></div></div>
+     <p className="admin-map-help">Click the map to set coordinates automatically. You can fine-tune them in the fields above.</p>
+     {mapError&&<p className="admin-auth-error"><AlertCircle size={15}/>{mapError}</p>}
+     <div className="admin-modal-actions"><button type="button" className="admin-secondary-button" onClick={()=>{setEditingPin(null);setPinDraft({title:"",details:"",area:"Faisal Hills",latitude:"",longitude:""});setMapArea("Faisal Hills");}}>Clear</button><button className="admin-primary-button" disabled={busy||!pinDraft.latitude||!pinDraft.longitude}>{busy?"Saving…":editingPin?"Update pin":"Save pin to website"}</button></div>
+    </form>
+   </div>
+   <div className="admin-panel">
+    <div className="admin-panel-heading"><div><h2>Website map pins</h2><p>{mapPins.length} saved location{mapPins.length===1?"":"s"}</p></div></div>
+    {!mapPins.length&&<p className="admin-no-results">No pins added yet. Click the map to place your first location.</p>}
+    <div className="admin-map-pin-list">{mapPins.map(pin=><article className="admin-map-pin-item" key={pin.id}><div><b>{pin.title}</b><small>{pin.area} · {pin.latitude.toFixed(5)}, {pin.longitude.toFixed(5)}</small>{pin.details&&<p>{pin.details}</p>}</div><div className="admin-map-pin-actions"><button type="button" className="admin-secondary-button" onClick={()=>editMapPin(pin)}>Edit</button><button type="button" className="admin-secondary-button" onClick={()=>deleteMapPin(pin.id)}>Delete</button></div></article>)}</div>
+   </div>
+  </div>}
   {active==="Settings"&&<div className="admin-panel admin-empty-state"><ShieldCheck/><h2>Security and workspace settings</h2><p>Administrator access is protected by Supabase Auth and database Row Level Security. Promote additional administrators only through the trusted SQL editor.</p></div>}
   <footer className="admin-footer"><span>© {new Date().getFullYear()} Monarch Marketing</span><span>Authenticated workspace · Supabase</span></footer></div></section>
   {showCreate&&<div className="admin-modal-backdrop"><form className="admin-create-modal" onSubmit={saveProperty}><div className="admin-panel-heading"><div><h2>{editingProperty?"Edit property listing":"Create property listing"}</h2><p>{editingProperty?"Update listing details and add more photos. Existing photos are kept.":"Save a new record to the live inventory."}</p></div><button type="button" onClick={()=>{setShowCreate(false);setEditingProperty(null);setPropertyImages([]);}}>×</button></div><label>Property title</label><input required value={draft.title} onChange={e=>setDraft({...draft,title:e.target.value})}/><label>Location</label><input required value={draft.location} onChange={e=>setDraft({...draft,location:e.target.value})}/><div className="admin-form-grid"><div><label>Listing type</label><select value={draft.listing_type} onChange={e=>setDraft({...draft,listing_type:e.target.value})}><option value="sale">For sale</option><option value="rent">For rent</option></select></div><div><label>Price (PKR)</label><input type="number" min="0" value={draft.price} onChange={e=>setDraft({...draft,price:e.target.value})}/></div></div><label>Property photos</label><div onDragOver={e=>{e.preventDefault();setPhotoDragActive(true);}} onDragEnter={e=>{e.preventDefault();setPhotoDragActive(true);}} onDragLeave={e=>{e.preventDefault();setPhotoDragActive(false);}} onDrop={e=>{e.preventDefault();setPhotoDragActive(false);if(e.dataTransfer.files?.length)setPropertyImages(current=>[...current,...Array.from(e.dataTransfer.files)]);}} style={{border:"1.5px dashed "+(photoDragActive?"#a78bb8":"#c9c2d3"),background:photoDragActive?"#f3eef7":"#faf9fc",borderRadius:14,padding:"22px 16px",textAlign:"center",transition:"background .18s,border-color .18s"}}><div style={{fontSize:26,lineHeight:1.3,marginBottom:7}}>⇧</div><b style={{display:"block",fontSize:14,color:"#29243b"}}>{photoDragActive?"Drop photos here":"Drag & drop property photos"}</b><small style={{display:"block",margin:"6px 0 12px",color:"#777184"}}>or choose images from your device</small><label htmlFor="property-photo-picker" className="admin-secondary-button" style={{display:"inline-flex",alignItems:"center",justifyContent:"center",cursor:"pointer"}}>Choose photos</label><input id="property-photo-picker" type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple style={{display:"none"}} onChange={e=>{if(e.target.files?.length)setPropertyImages(current=>[...current,...Array.from(e.target.files||[])]);e.target.value="";}}/></div><small className="admin-cell-sub">{editingProperty?"New photos will be added; existing photos are kept. First photo becomes cover only if no cover exists.":"First image becomes the cover photo."} JPG, PNG, WEBP or AVIF · max 8 MB each.</small>{propertyImages.length>0&&<p className="admin-cell-sub">{propertyImages.length} new photo(s) selected</p>}<label>Visibility</label><select value={draft.status} onChange={e=>setDraft({...draft,status:e.target.value})}><option value="draft">Draft</option><option value="published">Published</option></select><div className="admin-modal-actions"><button type="button" className="admin-secondary-button" onClick={()=>{setShowCreate(false);setEditingProperty(null);setPropertyImages([]);}}>Cancel</button><button className="admin-primary-button" disabled={busy}>{busy?"Saving…":editingProperty?"Save changes":"Save property"}</button></div></form></div>}
