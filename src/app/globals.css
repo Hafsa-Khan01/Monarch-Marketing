@@ -2023,12 +2023,12 @@ main.monarch-home > .home-hero > .home-hero-video {
   width: 100% !important;
   z-index: 50 !important;
   color: #fff !important;
-  background: rgba(18, 30, 42, .94) !important;
+  background: rgba(18, 30, 42, .18) !important;
   border: 0 !important;
   border-bottom: 1px solid rgba(255, 255, 255, .24) !important;
   box-shadow: none !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
+  backdrop-filter: blur(5px) !important;
+  -webkit-backdrop-filter: blur(5px) !important;
 }
 .site-header.monarch-header .brand-name,
 .site-header.monarch-header .brand-sub,
