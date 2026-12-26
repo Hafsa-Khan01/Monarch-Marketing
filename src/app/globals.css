@@ -984,7 +984,7 @@ footer a:hover{color:#b9d3e6}
 
 
 .monarch-footer{background:var(--navy);color:#fff;padding:76px 0 22px}
-.monarch-footer-top{display:grid;grid-template-columns:minmax(230px,1.7fr) repeat(3,minmax(130px,1fr));gap:42px;padding-bottom:56px}
+.monarch-footer-top{display:grid;grid-template-columns:minmax(210px,1.5fr) repeat(4,minmax(112px,1fr));gap:30px;padding-bottom:56px}
 .monarch-footer-brand .serif{font-size:30px;letter-spacing:.08em;color:#fff}
 .monarch-footer-brand>span{display:block;margin-top:4px;color:#b9d3e6;font-size:9px;letter-spacing:.38em;font-weight:700}
 .monarch-footer-brand p{max-width:250px;color:#cbd5df;font-size:13px;line-height:1.8;margin:20px 0}
