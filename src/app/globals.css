@@ -2111,3 +2111,12 @@ main.monarch-home > .home-hero > .home-hero-video {
   color:#fff;
   transform:translateY(-1px);
 }
+
+
+/* Contact page only: make the optional message box comfortable to write in. */
+.contact-request-form textarea {
+  display: block;
+  min-height: 124px;
+  line-height: 1.6;
+  resize: vertical;
+}
