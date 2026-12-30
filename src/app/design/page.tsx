@@ -3,8 +3,8 @@ import ContactRequestForms from '@/components/ContactRequestForms';
 import DesignYourRoomStudio from '@/components/DesignYourRoomStudio';
 
 export const metadata = {
-  title: 'Interior Design Studio | Monarch Marketing',
-  description: 'Explore room-by-room interior design directions, material palettes and consultation options with Monarch Marketing in Islamabad.',
+  title: 'Interior Design Services in Islamabad',
+  description: 'Explore interior design ideas, room planning, material palettes and finishing consultations for homes and offices in Islamabad.',
 };
 
 const rooms = [
