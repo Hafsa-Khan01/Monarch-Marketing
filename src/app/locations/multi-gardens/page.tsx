@@ -2,8 +2,8 @@ import AreaPropertyListings from '@/components/AreaPropertyListings';
 import MultiGardensHero from '@/components/MultiGardensHero';
 
 export const metadata = {
-  title: 'Multi Gardens Homes | Monarch Marketing',
-  description: 'Browse published homes in Multi Gardens, including B-17, with Monarch Marketing.',
+  title: 'Multi Gardens B-17 Property Guide',
+  description: 'Explore Multi Gardens, including B-17 Islamabad, with Monarch Marketing. Discuss property requirements and independently verify approvals and availability.',
 };
 
 export default function LocationPage() {
