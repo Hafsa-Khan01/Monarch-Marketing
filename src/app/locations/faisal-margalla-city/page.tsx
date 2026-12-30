@@ -1,8 +1,8 @@
 import AreaPropertyListings from '@/components/AreaPropertyListings';
 
 export const metadata = {
-  title: 'Faisal Margalla City Homes | Monarch Marketing',
-  description: 'Browse published homes in Faisal Margalla City with Monarch Marketing.',
+  title: 'Property in Faisal Margalla City',
+  description: 'Explore Faisal Margalla City property information with Monarch Marketing. Contact the team about your requirements and verify current property details.',
 };
 
 export default function FaisalMargallaCityPage() {
