@@ -1,8 +1,8 @@
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Custom Home Construction | Monarch Marketing',
-  description: 'Start a conversation about your plot, home requirements and the planning decisions involved in a custom construction project.',
+  title: 'Custom Home Construction in Islamabad',
+  description: 'Planning a home in Islamabad? Discuss your plot, construction requirements, project scope and next steps with Monarch Marketing.',
 };
 
 const stages = [
