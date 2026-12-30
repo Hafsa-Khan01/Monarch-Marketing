@@ -5,19 +5,19 @@ import './inquiry-position.css';
 import SiteShell from '@/components/SiteShell';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://hafsa-khan01.github.io/Monarch-Marketing/'),
+  metadataBase: new URL('https://monarchmarketing.pk'),
   title: {
-    default: 'Monarch Marketing | Find Your Place. Shape What Comes Next.',
+    default: 'Real Estate & Property Services in Islamabad',
     template: '%s | Monarch Marketing',
   },
-  description: 'Explore property opportunities around Islamabad and begin a considered conversation about construction, interiors and your next home with Monarch Marketing.',
+  description: 'Explore property sales, rentals, construction and interior design in Islamabad with Monarch Marketing, serving B-17, Faisal Hills, Multi Gardens and Faisal Margalla City.',
   icons: { icon: '/Monarch-Marketing/favicon.svg', shortcut: '/Monarch-Marketing/favicon.svg' },
   openGraph: {
     type: 'website',
     siteName: 'Monarch Marketing',
     title: 'Monarch Marketing | Find Your Place. Shape What Comes Next.',
-    description: 'Property exploration, custom home construction and interior design conversations around Islamabad.',
-    url: 'https://hafsa-khan01.github.io/Monarch-Marketing/',
+    description: 'Property sales, rentals, custom home construction and interior design in Islamabad, including B-17, Faisal Hills and Multi Gardens.',
+    url: 'https://monarchmarketing.pk/',
   },
 };
 
