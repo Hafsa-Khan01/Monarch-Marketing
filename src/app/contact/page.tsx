@@ -2,8 +2,8 @@ import Link from 'next/link';
 import ContactRequestForms from '@/components/ContactRequestForms';
 
 export const metadata = {
-  title: 'Contact | Monarch Marketing',
-  description: 'Talk with Monarch Marketing about property enquiries, construction and your next home.',
+  title: 'Contact a Real Estate Team in Islamabad',
+  description: 'Contact Monarch Marketing in Islamabad for property sales, rentals, construction and interior design enquiries in B-17, Faisal Hills and nearby communities.',
 };
 
 export default function Contact() {
