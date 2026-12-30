@@ -57,8 +57,8 @@ const imageUrl = (image: string) => journalImages[image] || '/Monarch-Marketing/
 const latestArticles = journalPosts.filter((post) => post.slug !== 'building-trust-across-islamabad').slice(0, 3);
 
 export const metadata = {
-  title: 'Monarch Marketing | Property, Rentals, Construction & Interiors',
-  description: 'Explore property sales, rentals, construction and interior design with Monarch Marketing in Islamabad, serving Faisal Hills, Multi Gardens (including B-17) and Faisal Margalla City.',
+  title: 'Real Estate & Property Services in Islamabad',
+  description: 'Explore property sales, rentals, construction and interior design in Islamabad with Monarch Marketing, serving Faisal Hills, Multi Gardens (including B-17) and Faisal Margalla City.',
 };
 
 export default function Home() {
