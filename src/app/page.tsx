@@ -41,9 +41,9 @@ const services = [
 ];
 
 const locations = [
-  { number: '01', name: 'Faisal Hills', href: '/locations/faisal-hills', note: 'Explore the area', image: '/Monarch-Marketing/videos/community-gateway.webp' },
-  { number: '02', name: 'Multi Gardens', href: '/locations/multi-gardens', note: 'Including B-17', image: '/Monarch-Marketing/videos/multi-gardens-entrance-sign.webp' },
-  { number: '03', name: 'Faisal Margalla City', href: '/locations/faisal-margalla-city', note: 'Explore the area', image: '/Monarch-Marketing/videos/faisal-margalla-city.jpg' },
+  { number: '01', name: 'Faisal Hills', href: '/locations/faisal-hills', note: 'Explore the area', image: '/Monarch-Marketing/videos/community-gateway.webp', alt: 'Faisal Hills community entrance in Islamabad' },
+  { number: '02', name: 'Multi Gardens', href: '/locations/multi-gardens', note: 'Including B-17', image: '/Monarch-Marketing/videos/multi-gardens-entrance-sign.webp', alt: 'Multi Gardens B-17 entrance sign' },
+  { number: '03', name: 'Faisal Margalla City', href: '/locations/faisal-margalla-city', note: 'Explore the area', image: '/Monarch-Marketing/videos/faisal-margalla-city.jpg', alt: 'Faisal Margalla City residential community' },
 ];
 
 const journalImages: Record<string, string> = {
@@ -134,7 +134,7 @@ export default function Home() {
           <div className="home-location-grid">
             {locations.map((location, index) => (
               <Link href={location.href} className={`home-location-card home-location-card-${index + 1}`} key={location.name}>
-                <div className="home-location-image"><img src={location.image} alt="" width="800" height="500" loading="lazy" decoding="async" /></div>
+                <div className="home-location-image"><img src={location.image} alt={location.alt} width="800" height="500" loading="lazy" decoding="async" /></div>
                 <div className="home-location-overlay" />
                 <div className="home-location-meta"><span>0{index + 1} / AREA</span><span>↗</span></div>
                 <div className="home-location-title"><h3 className="serif">{location.name}</h3><span>{location.note}</span></div>
