@@ -2,8 +2,8 @@ import Link from 'next/link';
 import AreaPropertyListings from '@/components/AreaPropertyListings';
 
 export const metadata = {
-  title: 'Faisal Hills Homes | Monarch Marketing',
-  description: 'Browse published homes in Faisal Hills with Monarch Marketing.',
+  title: 'Property in Faisal Hills Islamabad',
+  description: 'Explore property options and location information for Faisal Hills, Islamabad with Monarch Marketing. Confirm current availability and details with the team.',
 };
 
 export default function LocationPage() {
