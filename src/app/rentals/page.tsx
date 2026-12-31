@@ -68,7 +68,7 @@ export default function RentalsPage() {
     <section style={{ background: 'linear-gradient(115deg,rgba(20,38,55,.94),rgba(38,57,79,.78)),url(/Monarch-Marketing/videos/rentals-luxury-apartment-interior.webp) center/cover', color: '#fff', padding: '76px 0 58px' }}>
       <div className="container">
         <div className="eyebrow" style={{ color: '#e4d4b0' }}>MONARCH RENTALS</div>
-        <h1 className="serif" style={{ fontSize: 'clamp(38px,6vw,66px)', lineHeight: 1.08, fontWeight: 500, maxWidth: 760, margin: '15px 0' }}>Find a rental that<br /><em style={{ color: '#d9c49c' }}>feels like home.</em></h1>
+        <h1 className="serif" style={{ fontSize: 'clamp(38px,6vw,66px)', lineHeight: 1.08, fontWeight: 500, maxWidth: 760, margin: '15px 0' }}>Rental Properties<br /><em style={{ color: '#d9c49c' }}>in Islamabad.</em></h1>
         <p style={{ color: '#edf0f2', maxWidth: 580, lineHeight: 1.8, fontSize: 14 }}>Explore rental options across our focus locations. Filter by area, property type, bedrooms and monthly budget.</p>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 26, maxWidth: 820 }}>
           <input aria-label="Search area or keyword" value={query} onChange={e => setQuery(e.target.value)} placeholder="Enter an area, community or keyword" style={{ flex: '1 1 260px', minHeight: 48, padding: '0 16px', border: 0, borderRadius: 3, color: '#202a35' }} />

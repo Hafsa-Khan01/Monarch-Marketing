@@ -2120,3 +2120,36 @@ main.monarch-home > .home-hero > .home-hero-video {
   line-height: 1.6;
   resize: vertical;
 }
+
+
+/* Consistent screenshot-matched glass header across all public pages */
+.monarch-header{
+  position:absolute!important;top:0;left:0;width:100%;
+  background:rgba(28,40,52,.42)!important;
+  border-bottom:1px solid rgba(255,255,255,.22)!important;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  z-index:100;
+}
+.monarch-header .brand-name,
+.monarch-header .desktop-nav a,
+.monarch-header .header-account{color:#fff!important}
+.monarch-header .brand-sub{color:#d5e2eb!important}
+.monarch-header .monarch-brand-logo{filter:brightness(1.12)}
+.monarch-header .header-account{font-size:12px;font-weight:600;white-space:nowrap}
+.monarch-header .mobile-menu-toggle{
+  color:#fff!important;background:rgba(255,255,255,.08)!important;
+  border-color:rgba(255,255,255,.55)!important;
+}
+.monarch-header .mobile-nav{
+  background:rgba(28,40,52,.94);backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,.18);
+}
+.monarch-header .mobile-nav a{color:#fff!important;border-color:rgba(255,255,255,.16)}
+/* About and Contact hero content clears the overlaid shared header */
+.about-page .monarch-page-hero .container{padding-top:170px!important}
+.contact-page>section:first-child{padding-top:150px!important}
+@media(max-width:760px){
+  .monarch-header .site-header-inner{min-height:76px!important}
+  .about-page .monarch-page-hero .container{padding-top:140px!important}
+  .contact-page>section:first-child{padding-top:130px!important}
+}

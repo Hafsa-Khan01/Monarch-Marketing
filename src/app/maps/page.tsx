@@ -28,7 +28,7 @@ export default function MapsPage() {
         <img className="maps-hero-image" src="/Monarch-Marketing/videos/world-map-paper-political-map-world-grey-background-countries-vector-illustration_594089-3207.avif" alt="" aria-hidden="true" />
         <div className="container" style={{ width: '100%', position: 'relative', zIndex: 2, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
           <div className="eyebrow" style={{ color: '#d5e2eb', letterSpacing: '.18em', textAlign: 'center' }}>MONARCH MARKETING · MAP EXPERIENCE</div>
-          <h1 className="serif" style={{ maxWidth: 800, fontSize: 'clamp(42px,6vw,72px)', lineHeight: 1.04, fontWeight: 500, margin: '18px auto' }}>Step into the map.</h1>
+          <h1 className="serif" style={{ maxWidth: 800, fontSize: 'clamp(42px,6vw,72px)', lineHeight: 1.04, fontWeight: 500, margin: '18px auto' }}>Explore Islamabad Property Locations</h1>
           <p style={{ maxWidth: 600, color: '#f0f3f5', fontSize: 15, lineHeight: 1.85, margin: '0 auto' }}>Explore the communities around Islamabad and move between locations in one connected map experience.</p>
         </div>
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(13,27,40,.52), rgba(13,27,40,.18)), linear-gradient(0deg, rgba(13,27,40,.38), transparent 48%)', zIndex: 1, pointerEvents: 'none' }} />

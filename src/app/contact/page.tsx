@@ -2,8 +2,9 @@ import Link from 'next/link';
 import ContactRequestForms from '@/components/ContactRequestForms';
 
 export const metadata = {
-  title: 'Contact | Monarch Marketing',
-  description: 'Talk with Monarch Marketing about property enquiries, construction and your next home.',
+  title: 'Contact Monarch Marketing | Islamabad Property Enquiries',
+  description: 'Contact Monarch Marketing in Islamabad about property sales, rentals, construction or interior design. Send an enquiry and discuss your next step.',
+  alternates: { canonical: '/contact/' },
 };
 
 export default function Contact() {
@@ -13,7 +14,7 @@ export default function Contact() {
         <div className="container" style={{ width: '100%', paddingTop: 130, paddingBottom: 100, position: 'relative', zIndex: 1, textAlign: 'center' }}>
           <div style={{ maxWidth: 690, margin: '0 auto' }}>
             <div className="eyebrow" style={{ color: '#d5e2eb' }}>CONTACT MONARCH · YOUR NEXT CHAPTER</div>
-            <h1 className="serif" style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 'clamp(38px,5.2vw,64px)', fontWeight: 600, lineHeight: 1.12, letterSpacing: '-0.035em', margin: '20px 0' }}>Let’s find the place<br /><em style={{ fontStyle: 'normal', color: '#d5e2eb' }}>that feels like yours.</em></h1>
+            <h1 className="serif" style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 'clamp(38px,5.2vw,64px)', fontWeight: 600, lineHeight: 1.12, letterSpacing: '-0.035em', margin: '20px 0' }}>Contact Monarch Marketing<br /><em style={{ fontStyle: 'normal', color: '#d5e2eb' }}>in Islamabad.</em></h1>
             <p style={{ maxWidth: 550, color: 'rgba(255,255,255,.9)', fontSize: 15, lineHeight: 1.9, marginLeft: 'auto', marginRight: 'auto' }}>From finding the right property to planning a home from the ground up, tell us what you’re imagining. We’ll help you take the next step.</p>
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', marginTop: 28 }}>
               <a href="#contact-details" className="btn" style={{ background: '#fff', color: '#26394f', borderColor: '#fff' }}>Start a conversation ↓</a>
@@ -27,7 +28,7 @@ export default function Contact() {
         <div className="container">
           <div style={{ maxWidth: 720, marginBottom: 38 }}>
             <div className="eyebrow">LET’S TALK ABOUT YOUR PLANS</div>
-            <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 'clamp(32px,4.2vw,49px)', fontWeight: 500, lineHeight: 1.16, margin: '14px 0' }}>A thoughtful conversation makes all the difference.</h2>
+            <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 'clamp(32px,4.2vw,49px)', fontWeight: 500, lineHeight: 1.16, margin: '14px 0' }}>Property, Rental, Construction & Interior Design Enquiries</h2>
             <p className="muted" style={{ lineHeight: 1.85, fontSize: 14, maxWidth: 620 }}>Tell us where you want to live, what kind of space you need, or what you have in mind for your plot.</p>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,310px),1fr))', gap: 26, alignItems: 'stretch' }}>

@@ -14,14 +14,15 @@ const services = [
 ];
 
 export const metadata = {
-  title: 'About Monarch Marketing | Islamabad',
-  description: 'Discover Monarch Marketing’s focus on property sales, rentals, custom home construction and interior design in Islamabad.',
+  title: 'About Monarch Marketing | Islamabad Property & Home Services',
+  description: 'Get to know Monarch Marketing in Islamabad. Explore our approach to property sales, rentals, home construction and interior design across nearby communities.',
+  alternates: { canonical: '/about/' },
 };
 
 export default function AboutPage() {
   return (
     <main className="about-page">
-      <section className="monarch-page-hero" style={{backgroundImage:'url(/Monarch-Marketing/videos/about-architect-at-work.webp)'}}><div className="container"><div className="eyebrow" style={{color:'#c5d9e8'}}>ABOUT MONARCH MARKETING</div><h1 className="serif">Find your place.<br/><em>Shape what comes next.</em></h1><p>Property sales, rentals and home-planning conversations, approached with care and clarity.</p></div></section>
+      <section className="monarch-page-hero" style={{backgroundImage:'url(/Monarch-Marketing/videos/about-architect-at-work.webp)'}}><div className="container"><div className="eyebrow" style={{color:'#c5d9e8'}}>ABOUT MONARCH MARKETING</div><h1 className="serif">About Monarch Marketing<br/><em>Property & Home Services in Islamabad.</em></h1><p>Property sales, rentals and home-planning conversations, approached with care and clarity.</p></div></section>
       <section style={{ background: 'var(--ivory)', padding: '64px 0' }}>
         <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: 42, alignItems: 'start' }}>
           <div>

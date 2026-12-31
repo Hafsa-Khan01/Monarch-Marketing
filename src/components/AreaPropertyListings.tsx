@@ -109,7 +109,13 @@ export default function AreaPropertyListings({ areaGroup }: { areaGroup: AreaGro
         <p className="muted" style={{ fontSize: 10, lineHeight: 1.8, marginTop: 22 }}>
           Only published property records are shown. Please confirm availability and property details directly before making a decision.
         </p>
-        <Link href="/properties" style={{ display: "inline-block", marginTop: 8, color: "var(--navy)", fontSize: 12, fontWeight: 700 }}>View all properties ↗</Link>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 18px", marginTop: 8 }}>
+          <Link href="/properties" style={{ color: "var(--navy)", fontSize: 12, fontWeight: 700 }}>View all properties ↗</Link>
+          <Link href="/locations/b-17" style={{ color: "var(--navy)", fontSize: 12 }}>B-17 property guide</Link>
+          <Link href="/locations/faisal-hills" style={{ color: "var(--navy)", fontSize: 12 }}>Faisal Hills guide</Link>
+          <Link href="/locations/multi-gardens" style={{ color: "var(--navy)", fontSize: 12 }}>Multi Gardens guide</Link>
+          <Link href="/locations/faisal-margalla-city" style={{ color: "var(--navy)", fontSize: 12 }}>Faisal Margalla City guide</Link>
+        </div>
       </div>
       <style jsx>{`@media(max-width:640px){article{grid-template-columns:1fr!important}article>div:first-child{min-height:210px!important}}`}</style>
     </section>

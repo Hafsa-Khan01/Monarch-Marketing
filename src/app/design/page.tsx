@@ -3,8 +3,8 @@ import ContactRequestForms from '@/components/ContactRequestForms';
 import DesignYourRoomStudio from '@/components/DesignYourRoomStudio';
 
 export const metadata = {
-  title: 'Interior Design Studio | Monarch Marketing',
-  description: 'Explore room-by-room interior design directions, material palettes and consultation options with Monarch Marketing in Islamabad.',
+  title: 'Interior Design Services in Islamabad',
+  description: 'Explore interior design ideas, room planning, material palettes and finishing consultations for homes and offices in Islamabad.',
 };
 
 const rooms = [
@@ -33,7 +33,7 @@ export default function DesignPage() {
         <div className="container" style={{ width: '100%', paddingTop: 130, paddingBottom: 92, position: 'relative', zIndex: 1, textAlign: 'center' }}>
           <div style={{ maxWidth: 760, margin: '0 auto' }}>
             <div className="eyebrow" style={{ color: '#e5d8bd' }}>MONARCH INTERIORS · ISLAMABAD</div>
-            <h1 className="serif" style={{ fontSize: 'clamp(42px,6vw,72px)', fontWeight: 500, lineHeight: 1.08, letterSpacing: '-.035em', margin: '20px 0' }}>Spaces that feel<br /><em style={{ color: '#e5d8bd', fontStyle: 'normal' }}>like your own.</em></h1>
+            <h1 className="serif" style={{ fontSize: 'clamp(42px,6vw,72px)', fontWeight: 500, lineHeight: 1.08, letterSpacing: '-.035em', margin: '20px 0' }}>Interior Design Services<br /><em style={{ color: '#e5d8bd', fontStyle: 'normal' }}>in Islamabad.</em></h1>
             <p style={{ maxWidth: 570, margin: '0 auto', color: 'rgba(255,255,255,.91)', fontSize: 15, lineHeight: 1.9 }}>Interior design for the way you live — from a single room refresh to a considered look across your whole home.</p>
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center', marginTop: 28 }}>
               <a href="#interior-consultation" className="btn" style={{ color: '#26394f', background: '#fff', borderColor: '#fff' }}>Discuss your space ↓</a>

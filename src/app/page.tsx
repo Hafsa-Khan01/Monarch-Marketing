@@ -41,9 +41,9 @@ const services = [
 ];
 
 const locations = [
-  { number: '01', name: 'Faisal Hills', href: '/locations/faisal-hills', note: 'Explore the area', image: '/Monarch-Marketing/videos/community-gateway.webp' },
-  { number: '02', name: 'Multi Gardens', href: '/locations/multi-gardens', note: 'Including B-17', image: '/Monarch-Marketing/videos/multi-gardens-entrance-sign.webp' },
-  { number: '03', name: 'Faisal Margalla City', href: '/locations/faisal-margalla-city', note: 'Explore the area', image: '/Monarch-Marketing/videos/faisal-margalla-city.jpg' },
+  { number: '01', name: 'Faisal Hills', href: '/locations/faisal-hills', note: 'Explore the area', image: '/Monarch-Marketing/videos/community-gateway.webp', alt: 'Faisal Hills community entrance in Islamabad' },
+  { number: '02', name: 'Multi Gardens', href: '/locations/multi-gardens', note: 'Including B-17', image: '/Monarch-Marketing/videos/multi-gardens-entrance-sign.webp', alt: 'Multi Gardens B-17 entrance sign' },
+  { number: '03', name: 'Faisal Margalla City', href: '/locations/faisal-margalla-city', note: 'Explore the area', image: '/Monarch-Marketing/videos/faisal-margalla-city.jpg', alt: 'Faisal Margalla City residential community' },
 ];
 
 const journalImages: Record<string, string> = {
@@ -57,8 +57,8 @@ const imageUrl = (image: string) => journalImages[image] || '/Monarch-Marketing/
 const latestArticles = journalPosts.filter((post) => post.slug !== 'building-trust-across-islamabad').slice(0, 3);
 
 export const metadata = {
-  title: 'Monarch Marketing | Property, Rentals, Construction & Interiors',
-  description: 'Explore property sales, rentals, construction and interior design with Monarch Marketing in Islamabad, serving Faisal Hills, Multi Gardens (including B-17) and Faisal Margalla City.',
+  title: 'Real Estate & Property Services in Islamabad',
+  description: 'Explore property sales, rentals, construction and interior design in Islamabad with Monarch Marketing, serving Faisal Hills, Multi Gardens (including B-17) and Faisal Margalla City.',
 };
 
 export default function Home() {
@@ -69,7 +69,7 @@ export default function Home() {
         <div className="home-hero-shade" />
         <div className="container home-hero-content">
           <div className="eyebrow">MONARCH MARKETING · ISLAMABAD</div>
-          <h1 className="serif">Property, rentals,<br /><em>construction and interiors.</em></h1>
+          <h1 className="serif">Real Estate & Property Services<br /><em>in Islamabad.</em></h1>
           <p>Explore property opportunities, find a rental, plan construction or shape the interior of your home in Islamabad.</p>
           <p className="home-hero-service-area">Serving Faisal Hills, Multi Gardens (including B-17) and Faisal Margalla City.</p>
           <div className="home-hero-actions">
@@ -134,7 +134,7 @@ export default function Home() {
           <div className="home-location-grid">
             {locations.map((location, index) => (
               <Link href={location.href} className={`home-location-card home-location-card-${index + 1}`} key={location.name}>
-                <div className="home-location-image"><img src={location.image} alt="" width="800" height="500" loading="lazy" decoding="async" /></div>
+                <div className="home-location-image"><img src={location.image} alt={location.alt} width="800" height="500" loading="lazy" decoding="async" /></div>
                 <div className="home-location-overlay" />
                 <div className="home-location-meta"><span>0{index + 1} / AREA</span><span>↗</span></div>
                 <div className="home-location-title"><h3 className="serif">{location.name}</h3><span>{location.note}</span></div>
