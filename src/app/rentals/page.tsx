@@ -26,6 +26,16 @@ export default function RentalsPage() {
   const [query, setQuery] = useState('');
   const [saved, setSaved] = useState<(number | string)[]>([]);
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const initialArea = params.get('area');
+    const initialType = params.get('type');
+    const initialBudget = params.get('budget');
+    if (initialArea) setArea(initialArea);
+    if (initialType) setType(initialType);
+    if (initialBudget) setMaxPrice(initialBudget);
+  }, []);
+
+  useEffect(() => {
     let active = true;
     const supabase = getSupabase();
     if (!supabase) return;
