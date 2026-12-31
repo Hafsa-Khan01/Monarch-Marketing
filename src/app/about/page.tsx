@@ -22,7 +22,7 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <main className="about-page">
-      <section className="monarch-page-hero" style={{backgroundImage:'url(/Monarch-Marketing/videos/about-architect-at-work.webp)'}}><div className="container"><div className="eyebrow" style={{color:'#c5d9e8'}}>ABOUT MONARCH MARKETING</div><h1 className="serif">About Monarch Marketing.<br/><em>Property and home, considered.</em></h1><p>Property sales, rentals and home-planning conversations, approached with care and clarity.</p></div></section>
+      <section className="monarch-page-hero" style={{backgroundImage:'url(/Monarch-Marketing/videos/about-architect-at-work.webp)'}}><div className="container"><div className="eyebrow" style={{color:'#c5d9e8'}}>ABOUT MONARCH MARKETING</div><h1 className="serif">About Monarch Marketing<br/><em>Property and home services in Islamabad.</em></h1><p>Property sales, rentals and home-planning conversations, approached with care and clarity.</p></div></section>
       <section style={{ background: 'var(--ivory)', padding: '64px 0' }}>
         <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: 42, alignItems: 'start' }}>
           <div>
