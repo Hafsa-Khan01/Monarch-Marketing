@@ -28,7 +28,7 @@ export default function Contact() {
         <div className="container">
           <div style={{ maxWidth: 720, marginBottom: 38 }}>
             <div className="eyebrow">LET’S TALK ABOUT YOUR PLANS</div>
-            <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 'clamp(32px,4.2vw,49px)', fontWeight: 500, lineHeight: 1.16, margin: '14px 0' }}>A thoughtful conversation makes all the difference.</h2>
+            <h2 className="serif" style={{ color: 'var(--navy)', fontSize: 'clamp(32px,4.2vw,49px)', fontWeight: 500, lineHeight: 1.16, margin: '14px 0' }}>Property, Rental, Construction & Interior Design Enquiries</h2>
             <p className="muted" style={{ lineHeight: 1.85, fontSize: 14, maxWidth: 620 }}>Tell us where you want to live, what kind of space you need, or what you have in mind for your plot.</p>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,310px),1fr))', gap: 26, alignItems: 'stretch' }}>
