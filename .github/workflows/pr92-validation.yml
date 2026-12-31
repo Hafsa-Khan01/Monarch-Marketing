@@ -26,8 +26,7 @@ jobs:
         run: npm install
       - name: TypeScript check
         run: npx tsc --noEmit
-      - name: ESLint (known repository config issue; continue to build)
+      - name: ESLint
         run: npm run lint
-        continue-on-error: true
       - name: Production build
         run: npm run build
