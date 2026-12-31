@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     template: '%s | Monarch Marketing',
   },
   description: 'Explore property sales, rentals, construction and interior design in Islamabad with Monarch Marketing, serving B-17, Faisal Hills, Multi Gardens and Faisal Margalla City.',
-  icons: { icon: '/Monarch-Marketing/favicon.svg', shortcut: '/Monarch-Marketing/favicon.svg' },
+  icons: { icon: '/favicon.svg', shortcut: '/favicon.svg' },
   openGraph: {
     type: 'website',
     siteName: 'Monarch Marketing',
