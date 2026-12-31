@@ -69,7 +69,7 @@ export default function Home() {
         <div className="home-hero-shade" />
         <div className="container home-hero-content">
           <div className="eyebrow">MONARCH MARKETING · ISLAMABAD</div>
-          <h1 className="serif">Real Estate in Islamabad<br /><em>Sales, Rentals & Home Services.</em></h1>
+          <h1 className="serif">Real Estate & Property Services<br /><em>in Islamabad.</em></h1>
           <p>Explore property opportunities, find a rental, plan construction or shape the interior of your home in Islamabad.</p>
           <p className="home-hero-service-area">Serving Faisal Hills, Multi Gardens (including B-17) and Faisal Margalla City.</p>
           <div className="home-hero-actions">
