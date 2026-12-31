@@ -1,0 +1,33 @@
+name: PR 92 isolated validation
+
+on:
+  push:
+    branches:
+      - validation/pr92-homepage-search
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr92-isolated-validation
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install dependencies
+        run: npm install
+      - name: TypeScript check
+        run: npx tsc --noEmit
+      - name: ESLint
+        run: npm run lint
+      - name: Production build
+        run: npm run build
