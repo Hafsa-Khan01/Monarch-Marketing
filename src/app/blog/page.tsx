@@ -30,7 +30,7 @@ export default function BlogPage() {
       <section className="journal-intro">
         <div className="container journal-intro-inner">
           <div className="eyebrow">THE MONARCH JOURNAL</div>
-          <h1 className="serif">Perspectives on property,<br /><em>places and living well.</em></h1>
+          <h1 className="serif">Islamabad Property & Home Guides<br /><em>Ideas for living well.</em></h1>
           <p>Ideas and practical guidance for buying, building and creating spaces across Islamabad.</p>
           <a className="journal-scroll-link" href="#journal-stories">Explore the journal <span>↓</span></a>
         </div>
