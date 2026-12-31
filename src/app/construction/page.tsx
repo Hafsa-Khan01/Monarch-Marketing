@@ -20,7 +20,7 @@ export default function Construction() {
       <section style={{ minHeight: 490, display: 'flex', alignItems: 'center', color: '#fff', background: 'linear-gradient(90deg,rgba(20,35,50,.88),rgba(20,35,50,.3)),url(/Monarch-Marketing/videos/construction-building-progress.webp) center/cover' }}>
         <div className="container" style={{ paddingTop: 90, paddingBottom: 90 }}>
           <div className="eyebrow" style={{ color: '#c5d9e8' }}>CUSTOM HOME CONSTRUCTION</div>
-          <h1 className="serif" style={{ fontSize: 'clamp(42px,6vw,68px)', fontWeight: 500, lineHeight: 1.08, maxWidth: 760, margin: '18px 0' }}>A home planned<br /><em>around your life.</em></h1>
+          <h1 className="serif" style={{ fontSize: 'clamp(42px,6vw,68px)', fontWeight: 500, lineHeight: 1.08, maxWidth: 760, margin: '18px 0' }}>Custom Home Construction<br /><em>in Islamabad.</em></h1>
           <p style={{ color: '#edf0f2', lineHeight: 1.85, maxWidth: 590, fontSize: 15 }}>Bring your plot, ideas and priorities. Start a conversation about the decisions, people and planning involved in shaping a home that works for you.</p>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 22 }}>
             <Link href="/imagine" className="btn home-light-btn">Imagine your home <span>↗</span></Link>
