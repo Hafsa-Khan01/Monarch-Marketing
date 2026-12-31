@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { journalPosts } from '@/data/journal';
+import HomePropertySearch from '@/components/HomePropertySearch';
 
 const services = [
   {
@@ -80,6 +81,8 @@ export default function Home() {
         <div className="hero-video-caption">PROPERTY · HOME · POSSIBILITY</div>
         <a className="hero-scroll-cue" href="#services">SCROLL TO EXPLORE <span>↓</span></a>
       </section>
+
+      <HomePropertySearch />
 
       <section className="home-services section" id="services">
         <div className="container">
